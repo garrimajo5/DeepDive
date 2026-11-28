@@ -97,3 +97,142 @@ func test_light_label_is_one_word() -> void:
 	var src := FileAccess.get_file_as_string("res://scripts/game/touch_overlay.gd")
 	eq(src.count("l.label_px("), 2, "кегль подписей пилота рисовалка берёт из Touch.Layout.label_px")
 	ok(not src.contains("c.r * 0.36") and not src.contains("l.light.r * 0.3"), "прежних мелких кеглей нет")
+
+
+## #2105: вертикальный жест долей пульта — роутер с зонами строк открытого пульта (2400×1080, s = 1).
+func _power_router() -> Array:   # [Router, зоны]
+	var r := Touch.Router.new()
+	r.layout.compute(SCREEN)
+	r.power_zones = PowerScreen.zones(SCREEN.size, r.layout)
+	return [r, r.power_zones]
+
+
+## Зоны жеста — пять строк панели вплотную, от `PowerScreen.box` (спека UX #2105: 682×64 при 2400×1080).
+func test_power_gesture_zones() -> void:
+	var l := Touch.Layout.new()
+	l.compute(SCREEN)
+	var b := PowerScreen.box(SCREEN.size, l)
+	var s := PowerScreen.k(b)
+	var z := PowerScreen.zones(SCREEN.size, l)
+	eq(z.size(), Reactor.Sys.size(), "зон — по числу систем")
+	for i in z.size():
+		near(z[i].position.x, b.position.x + 9.0 * s, 1e-3, "левый край зоны %d" % i)
+		near(z[i].end.x, b.position.x + (PowerScreen.W - 9.0) * s, 1e-3, "правый край зоны %d" % i)
+		near(z[i].position.y, b.position.y + PowerScreen.row_top(i) * s, 1e-3, "верх зоны %d — верх строки" % i)
+		near(z[i].size.y, PowerScreen.ROW_STEP * s, 1e-3, "зоны вплотную (шаг ROW_STEP)")
+		if i > 0:
+			near(z[i].position.y, z[i - 1].end.y, 1e-3, "мёртвых полос между строками нет")
+	near(z[0].size.x, 682.0, 1.0, "спека UX: 682 px при 2400×1080")
+	near(z[0].size.y, 64.0, 1.0, "спека UX: 64 px")
+	var l720 := Touch.Layout.new()
+	l720.compute(Rect2(0, 0, 1600, 720))
+	var z720 := PowerScreen.zones(Vector2(1600, 720), l720)
+	near(z720[0].size.x, 455.0, 1.0, "спека UX: 455 px при 1600×720")
+	near(z720[0].size.y, 43.0, 1.0, "спека UX: 43 px")
+
+
+## Касание в зоне строки — захват жеста (рамка переходит сразу), палец жеста не крутит взгляд;
+## шапка панели и низ — вне зон, там обзор.
+func test_power_gesture_grab_not_look() -> void:
+	var p := _power_router()
+	var r: Touch.Router = p[0]
+	var z: Array = p[1]
+	r.begin(1, z[2].get_center())
+	eq(r.power_sel, 2, "касание в зоне строки 2 — рамка на неё")
+	ok(r.power_grabbed, "захват — событие этого кадра")
+	r.moved(1, z[2].get_center() + Vector2(30, 40))
+	eq(r.look, Vector2.ZERO, "палец жеста не попадает в look")
+	r.end_frame()
+	ok(not r.power_grabbed, "захват сброшен в конце кадра")
+	var b := PowerScreen.box(SCREEN.size, r.layout)
+	r.begin(2, Vector2(b.get_center().x, b.position.y + 20.0))   # шапка панели — выше первой зоны
+	eq(r.power_sel, 2, "жест первого пальца жив")
+	r.moved(2, Vector2(1200, 500))
+	eq(r.look, Vector2(1200, 500) - Vector2(b.get_center().x, b.position.y + 20.0), "шапка крутит обзор")
+
+
+## Ведение жеста: вверх — больше, вниз — меньше; 4s px на единицу (полный ход 0→60 = 240s px);
+## округление к шагу 5, предел 60 и свободные единицы — Reactor.set_share, как у крестовины.
+func test_power_gesture_drag() -> void:
+	var p := _power_router()
+	var r: Touch.Router = p[0]
+	var z: Array = p[1]
+	var re := Reactor.new()
+	var con := Reactor.Console.new()
+	var s := PowerScreen.k(PowerScreen.box(SCREEN.size, r.layout))
+	near(s, 1.0, 1e-6, "при 2400×1080 масштаб 1 — 4 px на единицу доли")
+	re.set_share(1, 0)
+	re.set_share(2, 0)
+	re.set_share(3, 0)   # доли [30, 0, 0, 0, 10]: свободных 60 единиц — жесту есть куда разойтись
+	r.begin(1, z[0].get_center())   # «Двигатели», доля 30
+	con.gesture_grab(re, r.power_sel, r.power_dy)
+	eq(con.sel, 0, "рамка консоли на строке пальца")
+	r.moved(1, z[0].get_center() + Vector2(0, 80))   # вниз 80 px = −20 ед
+	con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
+	eq(re.share[0], 10, "вниз — меньше: 30 → 10 (4 px/ед)")
+	r.moved(1, z[0].get_center() + Vector2(0, 14))   # dy = +14 px от касания: 30 − 3,5 = 26,5
+	con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
+	eq(re.share[0], 25, "округление к шагу 5: 26,5 → 25")
+	r.moved(1, z[0].get_center() + Vector2(0, -80))  # dy = −80 px: 30 + 20 = 50
+	var d := con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
+	eq(re.share[0], 50, "вверх — больше: 30 + 20")
+	eq(d, 25, "изменение доли возвращается, как у nav (для звука)")
+	eq(re.share[4], 10, "другие строки не тронуты")
+	r.moved(1, z[0].get_center() + Vector2(0, -400))   # dy = −400: 30 + 100 → предел
+	con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
+	eq(re.share[0], 60, "предел доли 60 держит жест")
+	r.end(1)
+	eq(r.power_sel, -1, "отпустили — жест кончился")
+	# свободные единицы: сумма долей 100 (умолчание) — без снятия с другой строки вверх не дать
+	var re2 := Reactor.new()
+	con.gesture_grab(re2, 0, 0.0)
+	con.gesture_drag(re2, -400.0, PowerScreen.DRAG_PX * s)
+	eq(re2.share[0], 30, "свободных единиц нет — доля не поднялась (как у крестовины)")
+	re2.set_share(1, 0)   # освободили 20
+	con.gesture_grab(re2, 0, 0.0)
+	con.gesture_drag(re2, -400.0, PowerScreen.DRAG_PX * s)
+	eq(re2.share[0], 50, "освобождённые единицы можно взять жестом")
+
+
+## Палец можно вести за край зоны и панели — жест жив, пока палец на экране; второй палец в зоне жест не крадёт.
+func test_power_gesture_past_edge_and_second_finger() -> void:
+	var p := _power_router()
+	var r: Touch.Router = p[0]
+	var z: Array = p[1]
+	r.begin(1, z[3].get_center())
+	r.moved(1, Vector2(40, 40))   # далеко за левым краем панели и выше её
+	eq(r.power_sel, 3, "палец за краем зоны и панели — жест жив")
+	near(r.power_dy, 40.0 - z[3].get_center().y, 1e-3, "сдвиг копится")
+	eq(r.look, Vector2.ZERO, "и не попадает в обзор")
+	r.begin(2, z[1].get_center())   # второй палец в другой зоне
+	r.moved(2, z[1].get_center() + Vector2(0, 55))
+	eq(r.power_sel, 3, "второй палец в зоне жест не крадёт")
+	near(r.power_dy, 40.0 - z[3].get_center().y, 1e-3, "его сдвиг не считается")
+	eq(r.look, Vector2.ZERO, "и он не крутит взгляд")
+	r.end(1)
+	eq(r.power_sel, -1, "отпустили палец жеста — жест кончился")
+	r.moved(2, z[1].get_center() + Vector2(0, 99))
+	near(r.power_dy, 0.0, 1e-3, "оставшийся палец жест не продолжает")
+
+
+## Приоритет разбора (#2105): крестовина, кнопка действия, noclip — раньше зон; зоны — раньше блоков UI и обзора.
+func test_power_gesture_priority() -> void:
+	var p := _power_router()
+	var r: Touch.Router = p[0]
+	var z: Array = p[1]
+	r.power_zones.append(Rect2(r.layout.pad.c - Vector2(20, 20), Vector2(40, 40)))   # зона поверх крестовины
+	r.blocks = [z[4]]   # блок UI поверх зоны строки 4
+	r.begin(1, r.layout.pad.c)
+	r.moved(1, r.layout.pad.c + Vector2(0, -50))
+	eq(r.move, Vector2i(0, 1), "крестовина важнее зоны пульта")
+	eq(r.power_sel, -1, "жеста нет")
+	r.end(1)
+	r.begin(2, z[4].get_center())
+	eq(r.power_sel, 4, "зона строки важнее блока UI")
+	r.end(2)
+	r.begin(3, Vector2(1200, 300))   # вне зон и блоков — обзор
+	r.moved(3, Vector2(1210, 290))
+	eq(r.power_sel, -1, "обзор — не жест")
+	eq(r.look, Vector2(10, -10), "свайп обзора работает")
+	r.clear()
+	eq(r.power_sel, -1, "clear сбрасывает жест")
