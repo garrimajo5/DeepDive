@@ -734,6 +734,11 @@ func _step_input(dt: float, r: Touch.Router, wrecked: bool) -> Holds:
 	crew_flow.mark_presses(r, dt)
 	if r.noclip_pressed and not wrecked:
 		toggle_noclip()
+	# зоны вертикального жеста долей (#2105) — у открытого пульта, каждый кадр по фактическому экрану
+	if power_view():
+		r.power_zones = PowerScreen.zones(get_viewport().get_visible_rect().size, r.layout)
+	else:
+		r.power_zones = []
 	var h := Holds.new()
 	at_scanner = false
 	near_post = ""
@@ -779,6 +784,10 @@ func _step_input(dt: float, r: Touch.Router, wrecked: bool) -> Holds:
 		helm.in_vert = 0.0
 		walker.look(overlay.look_points())
 		var shares := reactor.share.duplicate()
+		if r.power_grabbed and r.power_sel >= 0:   # вертикальный жест долей (#2105): рамка — на строку пальца
+			power.gesture_grab(reactor, r.power_sel, r.power_dy)
+		if r.power_sel >= 0:
+			power.gesture_drag(reactor, r.power_dy, PowerScreen.DRAG_PX * PowerScreen.k(power_panel.box()))
 		power.nav(reactor, r.move, dt)
 		if reactor.share != shares:
 			tutorial.note(Tutorial.Ev.SHARE)

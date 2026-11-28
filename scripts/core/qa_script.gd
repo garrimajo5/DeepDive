@@ -19,7 +19,9 @@ extends RefCounted
 ##                                                     key0…key9, key., keydel; brief — плашка брифинга прибытия)
 ##   {"do": "back"}                                  — системная «Назад» Android: пауза ART-037 (в паузе — закрыть)
 ##   {"do": "hold", "what": "pad", "dir": [0, 1], "s": 5} — держать (pad — с направлением [вправо, вперёд])
-##   {"do": "swipe", "dx": 300, "dy": 0, "s": 0.6}   — свайп обзора, смещение в пикселях вьюпорта
+##   {"do": "swipe", "dx": 300, "dy": 0, "s": 0.6}   — свайп обзора, смещение в пикселях вьюпорта;
+##                                                     "from": "shareN" — начать не с обзора, а из зоны строки N
+##                                                     (0…4) открытого пульта энергии: вертикальный жест доли (#2105)
 ##   {"do": "goto", "x": -2.2, "z": 17.2, "yaw": 90}  — перейти на палубе (дальние отсеки без ходьбы; yaw в градусах,
 ##                                                     "pitch" — наклон взгляда в градусах, вниз — минус; без него не меняется)
 ##   {"do": "lean", "pitch": -50}                     — режим «у порта» без свайпа (#2103): не сидит — садится за
@@ -282,7 +284,7 @@ func _begin(st: Dictionary, out: Array) -> void:
 				dir = Vector2(float(st["dir"][0]), float(st["dir"][1]))
 			out.append(["begin", FINGER, st["what"], dir])
 		"swipe":
-			out.append(["begin", FINGER, "look", Vector2.ZERO])
+			out.append(["begin", FINGER, str(st.get("from", "look")), Vector2.ZERO])
 		"shot":
 			var shot := ["shot", str(st.get("name", "shot-%02d" % (index + 1)))]
 			var crop := crop_of(st)

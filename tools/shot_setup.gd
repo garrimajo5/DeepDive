@@ -44,6 +44,10 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		g.walker.x = -3.9
 		g.walker.z = -2.0
 		g.open_power()
+	if kv.has("shares"):  # доли пульта на снимке (#2105): shares=50,10,20,10,10, сумма ≤ 100
+		var parts := String(kv["shares"]).split(",")
+		for i in mini(Reactor.Sys.size(), parts.size()):
+			g.reactor.share[i] = clampi(int(parts[i]), 0, Reactor.MAX)
 	if kv.get("ping", "0") == "1":  # импульс сонара с тремя пробными отметками (живого мира ещё нет)
 		g.sonar.ping(g.time, 1.0)
 		g.sonar.take_contacts([

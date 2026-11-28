@@ -502,6 +502,9 @@ func _measure(now_us: int) -> void:
 ## Точка экрана для кнопки сценария по текущей раскладке (координаты не зашиты в сценарий).
 func _point(what: String, dir: Vector2) -> Vector2:
 	var l := main.overlay.router.layout
+	if what.begins_with("share"):   # зона строки N открытого пульта энергии — вертикальный жест доли (#2105)
+		var zs := PowerScreen.zones(main.get_viewport().get_visible_rect().size, l)
+		return zs[clampi(int(what.substr(5)), 0, zs.size() - 1)].get_center()
 	match what:
 		"pad":
 			return l.pad.c + Vector2(dir.x, -dir.y).limit_length(1.0) * l.pad.r * 0.7

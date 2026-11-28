@@ -127,6 +127,19 @@ func test_swipe_moves_full_distance() -> void:
 	ok(sum.distance_to(Vector2(300, -40)) < 0.01, "свайп прошёл всё расстояние: %s" % str(sum))
 
 
+## Шаг `swipe` с "from" (#2105): начало не из обзора, а из зоны строки пульта энергии (точку даёт QaRunner._point).
+func test_swipe_from_power_row() -> void:
+	var q := QaScript.parse('[{"do":"swipe","from":"share1","dy":80,"s":0.5}]')
+	eq(q.errors.size(), 0, "разбор без ошибок")
+	var out := q.advance(0.0)
+	eq(out[0], ["begin", QaScript.FINGER, "share1", Vector2.ZERO], "палец встаёт в зону строки 1 пульта")
+	var last: Array = []
+	for c in _run_all(q, 1.0, 1.0 / 30.0):
+		if c[0] == "end":
+			last = c
+	eq(last, ["end", QaScript.FINGER], "палец отпущен в конце шага")
+
+
 ## Шаг `lean` (#2103): «у порта» без свайпа — ракурс не зависит от dpi устройства; pitch/yaw без задания — null.
 func test_lean_step_parse() -> void:
 	var q := QaScript.parse('[{"do": "lean", "pitch": -50, "yaw": 10}, {"do": "lean"}, {"do": "wait", "s": 1}]')

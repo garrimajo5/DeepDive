@@ -38,7 +38,7 @@ func test_steps_in_order() -> void:
 	eq(t.text(true, ""), Tutorial.STAND_UP, "сидит перед шагом энергии — «Встать»")
 	eq(t.highlight(true, false, ""), "action", "обведена кнопка «Встать»")
 	eq(t.text(false, "energy"), Tutorial.AT_POWER, "у пульта до открытия")
-	eq(t.text(false, ""), "Пульт энергии: крестовиной меняйте доли", "иначе — текст шага")
+	eq(t.text(false, ""), "Пульт энергии: свайп вверх-вниз — доля", "иначе — текст шага (#2105)")
 	eq(t.highlight(false, true, ""), "pad", "у открытого пульта — крестовина")
 	_pass(t, Tutorial.Ev.SHARE)
 	eq(t.highlight(false, false, "helm"), "", "не у голостола — кнопку не обводим")
