@@ -100,7 +100,7 @@ static func dpad(d: Vector2, radius: float) -> Vector2i:
 ## Разбор касаний: палец на крестовине ведёт игрока (можно вести по кругу и за край), на кнопке — держит её,
 ## остальные — обзор свайпом. Пальцы работают одновременно.
 class Router:
-	enum Role { PAD, ACTION, LOOK, UP, DOWN, LIGHT, NOCLIP, UI }
+	enum Role { PAD, ACTION, LOOK, UP, DOWN, LIGHT, NOCLIP, UI, POWER }
 
 	var layout := Layout.new()
 	var pilot_buttons := false  ## за штурвалом работают «Всплыть», «Вниз», «Свет»
@@ -114,6 +114,13 @@ class Router:
 	## Прямоугольники экрана, где касание берёт интерфейс поверх игры (карточка роли ART-045): палец там не крутит
 	## взгляд — только `taps`. Кнопки управления важнее.
 	var blocks: Array[Rect2] = []
+	## Зоны строк открытого пульта энергии (#2105, `PowerScreen.zones` — ставит Main, пульт закрыт — пусто):
+	## касание в зоне i захватывает строку i вертикальным жестом и не крутит взгляд.
+	var power_zones: Array[Rect2] = []
+	var power_sel := -1          ## строка пульта под пальцем жеста; −1 — жеста нет
+	var power_dy := 0.0          ## сдвиг пальца жеста по y с момента касания, px (вниз положительно)
+	var power_grabbed := false   ## в этом кадре палец коснулся зоны строки (рамка переходит на неё)
+	var _power_id := -1          ## палец, держащий жест долей (второй палец в зоне жест не крадёт)
 	var _fingers := {}           ## id → [Role, последняя точка]
 
 	func vert() -> int:
@@ -127,12 +134,15 @@ class Router:
 
 	func begin(id: int, p: Vector2) -> void:
 		var role := Role.LOOK
+		var zone := _power_zone(p)
 		if layout.pad.has(p):
 			role = Role.PAD
 		elif layout.action.has(p):
 			role = Role.ACTION
 		elif layout.noclip.has(p):   # тестовая кнопка всегда доступна
 			role = Role.NOCLIP
+		elif zone >= 0:   # зоны строк пульта энергии (#2105) — перед блоками UI и обзором
+			role = Role.POWER
 		elif pilot_buttons and layout.up.has(p):
 			role = Role.UP
 		elif pilot_buttons and layout.down.has(p):
@@ -152,7 +162,20 @@ class Router:
 			light_pressed = true
 		if role == Role.NOCLIP:
 			noclip_pressed = true
+		if role == Role.POWER and _power_id < 0:
+			_power_id = id
+			power_sel = zone
+			power_dy = 0.0
+			power_grabbed = true
 		_apply(id, p)
+
+
+	## Номер зоны строки пульта, в которой точка p; −1 — вне зон.
+	func _power_zone(p: Vector2) -> int:
+		for i in power_zones.size():
+			if power_zones[i].has_point(p):
+				return i
+		return -1
 
 	func moved(id: int, p: Vector2) -> void:
 		if _fingers.has(id):
@@ -167,6 +190,10 @@ class Router:
 			move = Vector2i.ZERO
 		if role == Role.ACTION:
 			action_down = _has(Role.ACTION)
+		if role == Role.POWER and id == _power_id:
+			_power_id = -1
+			power_sel = -1
+			power_dy = 0.0
 
 	func end_frame() -> void:
 		look = Vector2.ZERO
@@ -174,6 +201,7 @@ class Router:
 		action_pressed = false
 		light_pressed = false
 		noclip_pressed = false
+		power_grabbed = false
 
 	## Где сейчас пальцы на экране (ползунки настроек ART-037).
 	func points() -> Array[Vector2]:
@@ -203,6 +231,9 @@ class Router:
 		_fingers.clear()
 		move = Vector2i.ZERO
 		action_down = false
+		_power_id = -1
+		power_sel = -1
+		power_dy = 0.0
 		end_frame()
 
 	func _has(role: Role) -> bool:
@@ -222,4 +253,7 @@ class Router:
 				move = Touch.dpad(p - layout.pad.c, layout.pad.r)
 			Role.LOOK:
 				look += p - f[1]
+			Role.POWER:
+				if id == _power_id:
+					power_dy += p.y - f[1].y   # палец можно вести за край зоны и панели (#2105)
 		f[1] = p

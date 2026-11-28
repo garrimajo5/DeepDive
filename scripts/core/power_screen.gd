@@ -19,6 +19,9 @@ const HEAD_LINE := 54.0                ## черта под шапкой
 const FOOT_LINE := 384.0               ## черта над нижней зоной
 const FOOT_Y := Vector2(392.0, 432.0)  ## верх двух строк нижней зоны
 const STEP_X := 326.0                  ## «Шаг 5 · предел доли 60»
+## Вертикальный жест долей (#2105): столько пикселей (в масштабе панели `k`) вверх/вниз на единицу доли;
+## полный ход 0→60 = 240s px.
+const DRAG_PX := 4.0
 
 const BG := Color("102B37")
 const INK := Color("D5E4E8")
@@ -32,8 +35,8 @@ const SEL_FILL := Color("193E4D")
 const TITLE := "ПУЛЬТ ЭНЕРГИИ"
 const ROLE := "ИНЖЕНЕР"
 const MARK := "И"
-## Подсказка управления словами: стрелок в шрифте игры нет (#217).
-const CONTROLS := "Вверх-вниз — система · влево-вправо — доля"
+## Подсказка управления словами: стрелок в шрифте игры нет (#217). Жест по строке — основной (#2105).
+const CONTROLS := "Свайп по строке — доля · вверх-вниз — система"
 const HOT_DO := "Сбросьте долю или откройте вентиль"
 const SCRAM_NOTE := "Подача 0 · настройки сохранены"
 const MAX_WORD := "ПРЕДЕЛ"
@@ -121,6 +124,18 @@ static func segments(v: int) -> Array[Vector3]:
 ## Строка панели по её верху: верх строки i внутри панели.
 static func row_top(i: int) -> float:
 	return ROW_Y + ROW_STEP * i
+
+
+## Зоны вертикального жеста долей (#2105): пять строк панели вплотную (шаг ROW_STEP, мёртвых полос нет).
+## Касание в зоне i захватывает строку i (`Touch.Router`, роль POWER) и не крутит взгляд; шапка и нижняя
+## зона панели вне зон — касание там ведёт обзор.
+static func zones(size: Vector2, layout: Touch.Layout = null) -> Array[Rect2]:
+	var b := box(size, layout)
+	var s := k(b)
+	var out: Array[Rect2] = []
+	for i in Reactor.Sys.size():
+		out.append(Rect2(b.position.x + 9.0 * s, b.position.y + row_top(i) * s, (W - 18.0) * s, ROW_STEP * s))
+	return out
 
 
 ## Нижняя зона: две строки [текст, кегль, жирный, цвет] и третья справа в первой строке (пусто — нет).
