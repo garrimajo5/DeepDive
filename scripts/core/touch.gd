@@ -120,6 +120,9 @@ class Router:
 	var power_sel := -1          ## строка пульта под пальцем жеста; −1 — жеста нет
 	var power_dy := 0.0          ## сдвиг пальца жеста по y с момента касания, px (вниз положительно)
 	var power_grabbed := false   ## в этом кадре палец коснулся зоны строки (рамка переходит на неё)
+	## В этом кадре палец жеста отпущен: sel/dy держим до конца кадра — хвост движения применит шаг игры
+	## (#2162: отпускание в одной пачке ввода с последним ведением не должно обнулять жест раньше шага).
+	var power_released := false
 	var _power_id := -1          ## палец, держащий жест долей (второй палец в зоне жест не крадёт)
 	var _fingers := {}           ## id → [Role, последняя точка]
 
@@ -192,8 +195,7 @@ class Router:
 			action_down = _has(Role.ACTION)
 		if role == Role.POWER and id == _power_id:
 			_power_id = -1
-			power_sel = -1
-			power_dy = 0.0
+			power_released = true   # sel/dy не обнуляем: хвост жеста применит шаг этого кадра (#2162), сброс — end_frame
 
 	func end_frame() -> void:
 		look = Vector2.ZERO
@@ -202,6 +204,10 @@ class Router:
 		light_pressed = false
 		noclip_pressed = false
 		power_grabbed = false
+		if power_released:
+			power_released = false
+			power_sel = -1
+			power_dy = 0.0
 
 	## Где сейчас пальцы на экране (ползунки настроек ART-037).
 	func points() -> Array[Vector2]:
@@ -234,6 +240,7 @@ class Router:
 		_power_id = -1
 		power_sel = -1
 		power_dy = 0.0
+		power_released = false
 		end_frame()
 
 	func _has(role: Role) -> bool:

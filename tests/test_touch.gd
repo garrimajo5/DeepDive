@@ -165,7 +165,7 @@ func test_power_gesture_drag() -> void:
 	re.set_share(2, 0)
 	re.set_share(3, 0)   # доли [30, 0, 0, 0, 10]: свободных 60 единиц — жесту есть куда разойтись
 	r.begin(1, z[0].get_center())   # «Двигатели», доля 30
-	con.gesture_grab(re, r.power_sel, r.power_dy)
+	con.gesture_grab(re, r.power_sel)
 	eq(con.sel, 0, "рамка консоли на строке пальца")
 	r.moved(1, z[0].get_center() + Vector2(0, 80))   # вниз 80 px = −20 ед
 	con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
@@ -182,14 +182,16 @@ func test_power_gesture_drag() -> void:
 	con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
 	eq(re.share[0], 60, "предел доли 60 держит жест")
 	r.end(1)
-	eq(r.power_sel, -1, "отпустили — жест кончился")
+	ok(r.power_sel >= 0, "отпустили — хвост кадра ещё ждёт шага игры (#2162)")
+	r.end_frame()
+	eq(r.power_sel, -1, "в конце кадра жест кончился")
 	# свободные единицы: сумма долей 100 (умолчание) — без снятия с другой строки вверх не дать
 	var re2 := Reactor.new()
-	con.gesture_grab(re2, 0, 0.0)
+	con.gesture_grab(re2, 0)
 	con.gesture_drag(re2, -400.0, PowerScreen.DRAG_PX * s)
 	eq(re2.share[0], 30, "свободных единиц нет — доля не поднялась (как у крестовины)")
 	re2.set_share(1, 0)   # освободили 20
-	con.gesture_grab(re2, 0, 0.0)
+	con.gesture_grab(re2, 0)
 	con.gesture_drag(re2, -400.0, PowerScreen.DRAG_PX * s)
 	eq(re2.share[0], 50, "освобождённые единицы можно взять жестом")
 
@@ -210,9 +212,59 @@ func test_power_gesture_past_edge_and_second_finger() -> void:
 	near(r.power_dy, 40.0 - z[3].get_center().y, 1e-3, "его сдвиг не считается")
 	eq(r.look, Vector2.ZERO, "и он не крутит взгляд")
 	r.end(1)
+	r.end_frame()
 	eq(r.power_sel, -1, "отпустили палец жеста — жест кончился")
 	r.moved(2, z[1].get_center() + Vector2(0, 99))
 	near(r.power_dy, 0.0, 1e-3, "оставшийся палец жест не продолжает")
+
+
+## #2162: ведение и отпускание в одной пачке ввода — хвост жеста не теряется: роутер держит sel/dy
+## до шага игры (сброс — end_frame); без этого шаг видел уже обнулённый жест (баг тестера 28.11).
+func test_power_gesture_tail_kept_in_release_frame() -> void:
+	var p := _power_router()
+	var r: Touch.Router = p[0]
+	var z: Array = p[1]
+	r.begin(1, z[1].get_center())
+	r.moved(1, z[1].get_center() + Vector2(0, 30))
+	r.moved(1, z[1].get_center() + Vector2(0, 80))
+	r.end(1)   # последние 50 px и отпускание — в одной пачке ввода
+	eq(r.power_sel, 1, "строка жеста держится до шага игры")
+	near(r.power_dy, 80.0, 1e-3, "весь сдвиг с момента касания сохранён")
+	ok(r.power_released, "кадр несёт отпускание")
+	r.end_frame()
+	eq(r.power_sel, -1, "после кадра жеста нет")
+	near(r.power_dy, 0.0, 1e-3, "сдвиг сброшен")
+	ok(not r.power_released, "отпускание отработано")
+
+
+## #2162: флик короче кадра (касание, ведение и отпускание до одного шага игры) меняет долю полностью —
+## как свайп сценария 08b-power-zhest на тике с большим dt. Шаг имитирует Main._step_input у пульта.
+func test_power_gesture_flick_one_frame() -> void:
+	var p := _power_router()
+	var r: Touch.Router = p[0]
+	var z: Array = p[1]
+	var re := Reactor.new()   # доли по умолчанию [30, 20, 25, 15, 10]: «Сонар» (строка 1) = 20
+	var con := Reactor.Console.new()
+	var s := PowerScreen.k(PowerScreen.box(SCREEN.size, r.layout))
+	r.begin(1, z[1].get_center())
+	r.moved(1, z[1].get_center() + Vector2(0, 80))
+	r.end(1)   # весь флик — до единого шага игры
+	if r.power_grabbed and r.power_sel >= 0:
+		con.gesture_grab(re, r.power_sel)
+	if r.power_sel >= 0:
+		con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
+	r.end_frame()
+	eq(re.share[1], 0, "флик вниз 80 px снял всю долю: 20 → 0 («ВЫКЛ.»)")
+	eq(con.sel, 1, "рамка на строке пальца")
+	r.begin(2, z[1].get_center())
+	r.moved(2, z[1].get_center() - Vector2(0, 80))
+	r.end(2)
+	if r.power_grabbed and r.power_sel >= 0:
+		con.gesture_grab(re, r.power_sel)
+	if r.power_sel >= 0:
+		con.gesture_drag(re, r.power_dy, PowerScreen.DRAG_PX * s)
+	r.end_frame()
+	eq(re.share[1], 20, "флик вверх вернул долю: 0 → 20 (свободных 20 хватает)")
 
 
 ## Приоритет разбора (#2105): крестовина, кнопка действия, noclip — раньше зон; зоны — раньше блоков UI и обзора.
@@ -230,6 +282,7 @@ func test_power_gesture_priority() -> void:
 	r.begin(2, z[4].get_center())
 	eq(r.power_sel, 4, "зона строки важнее блока UI")
 	r.end(2)
+	r.end_frame()   # хвост кадра отпускания отработан (#2162)
 	r.begin(3, Vector2(1200, 300))   # вне зон и блоков — обзор
 	r.moved(3, Vector2(1210, 290))
 	eq(r.power_sel, -1, "обзор — не жест")
