@@ -1,7 +1,7 @@
 extends TestCase
 ## Гротовик (initGrot/grotUpdate/grotShelter в js/creatures.js): бредёт по кругу из четырёх точек, в рифе на спине
 ## живёт шестая стая светляков и прячется от серпохвоста; задетый кораблём прячет ноги и замирает; цель сонара;
-## в сцене — четыре вызова отрисовки.
+## в сцене — тело моделью MOD-026 (один вызов отрисовки; ноги шагает шейдер по разметке EcoGrotModel) и муть.
 
 const FLAT := -40.0
 const FAR := Vector3(500, -30, 500)
@@ -407,7 +407,7 @@ func test_scan_target_and_texts() -> void:
 
 # ---------- Сцена ----------
 
-func test_view_four_draw_calls() -> void:
+func test_view_draws_model() -> void:
 	var view := EcoView.new()
 	view.ground = Seabed.height
 	tree.root.add_child(view)
@@ -422,19 +422,17 @@ func test_view_four_draw_calls() -> void:
 	view.step(0.05, ship)
 	ok(gv.visible, "рядом — виден")
 	near(gv.group.position.distance_to(Vector3(gr.p.x, gr.body_y, gr.p.z)), 0.0, 1e-4, "узел на теле")
-	near(gv.legs.scale.y, 0.35 + 0.65 * gr.lift, 1e-4, "ноги по lift")
+	near(gv.pose_tuck, 0.35 + 0.65 * gr.lift, 1e-4, "ноги по lift (tuck в шейдер)")
 	var b := GrotView.breath(gr.lift, view.world.time)
-	for mi in [gv.body, gv.reef, gv.glow]:
-		near((mi as Node3D).scale.distance_to(b), 0.0, 1e-5, "дышит по времени мира: %s" % mi.name)
-	var calls := 0
-	var tris := 0
-	for c in gv.group.get_children():
-		var mi := c as MeshInstance3D
-		eq(mi.layers, OceanView.LAYER_WORLD, "слой отмели: %s" % c.name)
-		calls += 1
-		tris += mi.mesh.surface_get_array_len(0) / 3
-	eq(calls, 4, "четыре вызова отрисовки")
-	ok(tris < 2500, "треугольников: %d" % tris)
+	near(gv.pose_breath.distance_to(Vector2(b.x, b.y)), 0.0, 1e-5, "дышит по времени мира")
+	eq(gv.group.get_child_count(), 1, "один вызов отрисовки тела")
+	eq(gv.group.get_child(0), gv.body, "это тело модели")
+	eq(gv.body.layers, OceanView.LAYER_WORLD, "слой отмели")
+	eq(gv.tris(), 6635, "треугольников модели MOD-026")
+	var code := gv.mat.shader.code
+	ok(not code.contains("_VALUE"), "числа шага подставлены в шейдер")
+	ok(code.contains("uniform float bio"), "свечение через eco_bio")
+	ok(code.contains("uniform float rim"), "ободок EcoRim")
 	var far_ship := EcoLink.ShipState.new()
 	far_ship.pos = Vector3(-300, -20, -300)
 	view.step(0.05, far_ship)
@@ -467,46 +465,23 @@ func test_shell_breathes_held_when_hidden() -> void:
 	ok(step < 0.004, "размах меняется плавно: %.4f за кадр" % step)
 
 
-func _grot_tris(gv: GrotView) -> Dictionary:
-	var out := {}
-	for c in gv.group.get_children():
-		var mi := c as MeshInstance3D
-		out[String(c.name)] = mi.mesh.surface_get_array_len(0) / 3
-	return out
-
-
-func test_view_lite_coarser_shell_reef_and_glow() -> void:
+## «Экономно»: модель одна на оба уровня (6 635 треугольников единственного гротовика — в бюджете любого
+## уровня, как у стеклоуста MOD-025) — флаг хранится, меш и вызовы не меняются, сброс мира уровень не теряет.
+func test_view_lite_same_model() -> void:
 	var w := _world()
 	var g: EcoGrot = _sys(w, EcoGrot)
 	var gv := GrotView.new(g)
 	tree.root.add_child(gv)
 	await frames(1)
-	var full := _grot_tris(gv)
-	var mats := {}
-	for c in gv.group.get_children():
-		mats[String(c.name)] = (c as MeshInstance3D).mesh.surface_get_material(0)
+	var mesh := gv.body.mesh
 	gv.set_lite(true)
 	ok(gv.lite, "гротовик — на «Экономно»")
-	var lite := _grot_tris(gv)
-	var sum_full := 0
-	var sum_lite := 0
-	for k in full:
-		sum_full += full[k]
-		sum_lite += lite[k]
-	ok(sum_lite * 2 <= sum_full, "треугольников не больше половины (%d → %d)" % [sum_full, sum_lite])
-	for k in ["Панцирь", "Риф", "Огоньки"]:
-		ok(lite[k] < full[k], "%s грубее (%d → %d)" % [k, full[k], lite[k]])
-	eq(lite["Ноги"], full["Ноги"], "ноги те же")
-	eq(gv.group.get_child_count(), 4, "вызовов столько же")
-	for c in gv.group.get_children():
-		ok((c as MeshInstance3D).mesh.surface_get_material(0) == mats[String(c.name)], "материал тот же: %s" % c.name)
-	# силуэт тот же: высота купола и размах обода не меняются
-	var a_full := GrotView.build_body(false).get_aabb()
-	var a_lite := GrotView.build_body(true).get_aabb()
-	near(a_lite.size.y, a_full.size.y, 0.05, "высота панциря та же")
-	near(a_lite.size.x, a_full.size.x, 0.05, "ширина та же")
+	eq(gv.body.mesh, mesh, "меш тот же")
+	eq(gv.group.get_child_count(), 1, "вызовов столько же")
+	ok(not gv.prefetch_lite(), "второго варианта меша нет — собирать нечего")
 	gv.set_lite(false)
-	eq(_grot_tris(gv), full, "назад — прежняя сетка")
+	ok(not gv.lite, "и обратно")
+	eq(gv.body.mesh, mesh, "меш не пересобирался")
 	gv.queue_free()
 	await frames(1)
 	var view := EcoView.new()
@@ -559,13 +534,16 @@ func test_legs_step_in_tripods_without_slip() -> void:
 		t += dt
 	ok(span > 1.0, "полцикла на дне: %.2f с" % span)
 	near(-back / span, EcoGrot.SPEED, EcoGrot.SPEED * 0.1, "стопа на дне — назад со скоростью хода")
+	# опорные точки — стопы модели MOD-026 (EcoGrotModel.FEET): нога 1 в этой фазе в покое — стопа на месте
 	var f := GrotView.foot(1, _pose(0.0, 1.0))
-	near(f.y, GrotView.LEG_Y - GrotView.LEG_LEN * cos(GrotView.LEG_TILT), 1e-4,
-			"опорная стопа внизу")
+	near(f.y, EcoGrotModel.FEET[1].y, 1e-4, "опорная стопа внизу")
 	ok(GrotView.foot(0, _pose(0.0, 1.0)).y > f.y + GrotView.LEG_LIFT * 0.9, "вынесенная — поднята")
 
 
-func test_view_legs_mesh_walks_and_rests() -> void:
+## Ноги шагает шейдер: вид отдаёт в материал фазу по времени мира, долю шага (0 дальше LEG_FAR), поджатие по
+## lift и вдох; сама поза стоп из тех же чисел — foot/leg_step выше, а совпадение формул CPU и шейдера — в
+## tests/test_eco_grot_model.gd (posed).
+func test_view_legs_pose_flows_to_shader() -> void:
 	var w := _world()
 	var g: EcoGrot = _sys(w, EcoGrot)
 	var gv := GrotView.new(g)
@@ -573,31 +551,28 @@ func test_view_legs_mesh_walks_and_rests() -> void:
 	await frames(1)
 	var gr := g.grot
 	var ship := Vector3(gr.p.x, gr.body_y, gr.p.z) + Vector3(0, 5, 20)
-	var rest := (gv.legs.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array
 	gr.stride = 1.0
 	gv.sync(PI * 0.5 / GrotView.LEG_RATE, ship)
-	eq(gv.legs.rotation, Vector3.ZERO, "узел ног не качается целиком")
-	var v := (gv.legs.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array
-	eq(v.size(), rest.size(), "те же вершины")
-	var leg: PackedInt32Array = gv._rest["leg"]
-	var dz := [0.0, 0.0]
-	for j in v.size():
-		dz[(int(leg[j] / 3.0) + leg[j] % 3) % 2] += v[j].z - rest[j].z
-	ok(dz[0] > 0.1 and dz[1] < -0.1, "треноги врозь: вперёд %.2f, назад %.2f" % dz)
-	near(GrotView.foot(0, gv.leg_pose).z - GrotView.hip(0).z, GrotView.LEG_LEN * cos(GrotView.LEG_TILT)
-			* sin(GrotView.LEG_SWING), 1e-3, "нога 0 вынесена вперёд")
-	var writes := gv.leg_pose
+	near(gv.pose_phase, PI * 0.5, 1e-4, "фаза по времени мира")
+	near(gv.pose_stride, 1.0, 1e-6, "шаг течёт в шейдер")
+	near(float(gv.mat.get_shader_parameter("stride")), 1.0, 1e-6, "uniform stride отдан")
+	near(float(gv.mat.get_shader_parameter("phase")), gv.pose_phase, 1e-4, "uniform phase отдан")
+	# поза стоп из тех же чисел: нога 0 (тренога +1) на фазе π/2 вынесена вперёд, нога 1 — назад
+	var a := _pose(PI * 0.5 / GrotView.LEG_RATE, 1.0)
+	ok(GrotView.foot(0, a).z > EcoGrotModel.FEET[0].z + 0.2, "нога 0 вынесена вперёд")
+	ok(GrotView.foot(1, a).z < EcoGrotModel.FEET[1].z - 0.2, "нога 1 — назад (треноги вразнобой)")
 	gr.stride = 0.0
 	gv.sync(0.3, ship)
-	for x in gv.leg_pose:
-		eq(x, 0.0, "встал — ноги в покое")
-	ok(gv.leg_pose != writes, "меш переписан в покой")
-	var still := (gv.legs.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array
-	near(still[5].distance_to(rest[5]), 0.0, 1e-5, "покой — как построен")
+	eq(gv.pose_stride, 0.0, "встал — ноги в покое")
+	eq(float(gv.mat.get_shader_parameter("stride")), 0.0, "и в шейдере")
 	gr.stride = 1.0
 	gv.sync(0.6, ship + Vector3(0, 0, GrotView.LEG_FAR + 10))
-	for x in gv.leg_pose:
-		eq(x, 0.0, "далеко — ноги не шагают")
+	eq(gv.pose_stride, 0.0, "далеко — ноги не шагают")
+	# поджатие и вдох — тоже числа в шейдере
+	near(gv.pose_tuck, lerpf(1.0, GrotView.TUCK, 1.0 - clampf(gr.lift, 0.0, 1.0)), 1e-5, "поджатие по lift")
+	near(float(gv.mat.get_shader_parameter("leg_tuck")), gv.pose_tuck, 1e-5, "uniform tuck отдан")
+	var b := GrotView.breath(gr.lift, 0.6)
+	near(gv.pose_breath.distance_to(Vector2(b.x, b.y)), 0.0, 1e-5, "вдох по времени мира")
 	gv.queue_free()
 	await frames(1)
 

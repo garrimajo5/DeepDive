@@ -69,7 +69,8 @@ func test_scene_heroes_have_rim() -> void:
 	ev.ground = func(_x: float, _z: float) -> float: return -40.0
 	var m: BaseMaterial3D = ev.skalnik_view.material
 	ok(m.rim_enabled, "скальник после пересборки — с ободком")
-	ok(not ev.grot_view.glow.mesh.surface_get_material(0).rim_enabled, "огоньки гротовика без ободка")
+	near(float(ev.grot_view.mat.get_shader_parameter("rim")), EcoRim.STRENGTH, 1e-6,
+			"ободок гротовика — силой в шейдере тела (модель MOD-026)")
 	# прочие освещаемые тела — тот же флаг (иначе шейдеры раздвоятся), сила слабее
 	var spikes := ev.find_child("Шипоежи", true, false) as GeometryInstance3D
 	ok(spikes != null, "шипоежи найдены")

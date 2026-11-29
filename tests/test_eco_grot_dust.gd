@@ -55,10 +55,15 @@ func _local(gr: EcoGrot.Walker, at: Vector3) -> Vector3:
 	return Basis(Vector3.UP, gr.yaw).inverse() * Vector3(at.x - gr.p.x, 0.0, at.z - gr.p.z)
 
 
+## Ступни мути — у ног модели MOD-026 (EcoGrotModel.FEET; ноги 0–2 левого борта −X спереди назад, 3–5 правого
+## +X; ряды мути — от хвоста): каждая стопа в пределах метра от своего места облачка (разброс ± SCATTER кроет).
 func test_feet_match_view() -> void:
-	eq(EcoGrotDust.FOOT_Z, GrotView.LEG_Z, "ступни — под ногами GrotView")
-	var tip := Basis(Vector3.BACK, GrotView.LEG_TILT) * Vector3(0, -1.1, 0)
-	near(EcoGrotDust.FOOT_X, GrotView.LEG_X + tip.x, 0.1, "ступня — у конца разваленной ноги")
+	for k in 6:
+		var f: Vector3 = EcoGrotModel.FEET[k]
+		var row := 2 - k % 3
+		var at := Vector2(signf(f.x) * EcoGrotDust.FOOT_X, EcoGrotDust.FOOT_Z[row])
+		var d := Vector2(f.x, f.z).distance_to(at)
+		ok(d < 1.0, "стопа ноги %d у своего облачка: %.2f м" % [k, d])
 
 
 ## Панцирь на склоне (Б3): муть встаёт у ступней по дну, а не на высоте середины.

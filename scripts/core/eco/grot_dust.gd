@@ -21,8 +21,8 @@ const BURST_SCALE := 1.7
 const WALK_LIFT := 0.8
 const STEP_EVERY := 0.7
 const STEP_ALPHA := 0.28
-## Ступни на дне в осях гротовика (+Z — голова, +X — левый бок, как у GrotView): x = ± FOOT_X (нога GrotView.LEG_X
-## развалена наружу на GrotView.LEG_TILT), z — FOOT_Z (те же, что GrotView.LEG_Z). Разброс места облачка ± SCATTER (м).
+## Ступни на дне в осях гротовика (+Z — голова, +X — левый бок, как у GrotView): x = ± FOOT_X, z — FOOT_Z
+## (по стопам модели MOD-026, EcoGrotModel.FEET — ближайшие к ним места облачков). Разброс места облачка ± SCATTER (м).
 const FOOT_X := 2.6
 const FOOT_Z: Array[float] = [-1.8, 0.0, 1.8]
 const SCATTER := 0.25

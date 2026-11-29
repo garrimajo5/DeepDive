@@ -294,6 +294,32 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		if not g.pilot.seated:
 			g.sit_at_helm()
 		print(grot_line(g.eco.grot.grot, gp["ship"]) + ", спина ниже взгляда на %.0f° (%s)" % [rad_to_deg(gp["down"]), gp["side"]])
+	if kv.has("grot_b"):  # grot_b=1 — гротовик крупным планом (встройка MOD-026, #2107): мир идёт grot_b_t=<с>,
+		# корабль в ~16 м носом к нему (в свете прожектора, дальше круга испуга), камера в grot_b_dist=<м> сбоку-спереди
+		var gt: EcoGrot = g.eco.grot
+		var dt := 1.0 / 30.0
+		for i in int(float(kv.get("grot_b_t", "20")) / dt):
+			g.step(dt)
+		var gr := gt.grot
+		var gp := Vector3(gr.p.x, gr.body_y, gr.p.z)
+		var fw := Vector3(sin(gr.yaw), 0, cos(gr.yaw))
+		var side := Vector3(fw.z, 0, -fw.x)
+		var ship_at := gp - fw * 12.0 + side * 10.0
+		g.helm.yaw = atan2(gp.x - ship_at.x, gp.z - ship_at.z)
+		g.helm.turn = 0.0
+		g.park_at(Vector3(ship_at.x, gp.y + 4.0, ship_at.z))
+		var dist := float(kv.get("grot_b_dist", "11"))
+		var eye := gp - fw * dist * 0.55 + side * dist * 0.8 + Vector3(0, 2.6, 0)
+		var kc := Camera3D.new()
+		kc.fov = Deck.FOV
+		kc.far = 400.0
+		g.add_child(kc)
+		kc.global_position = cam_above(eye)
+		kc.look_at(gp + Vector3(0, 0.6, 0))
+		kc.make_current()
+		print("grot_b: гротовик в (%.1f; %.1f; %.1f), курс %.0f°, шаг %.2f, ноги %.2f, корабль в %.1f м, камера в %.1f м" % [
+			gp.x, gp.y, gp.z, rad_to_deg(gr.yaw), gr.stride, gr.lift,
+			(gp - ship_at).length(), dist])
 	if kv.has("scena"):  # scena=1|2|3 — контрольный ракурс сцены 00 → 01 (#1400): штатная камера пилота, нос к 01
 		var back := float(kv.get("scena_back", "0"))   # scena_back=<м> — раньше по тому же пути
 		var sp := scena_pose(int(kv["scena"]), back)
