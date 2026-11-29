@@ -1,6 +1,7 @@
 extends TestCase
 ## Стеклоуст (initEels, eelUpdate, onZap в js/creatures.js; ART-006): одно логово у трещины 02↔01 (#834), бросок на скребунов и светляков,
-## присоска на стекле носа — EcoLink.DRAIN 3,2 ед./с, разряд сбрасывает; шесть MultiMesh в сцене (с мутью).
+## присоска на стекле носа — EcoLink.DRAIN 3,2 ед./с, разряд сбрасывает; в сцене — камни, муть и пятна глаз MultiMesh,
+## тело — моделью MOD-025 (EcoEelModel, #2107).
 
 const FLAT := -40.0
 const FAR := Vector3(500, -30, 500)
@@ -580,7 +581,9 @@ func test_same_seed_same_story() -> void:
 
 # ---------- Сцена ----------
 
-func test_view_four_multimeshes() -> void:
+## Сцена: камни логов, муть и пятна глаз — MultiMesh; тело — модель MOD-025 по MeshInstance3D на стеклоуста
+## (#2107): голова на точке мира, на стекле присоска расплющена и пасть прижата к стеклу снаружи.
+func test_view_scene_nodes() -> void:
 	var w := _world()
 	var eels := _eels(w)
 	var view := EelView.new(eels)
@@ -590,26 +593,26 @@ func test_view_four_multimeshes() -> void:
 		if c is MultiMeshInstance3D:
 			mm += 1
 			eq((c as MultiMeshInstance3D).layers, OceanView.LAYER_WORLD, "%s — на слое отмели" % c.name)
-	eq(mm, 6, "камни, оболочка, внутренности с глазами, присоска, муть и глаза вдали (#849, #970)")
+	eq(mm, 3, "камни, муть и глаза вдали (#849, #970)")
+	eq(view.bodies.size(), eels.eels.size(), "по телу-модели на стеклоуста")
+	eq(view.bodies[0].mesh.get_surface_count(), 2, "ткани и оболочка")
+	eq(view.bodies[0].layers, OceanView.LAYER_WORLD, "тело — на слое отмели")
 	view.sync(w.time)
 	ok(not view.glints.visible, "без корабля глаз вдали не рисуется — лишнего вызова нет")
 	eq(view.rocks.multimesh.instance_count, 5, "пять камней логова")
-	eq(view.shell.multimesh.instance_count, EcoEel.SEGS, "голова и 13 звеньев")
 	var e := eels.eels[0]
-	view.sync(w.time)
-	near(EelView.transform_at(view.shell_buffer, 0).origin.distance_to(e.segs[0]), 0.0, 1e-4, "голова на месте")
-	_check_organs(view, e)
-	var ring := EelView.transform_at(view.ring_buffer, 0)
-	near(ring.basis.get_scale().x, 1.0, 1e-3, "в логове кольцо круглое")
+	near(view.bodies[0].transform.origin.distance_to(e.segs[0]), 0.0, 1e-4, "голова на месте")
+	eq(view.flat_of(0), Vector2.ONE, "в логове присоска круглая")
 	e.cd = 0.0
 	_ship_near(w, e)
 	ok(_run_until_latched(w), "присосался")
 	w.run(EcoEel.SETTLE + 0.1, 0.05)   # тело легло на стекло
 	view.sync(w.time)
-	ring = EelView.transform_at(view.ring_buffer, 0)
-	ok(ring.basis.get_scale().x > 1.2, "на стекле кольцо расплющено")
-	var l := EcoHull.to_ship(ring.origin, w.ship.pos, w.ship.yaw)
-	ok(l.z < HullPlan.NOSE_CUT and l.z > HullPlan.NOSE_CUT - 0.2, "кольцо прижато к стеклу снаружи")
+	ok(view.flat_of(0).x > 1.2, "на стекле присоска расплющена")
+	var rim: Vector3 = view.bodies[0].transform * EcoEelModel.deform(Vector3.ZERO, view.chains[0],
+		view.flat_of(0), view.breath_of(0))
+	var l := EcoHull.to_ship(rim, w.ship.pos, w.ship.yaw)
+	ok(l.z < HullPlan.NOSE_CUT and l.z > HullPlan.NOSE_CUT - 0.2, "пасть прижата к стеклу снаружи")
 	view.queue_free()
 	await frames(1)
 
@@ -625,8 +628,8 @@ func test_view_head_breathes_in_lair() -> void:
 		hi = maxf(hi, k)
 	ok(hi > 0.95 and lo < -0.95, "в логове дышит во весь размах")
 	var hs := EelView.head_scale(1.0)
-	near(hs.x, 1.0 + EelView.BREATH_W, 1e-6, "вдох — шире")
-	near(hs.y, 1.0 + EelView.BREATH_H, 1e-6, "и выше")
+	near(hs.x, 1.0 + EcoEelModel.BREATH_W, 1e-6, "вдох — шире")
+	near(hs.y, 1.0 + EcoEelModel.BREATH_H, 1e-6, "и выше")
 	near(hs.z, 1.0, 1e-6, "длина та же — пасть на месте")
 	for s in 40:
 		near(EelView.breath_k(0, s * 0.1, 1.0, 0.0), 0.0, 1e-6, "на ходу не дышит")
@@ -637,28 +640,33 @@ func test_view_head_breathes_in_lair() -> void:
 	eq(EelView.ring_pulse(1.0, 0.0), Vector3.ONE, "вне стекла кольцо не пульсирует")
 	near(EelView.ring_pulse(1.0, 1.0).x, 1.0 + EelView.RING_PULSE, 1e-6, "на стекле кольцо в такт шире")
 	ok(absf(EelView.breath_k(0, 2.0, 0.0, 0.0) - EelView.breath_k(1, 2.0, 0.0, 0.0)) > 0.05, "у каждого своя фаза")
-	# В сцене: голова в буфере дышит, глаз держится на голове.
+	# В сцене: доля вдоха идёт в uniform шейдера, голова модели раздувается и опадает, хвост не дышит.
 	var w := _world()
 	var eels := _eels(w)
 	var view := EelView.new(eels)
 	tree.root.add_child(view)
+	var head_v := Vector3(0.2, 0.0, -0.31)   # бок головы на уровне глаз (notes MOD-025)
+	var tail_v := Vector3(0.1, 0.0, -4.5)
 	var widths: Array[float] = []
 	for s in 41:
-		view.sync(s * 0.1)
-		var hb := EelView.transform_at(view.shell_buffer, 0).basis
-		widths.append(hb.x.length() / EelView.HEAD.x)
-		near(hb.z.length(), EelView.HEAD.z, 1e-4, "длина головы не меняется")
-		var eye := EelView.transform_at(view.organ_buffer, eels.eels.size() * (EcoEel.SEGS - 1), EelView.CSTRIDE).origin
-		var bk := EelView.breath_k(0, s * 0.1, view.wag_k[0], view.ring_k[0])
-		var head := Transform3D(hb.orthonormalized(), eels.eels[0].segs[0])
-		near(eye.distance_to(head * (EelView.EYES[0] * EelView.head_scale(bk))), 0.0, 1e-3, "глаз на дышащей голове")
-	ok(widths.max() - widths.min() > EelView.BREATH_W * 1.5, "голова в сцене раздувается и опадает")
+		var t := s * 0.1
+		view.sync(t)
+		near(view.breath_of(0), EelView.breath_k(0, t, view.wag_k[0], view.ring_k[0]), 1e-4,
+			"uniform вдоха — по формуле")
+		var d := EcoEelModel.deform(head_v, view.chains[0], view.flat_of(0), view.breath_of(0))
+		var d0 := EcoEelModel.deform(head_v, view.chains[0], Vector2.ONE, 0.0)
+		widths.append(Vector2(d.x, d.y).length() / maxf(1e-6, Vector2(d0.x, d0.y).length()))
+		var tail := EcoEelModel.deform(tail_v, view.chains[0], view.flat_of(0), view.breath_of(0))
+		var tail0 := EcoEelModel.deform(tail_v, view.chains[0], Vector2.ONE, 0.0)
+		near(tail.distance_to(tail0), 0.0, 1e-4, "хвост не дышит")
+	ok(widths.max() > 1.02 and widths.min() < 0.98, "голова в сцене раздувается и опадает: %.3f…%.3f" % [
+		widths.min(), widths.max()])
 	view.queue_free()
 	await frames(1)
 
 
-## Глаз вдали (#970): шар глаза 0,07 м с 45 м меньше пикселя — поверх него пятно постоянного углового размера,
-## только пока корабль в полосе знака (не вблизи — там глаз виден сам, не дальше GLINT_OFF).
+## Глаз вдали (#970): глаза модели (EcoEelModel.EYES) с 45 м меньше пикселя — поверх них пятно постоянного
+## углового размера, только пока корабль в полосе знака (не вблизи — там глаз виден сам, не дальше GLINT_OFF).
 func test_eye_glint_by_distance() -> void:
 	eq(EcoEel.glint(5.0).y, 0.0, "вблизи пятна нет")
 	near(EcoEel.glint(45.0).y, 1.0, 1e-6, "с 45 м (шаг 32k) — в полную силу")
@@ -680,7 +688,7 @@ func test_view_eye_glint() -> void:
 	var g := EelView.transform_at(view.glint_buffer, 0, EelView.CSTRIDE)
 	var head := e.segs[0]
 	ok(g.origin.distance_to(head) < 1.0, "пятно у головы, %.2f м" % g.origin.distance_to(head))
-	var eye := EelView.transform_at(view.organ_buffer, eels.eels.size() * (EcoEel.SEGS - 1), EelView.CSTRIDE).origin
+	var eye := view.eye_at(e, 0)
 	near(eye.distance_to(w.ship.pos) - g.origin.distance_to(w.ship.pos), EelView.GLINT_LIFT, 1e-3,
 		"на GLINT_LIFT ближе к кораблю, чем глаз")
 	ok(g.basis.get_scale().x > 0.9, "пятно крупное: %.2f м" % g.basis.get_scale().x)
@@ -708,61 +716,33 @@ func test_eco_view_has_eels() -> void:
 	await frames(1)
 
 
-## Внутренности и глаза — один MultiMesh (#849): звенья без своего света, за ними глаза у головы, светятся сами.
-func _check_organs(view: EelView, e: EcoEel.Eel) -> void:
-	var mm := view.organs.multimesh
-	var n := view.eels.eels.size()
-	var organ_n := n * (EcoEel.SEGS - 1)
-	eq(mm.instance_count, organ_n + n * EelView.EYES.size(), "звенья и глаза в одном MultiMesh")
-	ok(mm.use_colors, "цвет экземпляра")
-	ok(view.find_child("Глаза", false, false) == null, "отдельного узла глаз нет")
-	var mat := (mm.mesh as SphereMesh).material as ShaderMaterial
-	ok(mat != null and mat.shader == EcoShaders.shader(EcoShaders.PLANT), "общий шейдер растений, нового нет")
-	var buf := view.organ_buffer
-	eq(buf.size(), mm.instance_count * EelView.CSTRIDE, "буфер с цветами")
-	near(buf[EelView.STRIDE + 3], 0.0, 1e-6, "звено без своего света")
-	var eye := organ_n + e.index * EelView.EYES.size()
-	near(buf[eye * EelView.CSTRIDE + EelView.STRIDE + 3], 1.0, 1e-6, "глаз светится сам")
-	near(buf[eye * EelView.CSTRIDE + EelView.STRIDE], EelView.EYE.r, 1e-6, "глаз красный")
-	near(buf[EelView.STRIDE], EelView.ORGANS.r, 1e-6, "звено — цвета внутренностей")
-	var tr := EelView.transform_at(buf, eye, EelView.CSTRIDE)
-	# голова дышит (Б3): глаз едет с ней — не дальше вдоха и не ближе выдоха
-	var d := tr.origin.distance_to(e.segs[0])
-	ok(d <= (EelView.EYES[0] * EelView.head_scale(1.0)).length() + 1e-3
-		and d >= (EelView.EYES[0] * EelView.head_scale(-1.0)).length() - 1e-3, "глаз у головы: %.3f" % d)
-	near(tr.basis.get_scale().x, EelView.EYE_R, 1e-4, "глаз маленький")
-
-
-## Б6: на «Экономно» оболочка звеньев — грубый шар (треугольников вдвое меньше), экземпляров и вызовов столько же,
-## расстановка та же; сброс мира уровень не теряет, назад — обычный шар.
-func test_view_lite_coarse_shell() -> void:
+## Б6: на «Экономно» тело — та же модель (5 754 треугольника одной особи в бюджете обоих уровней; прозрачная
+## оболочка — одна поверхность вместо прежних 13 перекрывающихся сфер), уровень запоминается, сброс мира его
+## не теряет, назад — тот же меш.
+func test_view_lite_same_model() -> void:
 	var view := EcoView.new()
 	view.ground = Seabed.height
 	tree.root.add_child(view)
 	await frames(1)
 	var ev := view.eel_view
-	var full := ev.shell.multimesh.mesh.get_faces().size()
-	var count := ev.shell.multimesh.instance_count
+	var mesh := ev.bodies[0].mesh
 	var children := ev.get_child_count()
 	view.set_lite(true)
 	ok(ev.lite, "стеклоусты — на «Экономно»")
-	var sm := ev.shell.multimesh.mesh as SphereMesh
-	eq(Vector2i(sm.radial_segments, sm.rings), EelView.SHELL_LITE, "грубый шар")
-	ok(sm.get_faces().size() * 2 <= full, "треугольников оболочки вдвое меньше: %d из %d" % [sm.get_faces().size() / 3, full / 3])
-	ok(sm.material == null or sm.material is StandardMaterial3D, "материал оболочки тот же вид")
-	eq(ev.shell.multimesh.instance_count, count, "звеньев столько же")
+	eq(ev.bodies[0].mesh, mesh, "меш тот же — модель на обоих уровнях")
 	eq(ev.get_child_count(), children, "вызовов столько же")
+	ok(not view.lite_views().has(ev), "второго варианта меша нет — вид не в сборке заранее (#1798)")
 	var ship := EcoLink.ShipState.new()
 	ship.pos = view.eels.eels[0].segs[0] + Vector3(0, 3, 10)
 	view.step(0.05, ship)
-	near(EelView.transform_at(ev.shell_buffer, 0).origin.distance_to(view.eels.eels[0].segs[0]), 0.0, 1e-4,
+	near(ev.bodies[0].transform.origin.distance_to(view.eels.eels[0].segs[0]), 0.0, 1e-4,
 		"голова на месте")
 	view.ground = Seabed.height   # сброс мира — вид пересобирается
 	ev = view.eel_view
-	ok(ev.lite and (ev.shell.multimesh.mesh as SphereMesh).rings == EelView.SHELL_LITE.y, "сброс мира — снова «Экономно»")
+	ok(ev.lite and ev.bodies[0].mesh == mesh, "сброс мира — снова «Экономно», модель та же")
 	view.set_lite(false)
-	eq((ev.shell.multimesh.mesh as SphereMesh).radial_segments, EelView.SHELL_SPHERE.x, "назад — обычный шар")
-	eq(ev.shell.multimesh.mesh.get_faces().size(), full, "треугольников как было")
+	ok(not ev.lite, "назад — «Обычно»")
+	eq(ev.bodies[0].mesh, mesh, "меш всё тот же")
 	view.queue_free()
 	await frames(1)
 
@@ -812,10 +792,9 @@ func test_wag_ramps_in_and_out() -> void:
 	near(EelView.wag_amp(0.5), 0.5, 1e-6, "середина — половина размаха")
 
 
-## Сдвиг вбок звена хвоста от его места в мире.
+## Сдвиг вбок звена хвоста от его места в мире — по цепи хребта, которую вид отдал шейдеру.
 func _tail_off(view: EelView, e: EcoEel.Eel) -> float:
-	var k := EcoEel.SEGS - 1
-	return EelView.transform_at(view.shell_buffer, e.index * EcoEel.SEGS + k).origin.distance_to(e.segs[k])
+	return view.wag_off(e, EcoEel.SEGS - 1)
 
 
 func test_ring_flattens_smoothly() -> void:
@@ -857,13 +836,6 @@ func test_ring_flattens_smoothly() -> void:
 	view.queue_free()
 
 
-## Ширина присоски первого стеклоуста по отношению к голове (1 — круглая).
+## Ширина присоски первого стеклоуста (1 — круглая) по uniform, отданному шейдеру.
 func _ring_width(view: EelView) -> float:
-	var b := _basis(view.ring_buffer, 0)
-	var hb := EelView._look(view.eels.eels[0].face)
-	return (hb.inverse() * b).x.length()
-
-
-func _basis(buf: PackedFloat32Array, o: int) -> Basis:
-	return Basis(Vector3(buf[o], buf[o + 4], buf[o + 8]), Vector3(buf[o + 1], buf[o + 5], buf[o + 9]),
-		Vector3(buf[o + 2], buf[o + 6], buf[o + 10]))
+	return view.flat_of(0).x
