@@ -258,6 +258,30 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		kc.make_current()
 		print("skreb: скребун %d в (%.1f; %.1f; %.1f), курс %.0f°, корабль в %.1f м, камера в %.1f м" % [
 			n, gp.x, gp.y, gp.z, rad_to_deg(gz.dir), (gp - ship_at).length(), dist])
+	if kv.has("eel"):  # eel=1 — стеклоуст крупным планом (встройка MOD-025, #2107): корабль носом в 15 м от логова,
+		# мир идёт eel_t=<с> (стеклоуст плывёт к стеклу и присасывается, ~20–25 с), камера снаружи стекла сбоку
+		var ee: EcoEel = g.eco.eels
+		var e := ee.eels[0]
+		e.cd = 0.0
+		var ship_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
+		g.helm.yaw = atan2(e.lair.x - ship_at.x, e.lair.z - ship_at.z)
+		g.helm.turn = 0.0
+		g.park_at(ship_at)
+		var dt := 1.0 / 30.0
+		for i in int(float(kv.get("eel_t", "30")) / dt):
+			g.step(dt)
+		var head: Vector3 = e.segs[0]
+		var mid := (head + e.segs[EcoEel.SEGS - 1]) / 2.0
+		var kc := Camera3D.new()
+		kc.fov = Deck.FOV
+		kc.far = 400.0
+		g.add_child(kc)
+		kc.global_position = cam_above(mid - e.face * 3.5 + Vector3(0, 1.2, 0))
+		kc.look_at(mid)
+		kc.make_current()
+		print("eel: режим %s, голова (%.1f; %.1f; %.1f), корабль в %.1f м от логова" % [
+			EcoEel.Mode.keys()[e.mode], head.x, head.y, head.z,
+			(g.eco.world.ship.pos - e.lair).length()])
 	if kv.has("grot") or kv.has("grot_t"):  # grot=x,z;… — круг гротовика на пробу; grot_t=<с> — он один прошёл столько
 		# секунд круга, корабль в grot_dist м от него (grot_cam=bok|nos|korma|mid), за штурвалом — штатная камера (#1400)
 		if kv.has("grot"):

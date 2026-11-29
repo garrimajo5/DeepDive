@@ -1,60 +1,121 @@
 class_name EelView
 extends Node3D
-## Стеклоусты в сцене (initEels/eelRender в js/creatures.js; ART-006, `docs/concept-art/stekloust-skrebun.md`): четыре
-## MultiMesh на всех — камни логов (бурые, гранёные), прозрачная оболочка (#9AD9E8, звенья тела и голова), внутренности
-## вместе с глазами (#607F89 без своего света и два красных глаза #E34D50, светятся сами — единственный свет вида;
-## один шар, цвет экземпляра, свет глаз — по альфе цвета на общем шейдере растений `EcoShaders.Plant.TENTACLE`,
-## #849: было два вызова отрисовки) и кольцо присоски у пасти (на стекле расплющено). Муть у дна (EcoEelDust: клуб у устья при выходе и возвращении, след у дна в броске) —
-## дочерний MultiMesh «Муть» в мировых координатах, общий шейдер EcoShaders.MIST (INK). Стоит на слое отмели
-## (OceanView.LAYER_WORLD).
-## «Экономно» (`set_lite`, Б6): оболочка звеньев — шар грубее (SHELL_LITE: 7 × 4 вместо 10 × 6, треугольников вдвое
-## меньше; прозрачные звенья накладываются друг на друга — перерисовка у окна тоже меньше), внутренности, глаза, мир и
-## муть не меняются, вызовов столько же; сброс мира уровень не теряет.
+## Стеклоусты в сцене (initEels/eelRender в js/creatures.js; ART-006, `docs/concept-art/stekloust-skrebun.md`):
+## камни логов (бурые, гранёные, MultiMesh), тело — моделью MOD-025 (EcoEelModel: один MeshInstance3D на
+## стеклоуста, две поверхности — непрозрачные ткани с глазами и прозрачная оболочка; тело гнёт шейдер по цепи
+## хребта мира: пасть + segs[1..13], формула — EcoEelModel.deform), глаза вдали — красное пятно лицом к камере
+## (#970), муть у дна (EcoEelDust) — дочерний MultiMesh «Муть» в мировых координатах, общий шейдер
+## EcoShaders.MIST (INK). Стоит на слое отмели (OceanView.LAYER_WORLD).
+## Виляние тела (WAG), дыхание головы (BREATH_*) и расплющивание присоски на стекле (RING_FLAT) — те же доли,
+## что у процедурной формы (wag_k, ring_k, breath_k): их несут uniform-ы шейдера (chain, ratio, suck_scale,
+## breath); числа деформации в шейдере совпадают с константами EcoEelModel (держать равными).
+## «Экономно» (`set_lite`, Б6): модель одна на оба уровня — 5 754 треугольника одной особи в бюджете даже
+## «Экономно», а перерисовка прозрачной оболочки меньше прежних 13 перекрывающихся сфер; флаг хранится,
+## меш и вызовы не меняются, сброс мира уровень не теряет. Второго варианта меша нет — в EcoView.lite_views
+## вид не входит (#1798).
 
-const SHELL := Color(0.604, 0.851, 0.91, 0.3)   ## #9AD9E8, прозрачный край
-const SHELL_GLOW := Color("16323a")
-const ORGANS := Color("607f89")
-const EYE := Color("e34d50")
-const RING := Color("e8b8a8")
-const ROCK := Color("5f586c")
-## Звено k: радиус 0,34 · (1 − 0,7 k / SEGS) (в браузере 0,28), вытянуто вдоль тела в 2,6 раза; голова крупнее, чем
-## в браузере (0,3 × (1; 0,8; 1,6)) — по концепту ART-006 пасть-присоска шире тела: 0,46 × 0,4 × 0,6 м.
-const SEG_R := 0.34
-const SEG_STRETCH := 2.6
-const HEAD := Vector3(0.46, 0.4, 0.6)
-## Внутренности — 0,45 звена, чуть ниже оси; глаза — по бокам головы сверху; кольцо — у пасти.
-const ORGAN_K := 0.45
-const EYE_R := 0.07
-const EYES: Array[Vector3] = [Vector3(-0.24, 0.2, 0.3), Vector3(0.24, 0.2, 0.3)]
-const RING_AT := Vector3(0, 0, 0.56)
-const RING_FLAT := Vector3(1.35, 1.35, 0.5)
-## На ходу тело виляет: смещение вбок sin(10t − 0,9k) · 0,05k · доля виляния.
+## На ходу тело виляет: смещение звеньев вбок sin(10t − 0,9k) · 0,05k · доля виляния (волну несёт цепь хребта).
 const WAG := 0.05
 ## Доля виляния набирается и гаснет за WAG_RISE с (плавный шаг smoothstep): выплыл из логова, лёг на стекло —
-## хвост раскачивается или успокаивается. Раньше виляние включалось сразу — хвост (звено 13) прыгал вбок до 0,65 м
-## за кадр. Своё у каждого стеклоуста, считает вид по времени мира (у гостя — то же); время назад — сразу к цели.
+## хвост раскачивается или успокаивается. Своё у каждого стеклоуста, считает вид по времени мира (у гостя — то
+## же); время назад — сразу к цели.
 const WAG_RISE := 0.5
-## Присоска расплющивается по стеклу (RING_FLAT) и собирается обратно за RING_RISE с (Б3; раньше — за кадр:
-## кольцо шире на 35 % и вдвое тоньше, как только лёг на стекло или отпустил). Доля — `ring_k`, тем же шагом, что виляние.
+## Присоска расплющивается по стеклу (RING_FLAT) и собирается обратно за RING_RISE с (Б3). Доля — `ring_k`,
+## тем же шагом, что виляние.
 const RING_RISE := 0.4
 ## «Дыхание» (Б3, `breath`): пасть-присоска стеклоуста набирает воду и выталкивает её — голова шире на ± BREATH_W
-## и выше на ± BREATH_H за BREATH_T с (ритм ± BREATH_SPREAD и фаза — у каждого свои, `EcoVary`); длина та же —
-## пасть и кольцо присоски на месте, глаза едут с головой. Дышит, пока стоит (в логове или на стекле): на ходу
-## размах гаснет вместе с ростом виляния (1 − доля виляния — без скачка). На стекле присоска сосёт: голова дышит
-## в SUCK раз сильнее, кольцо в такт шире на ± RING_PULSE. По времени мира (у гостя то же); масштаб экземпляров
-## MultiMesh — даром, и на «Экономно».
+## и выше на ± BREATH_H за BREATH_T с (ритм ± BREATH_SPREAD и фаза — у каждого свои, `EcoVary`); длина та же.
+## Дышит, пока стоит (в логове или на стекле): на ходу размах гаснет вместе с ростом виляния (1 − доля виляния).
+## На стекле присоска сосёт: голова дышит в SUCK раз сильнее, кольцо в такт шире на ± RING_PULSE. По времени
+## мира (у гостя то же); шейдеру масштаб даром, и на «Экономно».
 const BREATH_T := 4.0
-const BREATH_W := 0.06
-const BREATH_H := 0.04
 const BREATH_SPREAD := 0.15
 const SUCK := 1.6
 const RING_PULSE := 0.08
+## Присоска на стекле: шире в 1,35 раза и вдвое тоньше (была у процедурного кольца, та же у чаши модели).
+const RING_FLAT := Vector3(1.35, 1.35, 0.5)
+## Запись экземпляра с цветом: трансформ и RGBA (буферы камней и пятен глаз).
 const STRIDE := 12
-## Запись экземпляра с цветом: трансформ и RGBA.
 const CSTRIDE := 16
-## Шар оболочки (меридианов, колец): обычный и на «Экономно».
-const SHELL_SPHERE := Vector2i(10, 6)
-const SHELL_LITE := Vector2i(7, 4)
+const ROCK := Color("5f586c")
+
+## Числа деформации в шейдерах — константы EcoEelModel (SUCK_Z, LEN, BREATH_W/H): держать равными.
+const _VERT := """
+uniform vec3 chain[14];
+uniform float ratio = 1.0;
+uniform vec2 suck_scale = vec2(1.0, 1.0);
+uniform float breath = 0.0;
+
+void vertex() {
+	vec3 v = VERTEX;
+	float suck = smoothstep(-0.300, -0.176, v.z);
+	v.xy *= mix(1.0, suck_scale.x, suck);
+	v.z *= mix(1.0, suck_scale.y, suck);
+	float dm = clamp(-v.z, 0.0, 5.0);
+	float bw = 1.0 - smoothstep(0.0, 0.8, dm);
+	v.x *= 1.0 + breath * 0.06 * bw;
+	v.y *= 1.0 + breath * 0.04 * bw;
+	float need = dm * ratio;
+	vec3 at = chain[0];
+	vec3 dir = normalize(chain[0] - chain[1] + vec3(0.0, 0.0, 1e-6));
+	for (int k = 0; k < 13; k++) {
+		vec3 d = chain[k + 1] - chain[k];
+		float len = length(d);
+		if (need <= len || k == 12) {
+			float f = len > 1e-5 ? clamp(need / len, 0.0, 1.0) : 0.0;
+			at = mix(chain[k], chain[k + 1], f);
+			vec3 t0 = len > 1e-5 ? -d / len : vec3(0.0, 0.0, 1.0);
+			vec3 t1 = normalize(chain[k] - chain[min(k + 2, 13)] + vec3(0.0, 0.0, 1e-6));
+			dir = normalize(mix(t1, t0, f) + vec3(0.0, 0.0, 1e-6));
+			break;
+		}
+		need -= len;
+	}
+	vec3 side = abs(dir.y) < 0.98 ? cross(vec3(0.0, 1.0, 0.0), dir) : cross(vec3(1.0, 0.0, 0.0), dir);
+	side = normalize(side);
+	vec3 up = cross(dir, side);
+	VERTEX = at + side * v.x + up * v.y;
+	NORMAL = normalize(side * NORMAL.x + up * NORMAL.y + dir * NORMAL.z);
+}
+"""
+
+## Ткани и глаза (непрозрачные): карта цвета модели, свечение радужек (emissiveFactor GLB, уже linear).
+const SHADER_OPAQUE := """
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D skin : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D glow_mask : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec3 glow_color = vec3(0.7681511, 0.0742136, 0.0802198);
+uniform float rough = 0.5;
+uniform float spec = 0.5;
+""" + _VERT + """
+void fragment() {
+	ALBEDO = texture(skin, UV).rgb;
+	ROUGHNESS = rough;
+	SPECULAR = spec;
+	EMISSION = texture(glow_mask, UV).rgb * glow_color;
+}
+"""
+
+## Оболочка с плавниками: карта цвета и альфы модели, без записи глубины (порядок прозрачности как у
+## процедурной оболочки), слабое своё свечение — как SHELL_GLOW прежней формы (#16323a к #9AD9E8).
+const SHADER_SHELL := """
+shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_disabled;
+uniform sampler2D membrane : source_color, filter_linear_mipmap, repeat_disable;
+uniform float rough = 0.3;
+uniform float spec = 0.5;
+uniform float shell_glow = 0.06;
+""" + _VERT + """
+void fragment() {
+	vec4 tex = texture(membrane, UV);
+	ALBEDO = tex.rgb;
+	ALPHA = tex.a;
+	ROUGHNESS = rough;
+	SPECULAR = spec;
+	EMISSION = tex.rgb * shell_glow;
+}
+"""
 
 var eels: EcoEel
 ## Доля виляния каждого стеклоуста 0…1 и время мира прошлой расстановки (NAN — ещё не было).
@@ -62,15 +123,16 @@ var wag_k := PackedFloat32Array()
 ## Доля «присоска расплющена» каждого стеклоуста 0…1 (RING_RISE).
 var ring_k := PackedFloat32Array()
 var _wag_t := NAN
-## «Экономно» (set_lite).
+## «Экономно» (set_lite): флаг уровня; меш один на оба уровня (см. шапку).
 var lite := false
-## Шар оболочки по уровню (#1798): смена «Экономно» его не пересобирает.
-var _variants := {}
 var rocks: MultiMeshInstance3D
-var shell: MultiMeshInstance3D
-## Внутренности и глаза одним MultiMesh (#849): сначала n · (SEGS − 1) звеньев, потом n · 2 глаза.
-var organs: MultiMeshInstance3D
-var rings: MultiMeshInstance3D
+## Тело каждого стеклоуста — MeshInstance3D с моделью; материалы поверхностей (своя цепь хребта) — в mats.
+var bodies: Array[MeshInstance3D] = []
+var mats: Array = []
+## Последняя цепь хребта каждого стеклоуста в осях головы (для тестов и пятна глаз).
+var chains: Array[PackedVector3Array] = []
+## Последняя доля вдоха каждого стеклоуста (для eye_at).
+var breaths := PackedFloat32Array()
 ## Глаза вдали (#970): мягкое красное пятно лицом к камере на каждом глазу (EcoEel.glint), общий шейдер мути
 ## EcoShaders.MIST (INK) — своего шейдера нет. Корабль ближе GLINT_NEAR или дальше GLINT_OFF — узел скрыт.
 ## Цвет пятна ярче единицы (GLINT_GAIN): туман воды на 45 м смешивает его с цветом воды, и обычный красный
@@ -84,12 +146,6 @@ const GLINT_GAIN := 4.0
 const GLINT_ALPHA := 0.95
 ## Пятно чуть впереди глаза к кораблю, чтобы голова его не закрывала.
 const GLINT_LIFT := 0.25
-## Последние буферы (для тестов).
-var shell_buffer := PackedFloat32Array()
-var ring_buffer := PackedFloat32Array()
-
-## Буфер внутренностей и глаз (трансформ и цвет экземпляра, CSTRIDE): цвета пишутся один раз при сборке.
-var organ_buffer := PackedFloat32Array()
 ## Муть от угрей и её MultiMesh; буфер мути — для тестов.
 var dust := EcoEelDust.new()
 var dust_view: MultiMeshInstance3D
@@ -103,110 +159,53 @@ var _dust := EcoDustBuffer.new()
 func _init(system: EcoEel, lite_on := false) -> void:
 	eels = system
 	name = "Стеклоусты"
+	lite = lite_on
 	var n := eels.eels.size()
 	rocks = EcoMM.instance(self, "Камни логов", build_rock(), n * EcoEel.ROCKS.size(), false)
-	lite = lite_on
-	shell = EcoMM.instance(self, "Оболочка", build_shell(lite), n * EcoEel.SEGS, false)
-	organs = EcoMM.instance(self, "Внутренности", _sphere(6, 4, _organ_material()), n * (EcoEel.SEGS - 1 + EYES.size()),
-		true)
-	_paint_organs(n)
-	rings = EcoMM.instance(self, "Присоска", _ring(), n, false)
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
 	quad.material = EcoShaders.mist(EcoShaders.Mist.INK)
-	glints = EcoMM.instance(self, "Глаза вдали", quad, n * EYES.size(), true)
+	glints = EcoMM.instance(self, "Глаза вдали", quad, n * EcoEelModel.EYES.size(), true)
+	var body_mesh := EcoEelModel.mesh()
+	for e in eels.eels:
+		var mi := MeshInstance3D.new()
+		mi.name = "Тело %d" % e.index
+		mi.layers = OceanView.LAYER_WORLD
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.mesh = body_mesh
+		var pair := [_opaque_material(), _shell_material()]
+		mi.set_surface_override_material(EcoEelModel.OPAQUE, pair[0])
+		mi.set_surface_override_material(EcoEelModel.SHELL, pair[1])
+		add_child(mi)
+		bodies.append(mi)
+		mats.append(pair)
+		chains.append(PackedVector3Array())
 	dust_view = GrazerView.build_dust(EcoEelDust.POOL)
 	add_child(dust_view)
 	_place_rocks()
 	sync(0.0)
 
 
-## «Экономно»: оболочка — грубый шар; назад — обычный.
+## «Экономно»: меш один на оба уровня — только запомнить флаг (см. шапку).
 func set_lite(on: bool) -> void:
-	if lite == on:
-		return
-	_variants[lite] = shell.multimesh.mesh
-	if not _variants.has(on):
-		prefetch_lite()
 	lite = on
-	shell.multimesh.mesh = _variants[on]
 
 
-## Собрать второй вариант оболочки заранее (EcoView.prefetch_lite); вид не меняется. Материал — нынешний
-## (ободок и свечение мира не теряются, #1798). true — собирали.
-func prefetch_lite() -> bool:
-	var other := not lite
-	if _variants.has(other):
-		return false
-	var m := build_shell(other)
-	m.material = (shell.multimesh.mesh as PrimitiveMesh).material
-	_variants[other] = m
-	return true
-
-
-## Шар оболочки звена (на «Экономно» — SHELL_LITE).
-static func build_shell(lite_on := false) -> SphereMesh:
-	var k := SHELL_LITE if lite_on else SHELL_SPHERE
-	return _sphere(k.x, k.y, _shell_material())
-
-
-static func _sphere(radial: int, rings_n: int, mat: Material, r: float = 1.0) -> SphereMesh:
-	var m := SphereMesh.new()
-	m.radius = r
-	m.height = r * 2.0
-	m.radial_segments = radial
-	m.rings = rings_n
-	m.material = mat
-	return m
-
-
-static func _shell_material() -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = SHELL
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-	mat.emission_enabled = true
-	mat.emission = SHELL_GLOW
-	mat.roughness = 0.2
+## Ткани и глаза: модель, красные радужки светятся сами (единственный свет вида).
+static func _opaque_material() -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = EcoShaders.shader(SHADER_OPAQUE)
+	mat.set_shader_parameter("skin", EcoEelModel.skin)
+	mat.set_shader_parameter("glow_mask", EcoEelModel.glow)
 	return mat
 
 
-## Внутренности и глаза: шейдер щупалец хватня (Plant.TENTACLE) без колыхания и просвета — цвет экземпляра в
-## альбедо, альфа цвета 1 — светится сам (глаз), 0 — без своего света.
-static func _organ_material() -> ShaderMaterial:
-	return EcoShaders.plant(EcoShaders.Plant.TENTACLE, {"rough": 0.8, "spec": 0.4, "tip_glow": Vector2(0.0, 1.0),
-		"back": Vector3.ZERO})
-
-
-## Цвета экземпляров внутренностей и глаз. Цвет экземпляра — sRGB как есть: снимок сверен с прежним
-## StandardMaterial (#607F89), с переводом в линейный внутренности выходили на четверть темнее.
-func _paint_organs(n: int) -> void:
-	var organ_n := n * (EcoEel.SEGS - 1)
-	organ_buffer.resize(organs.multimesh.instance_count * CSTRIDE)
-	var oc := ORGANS
-	var ec := EYE
-	for i in organs.multimesh.instance_count:
-		var c := Color(oc, 0.0) if i < organ_n else Color(ec, 1.0)
-		var o := i * CSTRIDE + STRIDE
-		organ_buffer[o] = c.r; organ_buffer[o + 1] = c.g; organ_buffer[o + 2] = c.b; organ_buffer[o + 3] = c.a
-
-
-static func _flat(c: Color) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = c
-	mat.roughness = 0.8
+## Прозрачная оболочка с плавниками.
+static func _shell_material() -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = EcoShaders.shader(SHADER_SHELL)
+	mat.set_shader_parameter("membrane", EcoEelModel.membrane)
 	return mat
-
-
-## Кольцо присоски: тор 0,24…0,34 м, ось — вперёд (+Z).
-static func _ring() -> TorusMesh:
-	var m := TorusMesh.new()
-	m.inner_radius = 0.24
-	m.outer_radius = 0.34
-	m.rings = 16
-	m.ring_segments = 6
-	m.material = _flat(RING)
-	return m
 
 
 ## Камень логова: гранёный шар радиуса 1 (додекаэдр с неровностями 0,18, как G.jitter в js/world.js) — вершины
@@ -276,7 +275,7 @@ static func breath_k(i: int, t: float, wag: float, ring: float) -> float:
 
 ## Множитель размера головы по доле дыхания: шире и выше, длина та же.
 static func head_scale(k: float) -> Vector3:
-	return Vector3(1.0 + BREATH_W * k, 1.0 + BREATH_H * k, 1.0)
+	return Vector3(1.0 + EcoEelModel.BREATH_W * k, 1.0 + EcoEelModel.BREATH_H * k, 1.0)
 
 
 ## Множитель кольца присоски: на стекле (ring) — в такт дыханию шире, вне стекла — круглое как было.
@@ -300,21 +299,24 @@ const ROCK_GROW := 3.0
 func sync(t: float, ship: EcoLink.ShipState = null, flow := Vector3.ZERO, ground := Callable()) -> void:
 	_sync_dust(t, ship, flow, ground)
 	var n := eels.eels.size()
-	shell_buffer.resize(n * EcoEel.SEGS * STRIDE)
-	var eye0 := n * (EcoEel.SEGS - 1)
-	ring_buffer.resize(n * STRIDE)
-	glint_buffer.resize(n * EYES.size() * CSTRIDE)
+	glint_buffer.resize(n * EcoEelModel.EYES.size() * CSTRIDE)
 	var lit := false
 	var dt := t - _wag_t
 	var snap := is_nan(_wag_t) or dt < 0.0 or wag_k.size() != n
 	_wag_t = t
 	wag_k.resize(n)
 	ring_k.resize(n)
+	breaths.resize(n)
 	for e in eels.eels:
 		var segs := e.segs
 		wag_k[e.index] = wag_step(wag_k[e.index], e.moving(), dt, snap)
 		ring_k[e.index] = wag_step(ring_k[e.index], e.latched(), dt, snap, RING_RISE)
 		var amp := wag_amp(wag_k[e.index])
+		var hb := _look(e.face)
+		var inv := hb.inverse()
+		var chain := PackedVector3Array()
+		chain.resize(EcoEelModel.CHAIN)
+		chain[0] = Vector3(0, 0, EcoEelModel.MOUTH_Z)   # пасть впереди точки головы (процедурное кольцо было там)
 		for k in range(1, EcoEel.SEGS):
 			var dir := segs[k - 1] - segs[k]
 			if dir.length_squared() < 1e-6:
@@ -323,39 +325,33 @@ func sync(t: float, ship: EcoLink.ShipState = null, flow := Vector3.ZERO, ground
 			var side := Vector3(dir.z, 0.0, -dir.x)
 			side = side.normalized() if side.length_squared() > 1e-6 else Vector3.RIGHT
 			var pos := segs[k] + side * (sin(t * 10.0 - k * 0.9) * WAG * k * amp)
-			var r := SEG_R * (1.0 - float(k) / EcoEel.SEGS * 0.7)
-			var b := _look(dir)
-			EcoMM.put(shell_buffer, (e.index * EcoEel.SEGS + k) * STRIDE,
-				Transform3D(b.scaled_local(Vector3(r, r * 0.85, r * SEG_STRETCH)), pos))
-			EcoMM.put(organ_buffer, (e.index * (EcoEel.SEGS - 1) + k - 1) * CSTRIDE,
-				Transform3D(b.scaled_local(Vector3(r, r * 0.8, r * SEG_STRETCH) * ORGAN_K), pos - Vector3(0, r * 0.15, 0)))
-		var hb := _look(e.face)
-		var head := Transform3D(hb, segs[0])
+			chain[k] = inv * (pos - segs[0])
 		var bk := breath_k(e.index, t, wag_k[e.index], ring_k[e.index])
-		var hs := head_scale(bk)
-		EcoMM.put(shell_buffer, e.index * EcoEel.SEGS * STRIDE, Transform3D(hb.scaled_local(HEAD * hs), segs[0]))
-		for j in EYES.size():
-			var eye := head * (EYES[j] * hs)
-			EcoMM.put(organ_buffer, (eye0 + e.index * EYES.size() + j) * CSTRIDE,
-				Transform3D(hb.scaled_local(Vector3.ONE * EYE_R), eye))
+		breaths[e.index] = bk
+		var rs := ring_scale(ring_k[e.index]) * ring_pulse(bk, ring_k[e.index])
+		var ratio := EcoEelModel.chain_len(chain) / EcoEelModel.LEN
+		chains[e.index] = chain
+		for m: ShaderMaterial in mats[e.index]:
+			m.set_shader_parameter("chain", chain)
+			m.set_shader_parameter("ratio", ratio)
+			m.set_shader_parameter("suck_scale", Vector2(rs.x, rs.z))
+			m.set_shader_parameter("breath", bk)
+		bodies[e.index].transform = Transform3D(hb, segs[0])
+		for j in EcoEelModel.EYES.size():
+			var eye := eye_at(e, j)
 			var g := Vector2.ZERO
 			var to := Vector3.ZERO
 			if ship:
 				to = ship.pos - eye
 				g = EcoEel.glint(to.length())
 			lit = lit or g.y > 0.0
-			var o := (e.index * EYES.size() + j) * CSTRIDE
+			var o := (e.index * EcoEelModel.EYES.size() + j) * CSTRIDE
 			EcoMM.put(glint_buffer, o, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * g.x * 2.0),
 				eye + to.normalized() * GLINT_LIFT))
 			glint_buffer[o + STRIDE] = GLINT_COLOR.r * GLINT_GAIN
 			glint_buffer[o + STRIDE + 1] = GLINT_COLOR.g * GLINT_GAIN
 			glint_buffer[o + STRIDE + 2] = GLINT_COLOR.b * GLINT_GAIN
 			glint_buffer[o + STRIDE + 3] = GLINT_ALPHA * g.y
-		var rb := hb.scaled_local(ring_scale(ring_k[e.index]) * ring_pulse(bk, ring_k[e.index])) * Basis(Vector3.RIGHT, PI / 2.0)
-		EcoMM.put(ring_buffer, e.index * STRIDE, Transform3D(rb, head * RING_AT))
-	EcoMM.send(shell, shell_buffer)
-	EcoMM.send(organs, organ_buffer)
-	EcoMM.send(rings, ring_buffer)
 	glints.visible = lit
 	if lit:
 		EcoMM.send(glints, glint_buffer)
@@ -365,6 +361,29 @@ func _sync_dust(t: float, ship: EcoLink.ShipState, flow: Vector3, ground: Callab
 	dust.update(eels, t, ship.pos if ship else Vector3(1e6, 0, 1e6), ground)
 	_dust.pack(dust.dust, t, flow, ship, EcoEelDust.COLOR, EcoEelDust.LIT, Seabed.mesh_height)
 	_dust.upload(dust_view)   # буфер — только когда изменился (#133), пустой слой спрятан (#849)
+
+
+## Глаз j стеклоуста e в мире: центр из notes MOD-025, деформирован теми же цепью, присоской и вдохом,
+## что шейдер (EcoEelModel.deform).
+func eye_at(e: EcoEel.Eel, j: int) -> Vector3:
+	var p := EcoEelModel.deform(EcoEelModel.EYES[j], chains[e.index], flat_of(e.index), breaths[e.index])
+	return Transform3D(_look(e.face), e.segs[0]) * p
+
+
+## Сдвиг точки хребта k (1..13) от виляния, м — для тестов плавности.
+func wag_off(e: EcoEel.Eel, k: int) -> float:
+	var inv := _look(e.face).inverse()
+	return (chains[e.index][k] - inv * (e.segs[k] - e.segs[0])).length()
+
+
+## Ширина и толщина присоски стеклоуста i (uniform шейдера): (1, 1) — круглая, (1,35…, 0,5) — на стекле.
+func flat_of(i: int) -> Vector2:
+	return mats[i][0].get_shader_parameter("suck_scale")
+
+
+## Доля вдоха стеклоуста i (uniform шейдера) — для тестов дыхания.
+func breath_of(i: int) -> float:
+	return mats[i][0].get_shader_parameter("breath")
 
 
 ## Поворот, у которого +Z смотрит вдоль dir (голова — пастью вперёд).
