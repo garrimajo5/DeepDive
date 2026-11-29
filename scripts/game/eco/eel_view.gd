@@ -84,6 +84,7 @@ void vertex() {
 ## emissiveFactor GLB, уже linear), у оболочки — своё слабое свечение shell_glow (как SHELL_GLOW прежней
 ## формы, #16323a к #9AD9E8); альфа — из карт (у тканей везде 1, у оболочки 0,26–0,37). Глубину не пишет
 ## никто: существо прозрачное по замыслу (#2124), оболочка глубины не писала и в процедурной форме.
+## Свечение — через общий приём eco_bio (EcoGlow, Б1), шероховатость и блик — uniform-ы EcoSurface.
 const SHADER_BODY := """
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_disabled;
@@ -94,14 +95,14 @@ uniform float glow_k = 0.0;
 uniform float shell_glow = 0.0;
 uniform float rough = 0.5;
 uniform float spec = 0.5;
-""" + _VERT + """
+""" + EcoGlow.GLSL + _VERT + """
 void fragment() {
 	vec4 tex = texture(skin, UV);
 	ALBEDO = tex.rgb;
 	ALPHA = tex.a;
 	ROUGHNESS = rough;
 	SPECULAR = spec;
-	EMISSION = texture(glow_mask, UV).rgb * glow_color * glow_k + tex.rgb * shell_glow;
+	EMISSION = eco_bio(texture(glow_mask, UV).rgb * glow_color * glow_k + tex.rgb * shell_glow);
 }
 """
 
@@ -179,24 +180,29 @@ func set_lite(on: bool) -> void:
 	lite = on
 
 
-## Ткани и глаза: модель, красные радужки светятся сами (единственный свет вида).
+## Ткани и глаза: модель, красные радужки светятся сами (единственный свет вида). Шероховатость и блик —
+## «студень» EcoSurface (бывшие «Внутренности»; узел один, EcoSurface.apply по имени не ставит — числа здесь).
 static func _opaque_material() -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = EcoShaders.shader(SHADER_BODY)
 	mat.set_shader_parameter("skin", EcoEelModel.skin)
 	mat.set_shader_parameter("glow_mask", EcoEelModel.glow)
 	mat.set_shader_parameter("glow_k", 1.0)
+	mat.set_shader_parameter("rough", EcoSurface.KINDS["студень"].x)
+	mat.set_shader_parameter("spec", EcoSurface.KINDS["студень"].y)
 	return mat
 
 
-## Прозрачная оболочка с плавниками (шейдер общий с тканями, #279).
+## Прозрачная оболочка с плавниками (шейдер общий с тканями, #279): «стекло» EcoSurface, как прежняя
+## «Оболочка»; своё свечение — как SHELL_GLOW процедурной формы (#16323a к #9AD9E8).
 static func _shell_material() -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = EcoShaders.shader(SHADER_BODY)
 	mat.set_shader_parameter("skin", EcoEelModel.membrane)
 	mat.set_shader_parameter("glow_mask", EcoEelModel.glow)
 	mat.set_shader_parameter("shell_glow", 0.06)
-	mat.set_shader_parameter("rough", 0.3)
+	mat.set_shader_parameter("rough", EcoSurface.KINDS["стекло"].x)
+	mat.set_shader_parameter("spec", EcoSurface.KINDS["стекло"].y)
 	return mat
 
 

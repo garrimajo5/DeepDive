@@ -89,3 +89,15 @@ func test_deform_stretches_to_chain() -> void:
 	var tail := EcoEelModel.deform(Vector3(0.0, 0.0, -EcoEelModel.LEN), c, Vector2.ONE, 0.0)
 	near(tail.distance_to(c[EcoEelModel.CHAIN - 1]), 0.0, 1e-4, "хвост на месте и на редкой цепи")
 	near(EcoEelModel.chain_len(c), EcoEelModel.MOUTH_Z + 0.45 + 12.0 * 0.45, 1e-4, "длина цепи по звеньям")
+
+
+## Числа поверхностей: ткани — «студень», оболочка — «стекло» EcoSurface (узел «Тело N» один с двумя
+## поверхностями, EcoSurface.apply по имени узла их не различает — числа ставит EelView; таблица держит
+## только камни логов). Шейдер один на обе (#279), свечение — через общий приём eco_bio (Б1).
+func test_body_surface_kinds() -> void:
+	var op := EelView._opaque_material()
+	near(EcoSurface.read(op).distance_to(EcoSurface.KINDS["студень"]), 0.0, 1e-6, "ткани — студень")
+	var sh := EelView._shell_material()
+	near(EcoSurface.read(sh).distance_to(EcoSurface.KINDS["стекло"]), 0.0, 1e-6, "оболочка — стекло")
+	eq(op.shader, sh.shader, "шейдер один на обе поверхности")
+	ok(EcoGlow.has_uniform(op), "свечение через eco_bio")
