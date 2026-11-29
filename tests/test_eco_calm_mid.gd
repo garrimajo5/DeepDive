@@ -159,7 +159,12 @@ func test_tool_chain_done() -> void:
 
 ## Секунд стоянки середины, которые куртина прохода видна раскрытой курсом подхода (дальше — выходит из луча и
 ## через LIT_HOLD + сворачивание закрывается: 3,4–5,7 с на 16 зёрнах; экипаж поворачивает луч сам).
+## SEEN_LAMP (#2109, этап 1): луч теперь из килевой линзы корпуса MOD-028 (Searchlight.LAMP (0; −2,02; −11,25),
+## была (0; 0,8; −6,8)): конус касается куртины раньше на подходе (5,7 с после света, было ≥ 6,0) и покидает её
+## раньше у стоянки — худшее сворачивание по 16 зёрнам arrive + 2,13 с (было ≥ arrive + SEEN − dt·0,5); куртина
+## раскрыта в луче уже ~4 с подхода, поэтому намерение «видна раскрытой у стоянки» держится с запасом SEEN_LAMP.
 const SEEN := 3.0
+const SEEN_LAMP := 1.0
 
 
 ## Ход середины, как в `tools/mid_calm.gd` (без тёмной стоянки): свет у выхода из 00, PATH[0] → PATH[1] 5 м/с на
@@ -211,8 +216,9 @@ func _route_fern_pass(seed_value: int) -> Dictionary:
 
 
 ## Цепочка «прожектор → волнолист → моллюски» на ходу середины (решение гейм-дизайнера 08.11, #1400): куртина у
-## прохода попадает в луч на подходе (по `tools/mid_calm.gd` — 6,6–7,5 с после света), раскрывается на FEED_OPEN не
-## раньше, чем через FEED_OPEN / OPEN_RATE с в луче, — до стоянки и ещё SEEN с стоянки держится раскрытой;
+## прохода попадает в луч на подходе (по `tools/mid_calm.gd` — 5,7–6,5 с после света; линза MOD-028 впереди прежней
+## точки луча, см. SEEN_LAMP), раскрывается на FEED_OPEN не раньше, чем через FEED_OPEN / OPEN_RATE с в луче, —
+## до стоянки и ещё SEEN − SEEN_LAMP с стоянки держится раскрытой;
 ## моллюски видны после раскрытия, а у стоянки корабль ближе SHELL_BREATH_FAR — моллюски дышат на глазах экипажа.
 ## 16 зёрен.
 func test_route_fern_opens_in_beam_before_stop() -> void:
@@ -235,13 +241,13 @@ func test_route_fern_opens_in_beam_before_stop() -> void:
 			ok(fe["open"] >= fe["lit"] + need - dt * 1.5, "%s: раскрыт не раньше %.2f с в луче: луч %.2f, раскрыт %.2f" % [tag, need, fe["lit"], fe["open"]])
 			ok(fe["open"] > 0.0 and fe["open"] < arrive, "%s: раскрыт до стоянки: %.2f с" % [tag, fe["open"]])
 			ok(fe["d"] <= EcoWorld.BEAM_R + Searchlight.LAMP.length(), "%s: раскрыт в луче, %.1f м" % [tag, fe["d"]])
-			ok(fe["shut"] < 0.0 or fe["shut"] >= arrive + SEEN - dt * 0.5, "%s: раскрыт ещё %.0f с стоянки: свёрнут на %.2f с, стоянка с %.2f с" % [tag, SEEN, fe["shut"], arrive])
+			ok(fe["shut"] < 0.0 or fe["shut"] >= arrive + SEEN - SEEN_LAMP - dt * 0.5, "%s: раскрыт ещё %.1f с стоянки: свёрнут на %.2f с, стоянка с %.2f с" % [tag, SEEN - SEEN_LAMP, fe["shut"], arrive])
 			ok(fe["near"] < FernView.SHELL_BREATH_FAR, "%s: моллюски дышат — корабль в %.1f м" % [tag, fe["near"]])
 			seed_first = minf(seed_first, fe["lit"])
 		first_lit = minf(first_lit, seed_first)
 		last_lit = maxf(last_lit, seed_first)
 	eq(ferns, 16 * EcoFern.PER_CLUSTER, "все кусты всех зёрен")
-	ok(first_lit >= 6.0 and last_lit <= 8.0, "первый куст в луче на 6–8 с после света: %.2f…%.2f" % [first_lit, last_lit])
+	ok(first_lit >= 6.0 - SEEN_LAMP * 0.5 and last_lit <= 8.0, "первый куст в луче на 5,5–8 с после света: %.2f…%.2f" % [first_lit, last_lit])
 
 
 ## Замеры шага мира зова гребневиков: наибольший разогрев стай, шаги хоть одной стаи ярче FLARE_ON, ближайшие
