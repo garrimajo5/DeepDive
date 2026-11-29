@@ -1,8 +1,13 @@
 class_name HullView
 extends Node3D
-## «Ковчег-7» снаружи (HullPlan по ART-001, меши — HullMesh): неподвижные детали одним мешем, по поверхности на краску;
-## роторы и рули глубины — свои узлы, их ставит apply() по HullMesh.Motion. Окна, линза прожектора светятся сами.
-## Слой отмели (1): корпус освещают лёд и прожектор. Изнутри корпус не виден — лицевые стороны смотрят наружу.
+## «Ковчег-7» снаружи — модель MOD-028 по принятому концепту ART-085 v3 (#2109, этап 1): GLB 10 × 9 × 28 м,
+## нос −Z, палуба y=0, pivot — центр корпуса; стёкла портов и линза рабочего прожектора светятся своими
+## материалами. Процедурные детали HullPlan (плитка ART-024, роторы и рули глубины) не рисуются: у v3
+## движители — внутренние каналы. Слой отмели (1): корпус освещают лёд и прожектор. Изнутри корпус не виден.
+## Этапы встройки: 2 — логическая оболочка HullPlan и якоря (огни, дуги, прожектор) под модель;
+## 3 — интерьерные блоки; 4 — износ/ободок/дуги по обшивке на материалах модели.
+
+const MODEL := "res://models/kovcheg-7-exterior.glb"
 
 var body: MeshInstance3D
 var rotors: Array[MeshInstance3D] = []
@@ -21,35 +26,14 @@ var light_alpha := PackedFloat32Array()
 
 
 func _ready() -> void:
-	body = MeshInstance3D.new()
-	body.name = "Корпус снаружи"
-	var mesh := ArrayMesh.new()
-	for paint in HullMesh.paints():
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, HullMesh.paint_builder(paint).arrays())
-		mesh.surface_set_material(mesh.get_surface_count() - 1, body_material(paint))
-	body.mesh = mesh
-	_setup(body)
-	add_child(body)
+	var glb: Node3D = (load(MODEL) as PackedScene).instantiate()
+	glb.name = "Корпус снаружи"
+	body = glb.get_node("Kovcheg_7") as MeshInstance3D
+	for mi in glb.find_children("*", "MeshInstance3D", true, false):
+		_setup(mi)
+	add_child(glb)
 	_make_zap_cards()
 	_make_lights()
-	for part in HullPlan.parts():
-		if not HullMesh.drawn(part) or not HullMesh.moving(part):
-			continue
-		var mi := MeshInstance3D.new()
-		mi.name = part.name
-		var m := ArrayMesh.new()
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, HullMesh.part_builder(part).arrays())
-		m.surface_set_material(0, material(part.paint))
-		mi.mesh = m
-		mi.position = part.pos
-		_setup(mi)
-		add_child(mi)
-		if part.piece == HullPlan.Piece.ROTOR:
-			rotors.append(mi)
-			_rotor_parts.append(part)
-		else:
-			rudders.append(mi)
-			_rudder_parts.append(part)
 
 
 func _make_zap_cards() -> void:
