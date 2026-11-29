@@ -97,3 +97,32 @@ func test_scene_power_panel_drives_engines() -> void:
 		main.step(0.25)
 	r.end(3)
 	near(main.helm.speed, Helm.Ship.FORWARD * 1.5 / Helm.Ship.DRAG, 0.05, "тяга ×1,5 — полный ход 10 м/с")
+
+
+## #2162: флик доли короче кадра через настоящий шаг игры (события роутера до единого step) — воспроизведение
+## бага тестера 28.11: свайп сценария 08b-power-zhest на тике с большим dt не менял долю вовсе,
+## а ведение перед отпусканием в том же тике терялось.
+func test_scene_power_gesture_flick_shorter_than_frame() -> void:
+	var main: Main = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(main)
+	await frames(1)
+	main.walker.x = -3.9
+	main.walker.z = -2.0
+	var r := main.overlay.router
+	r.begin(1, r.layout.action.c)
+	r.end(1)
+	main.step(0.1)
+	ok(main.at_power, "у пульта")
+	main.step(0.05)   # кадр: _step_input выставляет зоны строк пульта
+	var zs := PowerScreen.zones(main.get_viewport().get_visible_rect().size, r.layout)
+	var c: Vector2 = zs[Reactor.Sys.SONAR].get_center()
+	r.begin(2, c)
+	r.moved(2, c + Vector2(0, 80))
+	r.end(2)   # флик целиком до одного шага игры (пачка ввода на тике с большим dt)
+	main.step(0.1)
+	eq(main.reactor.share[Reactor.Sys.SONAR], 0, "флик вниз 80 px: «Сонар» 20 → 0 («ВЫКЛ.»)")
+	r.begin(3, c)
+	r.moved(3, c - Vector2(0, 80))
+	r.end(3)
+	main.step(0.1)
+	eq(main.reactor.share[Reactor.Sys.SONAR], 20, "флик вверх вернул: 0 → 20")
