@@ -9,12 +9,13 @@ const HALO_TEX := "res://textures/ogni/oreol.png"
 
 enum Kind { SIDE, TOP, BEACON }
 
-## Огни в осях корабля (м): ЛН, ПН, ЛК, ПК, ВК, М.
+## Огни в осях корабля (м): ЛН, ПН, ЛК, ПК, ВК, М. С 29.11 — на корпусе MOD-028 (#2109, этап 1):
+## борта лучом по треугольникам (z=−2, y=1,33 → x=±4,39), корма — по кожухам движителей, верх/мачта — зондом.
 const IDS: Array[String] = ["ЛН", "ПН", "ЛК", "ПК", "ВК", "М"]
 const POS: Array[Vector3] = [
-	Vector3(-6.78, 1.6, -2.0), Vector3(6.78, 1.6, -2.0),
-	Vector3(-6.55, 2.74, 24.6), Vector3(6.55, 2.74, 24.6),
-	Vector3(0.0, 5.06, 25.0), Vector3(0.0, 4.92, -2.0),
+	Vector3(-4.40, 1.33, -2.0), Vector3(4.40, 1.33, -2.0),
+	Vector3(-4.37, 0.17, 12.74), Vector3(4.37, 0.17, 12.74),
+	Vector3(0.0, 3.14, 8.94), Vector3(0.0, 4.50, -5.97),
 ]
 const COLORS: Array[Color] = [
 	Color("#B8D9E8"), Color("#67DDEB"), Color("#B8D9E8"), Color("#67DDEB"), Color("#C6D6DE"), Color("#B8D9E8"),

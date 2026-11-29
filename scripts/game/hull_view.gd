@@ -3,9 +3,14 @@ extends Node3D
 ## «Ковчег-7» снаружи — модель MOD-028 по принятому концепту ART-085 v3 (#2109, этап 1): GLB 10 × 9 × 28 м,
 ## нос −Z, палуба y=0, pivot — центр корпуса; стёкла портов и линза рабочего прожектора светятся своими
 ## материалами. Процедурные детали HullPlan (плитка ART-024, роторы и рули глубины) не рисуются: у v3
-## движители — внутренние каналы. Слой отмели (1): корпус освещают лёд и прожектор. Изнутри корпус не виден.
-## Этапы встройки: 2 — логическая оболочка HullPlan и якоря (огни, дуги, прожектор) под модель;
-## 3 — интерьерные блоки; 4 — износ/ободок/дуги по обшивке на материалах модели.
+## движители — внутренние каналы. Слой отмели (1): корпус освещают лёд и прожектор.
+## Материалы Meshy двусторонние — копии переведены на CULL_BACK, но главная защита — set_lights скрывает
+## весь GLB, когда камера внутри корпуса (логическая оболочка или габарит модели): 0 вызовов изнутри,
+## как у огней ART-070 (окно мостика z=−6 смотрит на носовую оболочку, BridgePlan.NOSE_INNER).
+## Якоря под модель (этап 1): огни ART-070 — HullLights.POS, прожектор — Searchlight.LAMP (линза «Work light»
+## (0; −2,02; −11,25)), дуга разряда у стекла — Zap.WINDOW_*, киль — Zap.KEEL.
+## Этапы встройки: 2 — логическая оболочка HullPlan (inside/Helm.Ship.solid) и airlock/wake/flyby под габарит
+## 10 × 9 × 28; 3 — интерьерные блоки; 4 — износ/ободок/дуги по обшивке на материалах модели.
 
 const MODEL := "res://models/kovcheg-7-exterior.glb"
 
@@ -15,6 +20,9 @@ var rudders: Array[MeshInstance3D] = []
 var _rotor_parts: Array = []
 var _rudder_parts: Array = []
 var _mats := {}
+var _glb_mats := {}   ## копии материалов GLB с CULL_BACK по имени материала
+var _glb: Node3D
+var _model_aabb := AABB()   ## габарит модели в осях корабля — для скрытия при камере внутри
 var zap_cards: MeshInstance3D   ## дуги у окна и у дна ART-068 (Zap.card_strips), видны только в разряде
 var _cards_lite := false
 var _cards_contact := Vector3.INF
@@ -28,7 +36,9 @@ var light_alpha := PackedFloat32Array()
 func _ready() -> void:
 	var glb: Node3D = (load(MODEL) as PackedScene).instantiate()
 	glb.name = "Корпус снаружи"
+	_glb = glb
 	body = glb.get_node("Kovcheg_7") as MeshInstance3D
+	_model_aabb = AABB(Vector3(-5.0, -4.5, -14.091), Vector3(10.0, 9.0, 28.001))   # габарит MOD-028 (приёмка)
 	for mi in glb.find_children("*", "MeshInstance3D", true, false):
 		_setup(mi)
 	add_child(glb)
@@ -90,8 +100,11 @@ func _make_lights() -> void:
 
 
 ## Огни ART-070 по активной камере cam (оси корабля): место и размер, яркость — HullLights.alpha. Камера внутри
-## корпуса или всё погасло — узел скрыт (0 вызовов).
+## корпуса или всё погасло — узел скрыт (0 вызовов). Заодно: камера внутри корпуса — весь GLB скрыт (0 вызовов,
+## материалы Meshy двусторонние, CULL_BACK их не прячет — проверено кадром из кресла, #2109).
 func set_lights(cam: Vector3, t: float, energy: float, lamp_k: float, wreck_t: float) -> void:
+	if _glb != null:
+		_glb.visible = not HullPlan.inside(cam) and not _model_aabb.has_point(cam)
 	if lights == null:
 		return
 	var on := HullLights.shown(cam)
@@ -122,6 +135,16 @@ func _cards_mesh(contact: Vector3) -> void:
 func _setup(mi: MeshInstance3D) -> void:
 	mi.layers = OceanView.LAYER_WORLD
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# материалы GLB двусторонние (Meshy) — корпус не должен быть виден изнутри: копия с отсечением задних граней
+	for s in mi.mesh.get_surface_count():
+		var m := mi.mesh.surface_get_material(s)
+		if not (m is StandardMaterial3D):
+			continue
+		if not _glb_mats.has(m.resource_name):
+			var one := (m as StandardMaterial3D).duplicate() as StandardMaterial3D
+			one.cull_mode = BaseMaterial3D.CULL_BACK
+			_glb_mats[m.resource_name] = one
+		mi.set_surface_override_material(s, _glb_mats[m.resource_name])
 
 
 ## Металл неподвижного корпуса — обшивка ART-024 (шейдер `hull_plating`): плитка в осях корабля, обрастание по высоте,
