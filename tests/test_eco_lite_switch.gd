@@ -87,16 +87,18 @@ func test_variants_match_fresh_build() -> void:
 
 
 ## Смена уровня не теряет материал вида (ободок и свечение мира ставятся на материал один раз): корка спуска
-## и оболочка ленточника раньше брали новый материал при каждой пересборке.
+## раньше брала новый материал при каждой пересборке. У стеклоуста меш один на оба уровня (#2107) — проверка,
+## что материалы тела не пересоздаются.
 func test_material_kept() -> void:
 	var ev := _view()
 	var brink := ev.brink_view.mesh.surface_get_material(0)
-	var shell := (ev.eel_view.shell.multimesh.mesh as PrimitiveMesh).material
+	var shell := ev.eel_view.bodies[0].get_surface_override_material(EcoEelModel.SHELL)
 	ev.set_lite(true)
 	ok(ev.brink_view.mesh.surface_get_material(0) == brink, "корка спуска — тот же материал")
-	ok((ev.eel_view.shell.multimesh.mesh as PrimitiveMesh).material == shell, "оболочка ленточника — тот же")
+	ok(ev.eel_view.bodies[0].get_surface_override_material(EcoEelModel.SHELL) == shell, "оболочка стеклоуста — та же")
 	ev.set_lite(false)
 	ok(ev.brink_view.mesh.surface_get_material(0) == brink, "назад — тот же")
+	ok(ev.eel_view.bodies[0].get_surface_override_material(EcoEelModel.SHELL) == shell, "и у стеклоуста тот же")
 	ev.free()
 
 
