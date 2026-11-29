@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be82qlemb2cem"
-path="res://.godot/imported/stekloust_stekloust-emission.png-db629edb43fce972adae3b606e36ccb9.ctex"
+path.s3tc="res://.godot/imported/stekloust_stekloust-emission.png-db629edb43fce972adae3b606e36ccb9.s3tc.ctex"
+path.etc2="res://.godot/imported/stekloust_stekloust-emission.png-db629edb43fce972adae3b606e36ccb9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "19d304a44d1a854219aedc83aabe5031"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/stekloust_stekloust-emission.png"
-dest_files=["res://.godot/imported/stekloust_stekloust-emission.png-db629edb43fce972adae3b606e36ccb9.ctex"]
+dest_files=["res://.godot/imported/stekloust_stekloust-emission.png-db629edb43fce972adae3b606e36ccb9.s3tc.ctex", "res://.godot/imported/stekloust_stekloust-emission.png-db629edb43fce972adae3b606e36ccb9.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
