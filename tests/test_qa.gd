@@ -1460,7 +1460,7 @@ func test_gate_window_sequence_keeps_the_stand() -> void:
 					ships += 1
 				if q[j]["do"] == "goto":
 					looks += 1
-					eq([q[j]["x"], q[j]["z"], q[j]["yaw"], q[j]["pitch"]], [0.9, -2.9, 0.0, -9.0], "%s: взгляд кадра 37b" % st["name"])
+					eq([q[j]["x"], q[j]["z"], q[j]["yaw"], q[j]["pitch"]], [0.9, -2.9, 0.0, -14.0], "%s: взгляд кадра 37b" % st["name"])
 			eq(ships, 1, "%s: корабль возвращён на стоянку перед кадром" % st["name"])
 			eq(looks, 1, "%s: взгляд поставлен перед кадром" % st["name"])
 			prev = i
