@@ -332,7 +332,7 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		g.helm.yaw = atan2(gp2.x - ship_at2.x, gp2.z - ship_at2.z)
 		g.helm.turn = 0.0
 		g.park_at(Vector3(ship_at2.x, gp2.y + 3.2, ship_at2.z))
-		var eye2 := gp2 + fw2 * (dk * 1.05) + side2 * (dk * 1.2) + Vector3(0, 5.0, 0)
+		var eye2 := gp2 + fw2 * (dk * 0.6) - side2 * (dk * 1.0) + Vector3(0, 12.0, 0)
 		var kc2 := Camera3D.new()
 		kc2.fov = Deck.FOV
 		kc2.far = 400.0
