@@ -155,6 +155,9 @@ func step(world: EcoWorld, dt: float) -> void:
 	gr.hide_cd -= dt
 	gr.drift_cd -= dt
 	var s := world.ship.pos
+	# NB: «корабль над ним» — по точке корабля. На оболочке MOD-028 она на 3 м выше прежней при том же
+	# зазоре киля, и испуг под нависшим кораблём не срабатывает — осознанная переделка порога нужна
+	# потоку А вместе с test_shy_cooldown_and_ship_above (#2187, комментарий в issue).
 	if Vector2(s.x - gr.p.x, s.z - gr.p.z).length() < R + SHIP_PAD and s.y < gr.top and gr.shy <= 0.0 \
 			and gr.shy_cd <= 0.0:
 		gr.shy = SHY_T
@@ -175,15 +178,22 @@ func step(world: EcoWorld, dt: float) -> void:
 			var diff := wrapf(atan2(to.x, to.y) - gr.yaw, -PI, PI)
 			var want := want_stride(diff, gr.lift)
 			gr.stride = move_toward(gr.stride, want, (ACCEL if want > gr.stride else BRAKE) * dt)
-			gr.yaw += diff * minf(1.0, dt * TURN)
 			var was := gr.p
+			var was_yaw := gr.yaw
+			gr.yaw += diff * minf(1.0, dt * TURN)
 			gr.p.x += sin(gr.yaw) * SPEED * gr.stride * dt
 			gr.p.z += cos(gr.yaw) * SPEED * gr.stride * dt
 			if touches_ship(gr, world.ship.pos, world.ship.yaw):   # в корабль не шагает — стоит
 				var p_new := gr.p
+				var yaw_new := gr.yaw
 				gr.p = was
+				gr.yaw = was_yaw
 				if touches_ship(gr, world.ship.pos, world.ship.yaw):
-					gr.p = p_new   # уже в обшивке (корабль сел сверху) — не держим, уходит
+					# Задевал и в позе до шага — корабль сел сверху: не держим, уходит. Позу проверяем
+					# целиком (и курс): поворот тела тоже заносит панцирь в обшивку, иначе гротовик,
+					# упершись носом, доворотом протискивался бы в корпус (#2187).
+					gr.p = p_new
+					gr.yaw = yaw_new
 				else:
 					gr.stride = 0.0
 			if Vector2(gr.p.x - gr.tilt_at.x, gr.p.z - gr.tilt_at.y).length() > TILT_STEP \
