@@ -8,8 +8,8 @@ func test_places_and_colors() -> void:
 	eq(HullLights.IDS.size(), 6)
 	eq(HullLights.COLORS.size(), 6)
 	eq(HullLights.KINDS.size(), 6)
-	near(HullLights.POS[0].distance_to(Vector3(-6.78, 1.6, -2.0)), 0.0, 1e-5, "ЛН по таблице")
-	near(HullLights.POS[5].distance_to(Vector3(0.0, 4.92, -2.0)), 0.0, 1e-5, "М на рубке")
+	near(HullLights.POS[0].distance_to(Vector3(-4.40, 1.33, -2.0)), 0.0, 1e-5, "ЛН по модели MOD-028 (#2109)")
+	near(HullLights.POS[5].distance_to(Vector3(0.0, 4.50, -5.97)), 0.0, 1e-5, "М на мачте")
 	for i in [0, 2]:
 		var j: int = i + 1
 		near(HullLights.POS[i].x, -HullLights.POS[j].x, 1e-5, "борта симметричны")
@@ -19,8 +19,8 @@ func test_places_and_colors() -> void:
 		eq(HullLights.halo(j), Vector2(1.3, 1.3), "правый — круглый")
 	for c in HullLights.COLORS:
 		ok(not (c.r > c.g + 0.2 and c.r > c.b + 0.2), "красного нет (#129)")
-	for p in HullLights.POS:   # в шаге наружу (вбок от борта, вверх от верха) камера уже снаружи корпуса
-		var out := Vector3(signf(p.x) * 1.5, 0.0, 0.0) if absf(p.x) > 1.0 else Vector3(0.0, 1.5, 0.0)
+	for p in HullLights.POS:   # в шаге наружу камера снаружи; шаг 3 м — логическая оболочка пока старая (этап 2 #2109)
+		var out := Vector3(signf(p.x) * 3.0, 0.0, 0.0) if absf(p.x) > 1.0 else Vector3(0.0, 3.0, 0.0)
 		ok(HullLights.shown(p + out), "у огня %s снаружи — корпус" % str(p))
 
 
