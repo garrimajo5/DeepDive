@@ -587,11 +587,11 @@ func step_client(dt: float, ship: EcoLink.ShipState, near: PackedFloat32Array = 
 
 
 ## Виды с двумя вариантами мешей (prefetch_lite): мир, места и тела, чья пересборка на смене уровня дорога (#1798).
-## Стеклоуста здесь нет: с встройкой MOD-025 его меш один на оба уровня (#2107).
+## Стеклоуста и гротовика здесь нет: с встройкой MOD-025 и MOD-026 их меши по одному на оба уровня (#2107).
 func lite_views() -> Array:
 	var out := []
 	for v in [brink_view, bones_view, flower_view, drop_view, shell_view, coral_view, moss_view, organ_view,
-			vent_view, grot_view, echo_view, krab_view]:
+			vent_view, echo_view, krab_view]:
 		if v:
 			out.append(v)
 	for v in [brink_view, bones_view, drop_view, well_view]:
