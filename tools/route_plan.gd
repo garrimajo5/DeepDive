@@ -15,10 +15,10 @@ extends SceneTree
 
 const Plan := preload("res://tools/pass_plan.gd")
 
-## Корпус в осях корабля (нос в −Z): по `HullPlan` — носовой срез, корма, полуширина носовой оболочки, низ и верх.
-const HULL_FRONT := HullPlan.NOSE_CUT
-const HULL_BACK := HullPlan.BODY_Z + HullPlan.BODY_HALF
-const HULL_HALF_W := HullPlan.NOSE_W * 0.5
+## Корпус в осях корабля (нос в −Z): по `HullPlan` — нос и корма модели MOD-028, полуширина оболочки, низ и верх.
+const HULL_FRONT := HullPlan.MODEL_NOSE
+const HULL_BACK := HullPlan.MODEL_STERN
+const HULL_HALF_W := HullPlan.RAIL_W * 0.5
 const HULL_LOW := HullPlan.CENTER_Y - HullPlan.NOSE_H * 0.5
 const HULL_TOP := HullPlan.CENTER_Y + HullPlan.NOSE_H * 0.5
 const STEP := 5.0

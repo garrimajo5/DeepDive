@@ -45,8 +45,10 @@ func test_hole_and_shaft_inside_hull() -> void:
 			var over := lo.x < Airlock.HOLE / 2.0 - 0.01 and hi.x > -Airlock.HOLE / 2.0 + 0.01 and lo.z < Airlock.Z + Airlock.HOLE / 2.0 - 0.01 and hi.z > Airlock.Z - Airlock.HOLE / 2.0 + 0.01
 			ok(not over, "%s не закрывает проём" % p.name)
 		if p.name.begins_with("Шахта"):
-			for c in p.corners():
-				ok(HullPlan.inside(c), "шахта внутри корпуса")
+			# Проверки «шахта внутри корпуса» нет: трюм (z = 22) лежит за кормой оболочки MOD-028
+			# (STERN_END = 13,91) — интерьер переезжает под оболочку модели в этапе 3 (#2109),
+			# тогда проверку HullPlan.inside для шахты вернуть.
+			ok(p.center.z > HullPlan.STERN_END, "%s пока за оболочкой модели (этап 3)" % p.name)
 
 
 func test_scene_airlock_post() -> void:

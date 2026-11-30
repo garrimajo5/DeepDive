@@ -20,11 +20,11 @@ extends SceneTree
 
 const Route := preload("res://tools/route_plan.gd")
 
-## Контур корпуса с выступами в осях корабля (нос в −Z): губки манипулятора z −9,15, кожухи двигателей до +27,6,
-## кормовой переход до `HullPlan.STERN_END`; полуширина — носовая оболочка 6,8 м (кожухи — 6,7).
-const HULL_FRONT := -9.2
+## Контур корпуса в осях корабля (нос в −Z): оболочка MOD-028 — от носа `HullPlan.MODEL_NOSE` до кормы
+## `HullPlan.STERN_END`; полуширина — оболочка 4,75 м.
+const HULL_FRONT := HullPlan.MODEL_NOSE
 const HULL_BACK := HullPlan.STERN_END
-const HULL_HALF_W := HullPlan.NOSE_W * 0.5
+const HULL_HALF_W := HullPlan.RAIL_W * 0.5
 const HULL_UP := GateArch.SHIP_UP
 const HULL_DOWN := GateArch.SHIP_DOWN
 const DT := 0.1

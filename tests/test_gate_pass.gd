@@ -10,18 +10,18 @@ func _c(dx: float, y: float, dz: float) -> Vector3:
 	return Vector3(EcoGate.CENTER.x + dx, y, EcoGate.CENTER.y + dz)
 
 
-## Без исправления падает: корабль в проходе поперёк, конец кормы (27 м от центра) — в теле правой опоры, а прежние
-## точки (центр и ±13 м с запасом 5,5) кончались на 18,5 м.
+## Без исправления падает: корабль в проходе поперёк, конец кормы — в теле правой опоры, а прежние
+## точки (центр и ±13 м с запасом 5,5) кончались на 18,5 м. (Корма оболочки MOD-028 — 13,91 м от центра.)
 func test_stern_hits_pillar() -> void:
 	var y := GateArch.floor_y() + 12.0   # высота опоры (4…22 м от пола)
 	var yaw := PI / 2.0   # нос к −X, корма к +X
-	var pos := _c(10.0, y, 0.0)   # корма до dx 39: в опоре x 35…58; прежний счёт доставал до dx 28,5
-	ok(GateArch.inside(pos + Vector3(27.0, 0.0, 0.0)), "точка кормы в опоре")
+	var pos := _c(24.0, y, 0.0)   # корма до dx 37,9: в опоре x 35…58
+	ok(GateArch.inside(pos + Vector3(14.0, 0.0, 0.0)), "точка кормы в опоре")
 	ok(GateArch.hits(pos, yaw), "корма в опоре — корпус задевает арку")
 	ok(not GateArch.hits(_c(0.0, y, 0.0), 0.0), "по оси прохода корпус свободен")
 	ok(not GateArch.hits(_c(0.0, y, 40.0), PI / 2.0), "поперёк в 40 м перед аркой — свободен")
-	# нос короче кормы: носом к опоре корабль подходит ближе, чем кормой
-	ok(not GateArch.hits(_c(14.0, y, 0.0), -PI / 2.0), "нос (9 м) до опоры не достаёт")
+	# нос короче кормы: носом к опоре корабль подходит ближе, чем кормой (нос оболочки MOD-028 — 14,09 м)
+	ok(not GateArch.hits(_c(14.0, y, 0.0), -PI / 2.0), "нос (14 м) до опоры не достаёт")
 	ok(GateArch.hits(_c(30.0, y, 0.0), -PI / 2.0), "нос в опоре")
 
 
@@ -113,12 +113,12 @@ func test_outline_and_gaps() -> void:
 		hi = hi.max(p)
 	near(lo.y, Pass.HULL_FRONT, 0.01, "нос впереди — к −Z")
 	near(hi.y, Pass.HULL_BACK, 0.21, "корма")
-	near(hi.x - lo.x, HullPlan.NOSE_W, 0.01, "ширина")
+	near(hi.x - lo.x, HullPlan.RAIL_W, 0.01, "ширина")
 	var y := GateArch.floor_y() + 12.0
 	ok(Pass.arch_gap(_c(22.0, y, 0.0), PI / 2.0) < 0.0, "корма в опоре — зазор отрицательный")
 	near(Pass.arch_gap(_c(0.0, y, 0.0), 0.0), GateArch.PASS_HALF - Pass.HULL_HALF_W + 3.0, 0.6, "по оси — до опор ≈ 20 м")
 	ok(Pass.arch_gap(_c(0.0, y, 300.0), 0.0) == INF, "далеко от арки — без счёта")
-	near(Pass.ground_gap(_c(0.0, -58.0, 0.0), 0.0), 66.0 - 58.0 - 1.6, 0.6, "грунт под днищем на 58 м в жёлобе")
+	near(Pass.ground_gap(_c(0.0, -58.0, 0.0), 0.0), 66.0 - 58.0 + Helm.Ship.bottom(), 0.6, "грунт под днищем на 58 м в жёлобе")
 
 
 func _clean(r: Dictionary, what: String) -> void:

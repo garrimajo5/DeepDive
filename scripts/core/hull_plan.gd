@@ -1,8 +1,9 @@
 class_name HullPlan
-## «Ковчег-7» снаружи по принятому концепту ART-001 (docs/concept-art/kovcheg-7.md): 28 простых деталей.
-## Нос в −Z, пол отсеков y = 0. Корпус подогнан к отсекам (мостик шириной 10 м, всё внутри от z = −6 до 24), поэтому
-## длиннее и шире, чем в заметках художника: 37 м с двигателями, 13,6 м в носовой оболочке. Детали симметричны по x
-## (кроме деталей на оси), поэтому числа из Unity-версии (pogrujenie Core/HullPlan.cs) не меняют знак.
+## «Ковчег-7» — логическая оболочка под модель MOD-028 (#2109, этап 2): видимый корпус — GLB 10 × 9 × 28 м
+## (палуба y = 0, нос в −Z), процедурные детали ART-001 больше не рисуются и не нужны (этап 1, PR #2181).
+## Оболочка из 4 деталей покрывает габарит модели с запасом ~0,1 м; сечения — по замерам зонда по треугольникам
+## GLB (комментарий этапа 1 в #2109): x ±5,0, y ±4,5, z −14,09…+13,91; полное сечение на z −11…+7, нос
+## сходится к −14,1, корма — к +13,9 со срезом x ±1,9.
 ## Без узлов: форму корпуса читает и поток Б (существа не проходят сквозь корабль — inside()).
 ##
 ## Формы в единичных величинах: куб 1 м; шар Ø1; цилиндр, капсула, усечённый конус и труба Ø1 высотой 2 по оси y;
@@ -21,32 +22,45 @@ const COLORS := {
 	Paint.LOCK: Color("9AD9E8"),
 }
 
-const CENTER_Y := 1.6
-## Основной объём: сплюснутая капсула 12,8 × 6 м от z = −7 до 27.
-const BODY_W := 12.8
-const BODY_H := 6.0
-const BODY_Z := 10.0
-const BODY_HALF := 17.0
-## Носовая оболочка: эллипсоид 13,6 × 6,4 × 16 м, срезан спереди плоскостью z = −7,2 под стекло.
-const NOSE_W := 13.6
-const NOSE_H := 6.4
-const NOSE_L := 8.0
-const NOSE_Z := -3.2
+const CENTER_Y := 0.0
+## Габарит модели MOD-028 (приёмка): нос и корма в осях корабля.
+const MODEL_NOSE := -14.09
+const MODEL_STERN := 13.91
+## Основной объём: цилиндр с эллиптическим сечением 9,5 × 9,2 м от z = −11 до +7. Плюс рельс борта: брусок
+## 10,1 × 2,5 м (выступ модели до x ±5,0 в полосе y −1,22…1,12, z −9,5…6,5 — замер по вершинам GLB).
+const BODY_W := 9.5
+const BODY_H := 9.2
+const BODY_Z := -2.0
+const BODY_HALF := 9.0
+const RAIL_W := 10.1
+const RAIL_H := 2.5
+const RAIL_Z := -1.5
+const RAIL_HALF := 8.0
+## Носовая оболочка: эллипсоид 9,0 × 9,0 м, полудлина 3,3, центр z = −11 (кончик −14,3).
+const NOSE_W := 9.0
+const NOSE_H := 9.0
+const NOSE_L := 3.3
+const NOSE_Z := -11.0
+## Кормовая оболочка: эллипсоид 9,3 × 9,2 м, полудлина 6,95, центр z = +7; срез кормы — цилиндр до +13,91.
+const STERN_W := 9.3
+const STERN_H := 9.2
+const STERN_L := 6.95
+const STERN_Z := 7.0
+const STERN_TIP_Z := 12.955
+const STERN_TIP_HALF := 0.955
+const STERN_TIP_W := 3.9
+const STERN_TIP_H := 5.9
+## Срез носа интерьера — плоскость панорамного окна мостика (z = −7,2): у неё держатся эффекты у стекла
+## (мотыльки `EcoMoth`, угорь `EcoEel.FRONT`). Стекло модели на z = −13,89 — интерьер переедет к нему
+## в этапе 3 (#2109), тогда эта константа уйдёт.
 const NOSE_CUT := -7.2
-## Двигатели: центры кожухов.
-const ENGINE_X := 5.4
-const ENGINE_Y := 1.0
-const ENGINE_Z := 26.5
-const SHROUD_D := 2.6
-const SHROUD_L := 2.2
-const SEARCHLIGHT_Y := -0.1
-const LENS_Z := -7.75
-## Нижний шлюз трюма (крышка под проёмом в полу, ART-010).
+const STERN_END := MODEL_STERN
+## Нижний шлюз трюма (ART-010) — интерьерная фича (проём в полу трюма, лебёдка `Samples`): видимой детали
+## снаружи модели нет; переезд под оболочку модели — вместе с интерьером в этапе 3 (#2109).
 const AIRLOCK_Z := 22.0
 const AIRLOCK_Y := -1.15
 const AIRLOCK_R := 1.1
 const AIRLOCK_THICK := 0.2
-const STERN_END := 29.0
 
 
 ## Деталь: форма, краска, центр, масштаб и поворот (градусы: сначала z, потом x, потом y — как в Unity-версии).
@@ -146,47 +160,18 @@ static func _build() -> Array[Part]:
 	var add := func(n: String, nd: int, f: int, pt: int, at: Vector3, s: Vector3, r: Vector3 = Vector3.ZERO) -> void:
 		p.append(Part.new(n, nd, f, pt, at, s, r))
 	var M := Paint.METAL
-	var S := Paint.SEAM
-	# поворот (90, 0, 0) кладёт ось y формы вдоль +Z корабля; масштаб: (ширина, длина/2 или длина, высота)
-	add.call("Корпус", Piece.BODY, Form.CAPSULE, M, Vector3(0, CENTER_Y, BODY_Z), Vector3(BODY_W, BODY_HALF, BODY_H), Vector3(90, 0, 0))
-	# купол срезан у −y формы, после поворота срез смотрит в нос
-	add.call("Носовая оболочка", Piece.NOSE, Form.DOME, M, Vector3(0, CENTER_Y, NOSE_Z), Vector3(NOSE_W, NOSE_L * 2, NOSE_H), Vector3(90, 0, 0))
-	# кормовой переход: широкий конец у −y формы → к носу; z от 21 до 29
-	add.call("Кормовой переход", Piece.STERN, Form.FRUSTUM, M, Vector3(0, CENTER_Y, 25), Vector3(11, 4, 5.2), Vector3(90, 0, 0))
-	# панорамное стекло на срезе носа, лицом вперёд (пластина смотрит в +z, поворот на 180°)
-	add.call("Панорамное стекло", Piece.GLASS, Form.PLATE, Paint.WINDOW, Vector3(0, 1.75, NOSE_CUT - 0.02), Vector3(9, 2, 1), Vector3(0, 180, 0))
-	# окна лаборатории: по два на борт, на цилиндрической части корпуса у отсека z 8…14
-	for sx in [-1.0, 1.0]:
-		for z in [10.1, 11.9]:
-			add.call("Окно лаборатории", Piece.LAB_WINDOW, Form.PLATE, Paint.WINDOW,
-				Vector3(sx * (BODY_W / 2 + 0.02), CENTER_Y, z), Vector3(1.7, 1, 1), Vector3(0, sx * 90.0, 0))
-	for sx in [-1.0, 1.0]:
-		var ex: float = sx * ENGINE_X
-		add.call("Кожух двигателя", Piece.SHROUD, Form.TUBE, M, Vector3(ex, ENGINE_Y, ENGINE_Z), Vector3(SHROUD_D, SHROUD_L / 2, SHROUD_D), Vector3(90, 0, 0))
-		add.call("Ротор", Piece.ROTOR, Form.ROTOR, S, Vector3(ex, ENGINE_Y, ENGINE_Z), Vector3(SHROUD_D * 0.8, 0.15, SHROUD_D * 0.8), Vector3(90, 0, 0))
-		add.call("Крепление двигателя", Piece.MOUNT, Form.CUBE, S, Vector3(sx * 3.45, ENGINE_Y, ENGINE_Z - 0.2), Vector3(1.5, 0.45, 1.4))
-		# клин: размах по x, толщина по y, хорда по z; острый край к корме
-		add.call("Руль глубины", Piece.RUDDER, Form.WEDGE, M, Vector3(sx * 5.2, 2.6, 24.6), Vector3(2.6, 0.22, 1.8))
-	# поворот (0, 0, 90) ставит клин вертикально: размах по y
-	add.call("Верхний стабилизатор", Piece.STABILIZER, Form.WEDGE, M, Vector3(0, 4.2, 25), Vector3(1.6, 0.26, 2.6), Vector3(0, 0, 90))
-	add.call("Нижний стабилизатор", Piece.STABILIZER, Form.WEDGE, M, Vector3(0, -0.8, 25), Vector3(1.2, 0.22, 2.2), Vector3(0, 0, 90))
-	# прожектор под стеклом: корпус-цилиндр вдоль Z и светящаяся линза
-	add.call("Корпус прожектора", Piece.SEARCHLIGHT, Form.CYLINDER, S, Vector3(0, SEARCHLIGHT_Y, -7.4), Vector3(0.9, 0.3, 0.9), Vector3(90, 0, 0))
-	add.call("Линза прожектора", Piece.SEARCHLIGHT, Form.SPHERE, Paint.LENS, Vector3(0, SEARCHLIGHT_Y, LENS_Z), Vector3(0.75, 0.75, 0.12))
-	# манипулятор под носом: основание, два звена (капсулы), две губки захвата
-	add.call("Основание манипулятора", Piece.MANIPULATOR, Form.CYLINDER, S, Vector3(0, -1.5, -5.5), Vector3(1, 0.15, 1))
-	add.call("Звено манипулятора", Piece.MANIPULATOR, Form.CAPSULE, M, Vector3(0, -1.9, -6.4), Vector3(0.35, 0.95, 0.35), Vector3(-108.4, 0, 0))
-	add.call("Звено манипулятора", Piece.MANIPULATOR, Form.CAPSULE, M, Vector3(0, -1.95, -7.95), Vector3(0.3, 0.7, 0.3), Vector3(-69, 0, 0))
-	for sx in [-1.0, 1.0]:
-		add.call("Губка захвата", Piece.MANIPULATOR, Form.WEDGE, S, Vector3(sx * 0.17, -1.65, -8.85), Vector3(0.12, 0.25, 0.6), Vector3(0, 180, 0))
-	# нижний шлюз трюма и сервисные крышки на спине
-	add.call("Нижний шлюз", Piece.AIRLOCK, Form.CYLINDER, Paint.LOCK, Vector3(0, AIRLOCK_Y, AIRLOCK_Z), Vector3(AIRLOCK_R * 2, AIRLOCK_THICK, AIRLOCK_R * 2))
-	add.call("Сервисная крышка", Piece.COVER, Form.CUBE, S, Vector3(0, 4.62, 15.5), Vector3(2.4, 0.25, 1.8))
-	add.call("Сервисная крышка", Piece.COVER, Form.CUBE, S, Vector3(0, 4.62, 19), Vector3(2.4, 0.25, 1.8))
+	# поворот (90, 0, 0) кладёт ось y формы вдоль +Z корабля; масштаб цилиндра: (ширина, полдлины, высота)
+	add.call("Корпус", Piece.BODY, Form.CYLINDER, M, Vector3(0, CENTER_Y, BODY_Z), Vector3(BODY_W, BODY_HALF, BODY_H), Vector3(90, 0, 0))
+	# рельс борта — брусок вдоль середины корпуса (выступ модели до x ±5,0)
+	add.call("Рельс борта", Piece.BODY, Form.CUBE, M, Vector3(0, CENTER_Y - 0.05, RAIL_Z), Vector3(RAIL_W, RAIL_H, RAIL_HALF * 2.0))
+	# нос и корма — эллипсоиды (шар Ø1 на полный размер по осям)
+	add.call("Носовая оболочка", Piece.NOSE, Form.SPHERE, M, Vector3(0, CENTER_Y, NOSE_Z), Vector3(NOSE_W, NOSE_H, NOSE_L * 2.0))
+	add.call("Кормовая оболочка", Piece.STERN, Form.SPHERE, M, Vector3(0, CENTER_Y, STERN_Z), Vector3(STERN_W, STERN_H, STERN_L * 2.0))
+	add.call("Срез кормы", Piece.STERN, Form.CYLINDER, M, Vector3(0, CENTER_Y, STERN_TIP_Z), Vector3(STERN_TIP_W, STERN_TIP_HALF, STERN_TIP_H), Vector3(90, 0, 0))
 	return p
 
 
-## Внутри ли точка (оси корабля) основного объёма: корпус, носовая оболочка или кормовой переход.
+## Внутри ли точка (оси корабля) основного объёма: корпус, носовая или кормовая оболочка.
 static func inside(p: Vector3) -> bool:
 	for part in parts():
 		if (part.piece == Piece.BODY or part.piece == Piece.NOSE or part.piece == Piece.STERN) and part.contains(p):
