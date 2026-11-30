@@ -1,7 +1,7 @@
 extends TestCase
 ## Освещаемые существа (docs/grafika-plan-eco.md, этап Б1): тела ловят свет сквозь лёд, прожектор и тени, без света
 ## остаётся только то, что светится само (огоньки, глаза, кончики игл, споры, купола вуалей). Новые шейдеры
-## не нужны: стержни игл берут шейдер норы кольчужника, кончики — шейдер прежних игл.
+## не нужны: свечение — общий приём eco_bio (картой эмиссии у моделей, цветом вершин у процедурных форм).
 
 ## Узлы мира без освещения (родитель/узел) — только свечение и прозрачная дымка. Новый узел без света — сюда
 ## и в план, если он светится сам; тело существа без света — ошибка.
@@ -29,30 +29,30 @@ static func _same(a: Color, b: Color) -> bool:
 	return absf(a.r - b.r) < 0.01 and absf(a.g - b.g) < 0.01 and absf(a.b - b.b) < 0.01
 
 
-## Обе поверхности иглы: 0 — стержень со светом, 1 — кончик без света, грани лицом наружу.
-func _check_spine(m: ArrayMesh, tip: Color, who: String) -> void:
-	eq(m.get_surface_count(), 2, who + ": стержень и кончик — две поверхности")
-	ok(not _unshaded(m.surface_get_material(0)), who + ": стержень освещается")
-	ok(_unshaded(m.surface_get_material(1)), who + ": кончик светится сам")
-	for s in 2:
-		var arr := m.surface_get_arrays(s)
-		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-		var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
-		ok(v.size() > 0 and n.size() == v.size(), who + ": есть нормали")
-		var bad := 0
-		for i in range(0, v.size(), 3):
-			if (v[i + 1] - v[i]).cross(v[i + 2] - v[i]).dot(n[i]) > 0.0:
-				bad += 1
-		eq(bad, 0, who + ": грани поверхности %d наружу" % s)
-	var tips: PackedColorArray = m.surface_get_arrays(1)[Mesh.ARRAY_COLOR]
-	for c in tips:
-		ok(_same(c, tip), who + ": кончик — голубой")
-	eq(ShaderKey.of(m.surface_get_material(0)), ShaderKey.of(KrabView.build_den().surface_get_material(0)),
-		who + ": стержень — шейдер норы, нового нет")
-
-
+## Игла модели MOD-027 (#2186): грани наружу, нормали есть; кончик светится картой эмиссии по второму UV
+## (общий шейдер вида, eco_bio) — вместо отдельной unshaded-поверхности процедурной формы.
 func test_krab_spine_lit() -> void:
-	_check_spine(KrabView.build_spine(), KrabView.SPINE_TIP, "кольчужник")
+	var m: ArrayMesh = EcoKrabModel.spine_meshes[0]
+	var arr := m.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	ok(v.size() > 0 and n.size() == v.size(), "кольчужник: есть нормали")
+	var bad := 0
+	for i in range(0, idx.size(), 3):
+		if (v[idx[i + 1]] - v[idx[i]]).cross(v[idx[i + 2]] - v[idx[i]]).dot(n[idx[i]]) > 0.0:
+			bad += 1
+	eq(bad, 0, "кольчужник: грани иглы наружу")
+	# кончик светится: вершина наибольшей высоты — её UV2 ведёт в яркий пиксель карты свечения модели
+	var uv2: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV2]
+	var top := 0
+	for i in v.size():
+		if v[i].y > v[top].y:
+			top = i
+	var img := EcoKrabModel.glow_map.get_image()
+	var px := img.get_pixel(int(uv2[top].x * img.get_width()) % img.get_width(),
+			int(uv2[top].y * img.get_height()) % img.get_height())
+	ok(px.r + px.g + px.b > 0.5, "кольчужник: кончик иглы светится (%s)" % px)
 
 
 ## Ёж одним мешем (#849): одна поверхность со светом на общем шейдере растений; грани наружу; свечение — альфой

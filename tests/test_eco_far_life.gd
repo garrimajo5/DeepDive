@@ -110,7 +110,11 @@ func test_view_one_mesh_no_new_shader() -> void:
 	eq(fv.mm.layers, OceanView.LAYER_WORLD)
 	eq(fv.mm.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "без тени")
 	var mat := fv.mm.multimesh.mesh.surface_get_material(0)
-	eq(ShaderKey.of(mat), ShaderKey.of(KrabView.build_spine().surface_get_material(1)), "шейдер кончиков игл — нового нет")
+	# эталон — unshaded-материал с цветом вершин (тем же был кончик иглы процедурного кольчужника до MOD-027)
+	var ref := StandardMaterial3D.new()
+	ref.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ref.vertex_color_use_as_albedo = true
+	eq(ShaderKey.of(mat), ShaderKey.of(ref), "шейдер «жизни вдали» — новых флагов нет")
 	var ship := EcoLink.ShipState.new()
 	for k in FarLifeView.EVERY:
 		view.step(0.05, ship)
