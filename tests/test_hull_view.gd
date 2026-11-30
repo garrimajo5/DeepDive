@@ -1,6 +1,6 @@
 extends TestCase
-## Корпус снаружи (HullMesh, HullView): формы лицом наружу, детали одной краски — одним мешем, роторы и рули
-## движутся за пилотом, корпус на слое отмели и в бюджете телефона.
+## Корпус снаружи (HullMesh, HullView): тело — GLB MOD-028 (#2109, этап 1) с материалами модели (CULL_BACK —
+## изнутри не виден); процедурные формы HullPlan (краски, плитка, износ) — ядро для этапа 4.
 
 
 func _faces_out(b: HullMesh.Builder) -> bool:
@@ -90,36 +90,61 @@ func test_motion() -> void:
 	ok(absf(m.pitch) < 0.5, "рули вернулись")
 
 
+## AABB одной поверхности меша (для проверки размера эмиссионной линзы).
+func _surface_aabb(mesh: Mesh, s: int) -> AABB:
+	var vs: PackedVector3Array = mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]
+	var a := AABB(vs[0], Vector3.ZERO)
+	for v in vs:
+		a = a.expand(v)
+	return a
+
+
 func test_scene_hull() -> void:
+	# тело — GLB MOD-028 (#2109, этап 1): порты против контрольной точки глаза модели (kovcheg-7-model.md),
+	# роторов и рулей нет (у v3 внутренние каналы), материалы с CULL_BACK — изнутри корпус не виден
 	var main: Main = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(main)
 	await frames(1)
 	var hull := main.hull
 	ok(hull != null and hull.get_parent() == main.ship, "корпус едет с кораблём")
+	eq(hull.body.name, &"Kovcheg_7", "тело — узел GLB MOD-028")
+	ok(hull.body.mesh.resource_path.begins_with(HullView.MODEL), "меш из kovcheg-7-exterior.glb")
 	eq(hull.body.layers, OceanView.LAYER_WORLD, "корпус на слое отмели: его освещают лёд и прожектор")
-	eq(hull.body.mesh.get_surface_count(), HullMesh.paints().size(), "по поверхности на краску")
-	eq(hull.rotors.size(), 2, "два ротора")
-	eq(hull.rudders.size(), 2, "два руля глубины")
-	main.sit_at_helm()
-	var rudder := hull.rudders[0]
-	var tail := func() -> float: return (rudder.global_transform * Vector3(0, 0, 0.9)).y - rudder.global_position.y
-	var tail0: float = tail.call()
-	var b0 := hull.rotors[0].basis
-	var r := main.overlay.router
-	r.begin(1, r.layout.up.c)   # «Всплыть» и полный ход крестовиной
-	r.begin(2, r.layout.pad.c)
-	r.moved(2, r.layout.pad.c + Vector2(0, -r.layout.pad.r))
-	for i in 60:
-		main.step(1.0 / 30.0)
-	ok(not hull.rotors[0].basis.is_equal_approx(b0), "ротор повернулся")
-	ok(tail.call() > tail0 + 0.2, "при всплытии задняя кромка руля поднята: %.2f → %.2f" % [tail0, tail.call()])
-	ok(hull_rotor_turns(main), "двигатели на ходу")
-	r.end(1)
-	r.end(2)
-
-
-func hull_rotor_turns(main: Main) -> bool:
-	return main.hull_motion.spin > 0.5
+	eq(hull.rotors.size(), 0, "роторов нет — у v3 внутренние каналы движителей")
+	eq(hull.rudders.size(), 0, "рулей глубины нет")
+	var glb := hull.get_node("Корпус снаружи")
+	for mi in glb.find_children("*", "MeshInstance3D", true, false):
+		for s in (mi as MeshInstance3D).mesh.get_surface_count():
+			var m := (mi as MeshInstance3D).get_surface_override_material(s)
+			if m is StandardMaterial3D:
+				eq((m as StandardMaterial3D).cull_mode, BaseMaterial3D.CULL_BACK,
+					"%s: изнутри корпус не виден" % (mi as MeshInstance3D).name)
+	var glass := glb.find_child("Glass_+0_00", true, false) as MeshInstance3D
+	ok(glass != null, "центральный порт в сцене")
+	var c: Vector3 = main.ship.to_local(glass.global_transform * glass.get_aabb().get_center())
+	near(c.x, 0.0, 0.01, "порт на оси корабля")
+	near(c.y, 1.33, 0.01, "порт на высоте глаза")
+	near(c.z, -13.89, 0.01, "порт на носу модели")
+	var eye := Vector3(0.0, 1.33, -11.80)   # контрольная точка глаза пилота модели
+	ok(eye.z > c.z, "глаз за стеклом")
+	near(eye.z - c.z, 2.09, 0.05, "глаз в 2,1 м за стеклом")
+	near(glass.get_aabb().size.x, 1.088, 0.01, "порт Ø1,088")
+	var emit := 0
+	for s in hull.body.mesh.get_surface_count():
+		var m := hull.body.get_surface_override_material(s) as StandardMaterial3D
+		if m != null and m.emission_enabled:
+			emit += 1
+			var a := _surface_aabb(hull.body.mesh, s)
+			ok(a.size.length() < 1.0, "эмиссия «%s» — линза-диск, не полоса вдоль киля (ГД 29.11)" % m.resource_name)
+	eq(emit, 1, "у тела светится только линза прожектора")
+	hull.set_lights(Vector3(0.0, 1.33, -4.85), 0.0, 100.0, 1.0, -1.0)
+	ok(not glb.visible, "камера в кресле — корпус скрыт целиком (0 вызовов)")
+	hull.set_lights(Vector3(0.0, -3.0, -12.0), 0.0, 100.0, 1.0, -1.0)
+	ok(not glb.visible, "камера в килевой зоне модели (вне старой оболочки) — скрыт")
+	hull.set_lights(Vector3(36.0, 1.6, 37.0), 0.0, 100.0, 1.0, -1.0)
+	ok(glb.visible, "камера снаружи — корпус виден")
+	main.queue_free()
+	await frames(1)
 
 
 func test_plating_numbers() -> void:
@@ -146,27 +171,23 @@ func test_plating_numbers() -> void:
 
 
 func test_scene_plating() -> void:
+	# с #2109 (этап 1) тело — GLB MOD-028 с материалами модели, а не обшивка ART-024: поверхности — копии
+	# материалов GLB с CULL_BACK, текстуры цвета/нормалей/ORM на месте; плитка вернётся в этапе 4 на материалах модели
 	var main: Main = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(main)
 	await frames(1)
-	var mesh: ArrayMesh = main.hull.body.mesh
-	var plated := 0
+	var mesh: Mesh = main.hull.body.mesh
 	for i in mesh.get_surface_count():
-		var paint: int = HullMesh.paints()[i]
-		var m := mesh.surface_get_material(i)
-		if HullMesh.plated(paint):
-			plated += 1
-			ok(m is ShaderMaterial, "металл корпуса — шейдер обшивки")
-			var sm := m as ShaderMaterial
-			ok(sm.get_shader_parameter("color_tex") is Texture2D and sm.get_shader_parameter("mask_tex") is Texture2D
-				and sm.get_shader_parameter("growth_tex") is Texture2D, "три карты ART-024 в материале")
-			near(sm.get_shader_parameter("tile"), HullMesh.PLATE_TILE, 1e-6, "плитка 2 м")
-			near(sm.get_shader_parameter("keel_y"), HullMesh.KEEL_Y, 1e-6, "киль из HullMesh")
-		else:
-			ok(m is StandardMaterial3D, "краска %d — однотонный материал" % paint)
-	eq(plated, 1, "одна поверхность обшивки — без новых вызовов отрисовки")
-	for r in main.hull.rotors + main.hull.rudders:
-		ok(r.mesh.surface_get_material(0) is StandardMaterial3D, "%s: без обрастания и плитки (свои оси)" % r.name)
+		var m := main.hull.body.get_surface_override_material(i)
+		ok(m is StandardMaterial3D, "поверхность %d — материал модели (PBR)" % i)
+		var sm := m as StandardMaterial3D
+		eq(sm.cull_mode, BaseMaterial3D.CULL_BACK, "поверхность %d: изнутри не видна" % i)
+	# обшивка «Material_0» — с картами цвета и нормалей 2048² (приёмка MOD-028), остальные — числовой PBR
+	var shell := main.hull.body.get_surface_override_material(0) as StandardMaterial3D
+	eq(shell.resource_name, "Material_0")
+	ok(shell.albedo_texture != null and shell.normal_texture != null, "обшивка с картами цвета и нормалей")
+	main.queue_free()
+	await frames(1)
 
 
 func test_damage_numbers() -> void:
@@ -341,4 +362,5 @@ func test_scene_relief() -> void:
 	main.hull.set_relief(false)
 	ok(not sm.get_shader_parameter("relief"), "«Экономно» — рельеф выключен веткой материала")
 	main.hull.set_relief(true)
-	eq((main.hull.body.mesh as ArrayMesh).get_surface_count(), HullMesh.paints().size(), "без новых поверхностей")
+	# материал обшивки создан по требованию теста: с #2109 (этап 1) он не на корпусе — тело GLB MOD-028;
+	# проверка «без новых поверхностей» вернётся в этапе 4 (плитка/износ на материалах модели)
