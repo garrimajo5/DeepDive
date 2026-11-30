@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh2jxux775g1n"
-path="res://.godot/imported/grotovik_grotovik-color.png-ac685ba886cd4c3e2337b66634210502.ctex"
+path.s3tc="res://.godot/imported/grotovik_grotovik-color.png-ac685ba886cd4c3e2337b66634210502.s3tc.ctex"
+path.etc2="res://.godot/imported/grotovik_grotovik-color.png-ac685ba886cd4c3e2337b66634210502.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c3a43662d1b922a2bd31582c52472000"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/grotovik_grotovik-color.png"
-dest_files=["res://.godot/imported/grotovik_grotovik-color.png-ac685ba886cd4c3e2337b66634210502.ctex"]
+dest_files=["res://.godot/imported/grotovik_grotovik-color.png-ac685ba886cd4c3e2337b66634210502.s3tc.ctex", "res://.godot/imported/grotovik_grotovik-color.png-ac685ba886cd4c3e2337b66634210502.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

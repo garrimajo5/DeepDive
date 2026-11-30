@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1pbtv2svymkk"
-path="res://.godot/imported/grotovik_grotovik-normal.png-3c59ce213345d04380af4154dcbd4e3d.ctex"
+path.s3tc="res://.godot/imported/grotovik_grotovik-normal.png-3c59ce213345d04380af4154dcbd4e3d.s3tc.ctex"
+path.etc2="res://.godot/imported/grotovik_grotovik-normal.png-3c59ce213345d04380af4154dcbd4e3d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9ab0c67319f36badd878a921e38914a6"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/grotovik_grotovik-normal.png"
-dest_files=["res://.godot/imported/grotovik_grotovik-normal.png-3c59ce213345d04380af4154dcbd4e3d.ctex"]
+dest_files=["res://.godot/imported/grotovik_grotovik-normal.png-3c59ce213345d04380af4154dcbd4e3d.s3tc.ctex", "res://.godot/imported/grotovik_grotovik-normal.png-3c59ce213345d04380af4154dcbd4e3d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
