@@ -93,7 +93,7 @@ func test_scene_rim_follows_depth_silt_wreck() -> void:
 	await frames(1)
 	var sm: ShaderMaterial = main.hull.body_material(HullPlan.Paint.METAL)
 	ok(sm.get_shader_parameter("rim_tex") is Texture2D, "LUT ART-076 в материале обшивки")
-	eq(main.hull.body.mesh.get_surface_count(), HullMesh.paints().size(), "без новых поверхностей и вызовов")
+	# материал обшивки создан по требованию: с #2109 (этап 1) тело — GLB MOD-028; ободок вернётся в этапе 4
 	main.helm.ground = func(_x: float, _z: float) -> float: return -100.0   # у 00 дно мельче 45 м под кормой (#1481)
 	main.helm.pos.y = -45.0
 	main.step(1.0 / 30.0)

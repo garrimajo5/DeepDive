@@ -37,13 +37,14 @@ const ARC_SEAM := 0.2
 ## Карточки у окна и у дна по ART-068 (razryad-korpus.md): один меш, +1 вызов, additive, видны только в разряде;
 ## на «Экономно» выключены. Рисует HullView.set_zap_cards, шейдер shaders/zap_cards.gdshader. Оси корабля.
 enum Card { WINDOW, BRANCH, SPARK }
-## Дуга у нижней рамы носового окна (снаружи стекла): 2,4 м, бежит к +X со скоростью ARC_FLOW, уходит к WINDOW_GONE.
-const WINDOW_FROM := Vector3(-3.7, 1.05, -6.15)
-const WINDOW_TO := Vector3(-1.3, 1.05, -6.15)
-const WINDOW_HALF := 0.65
+## Дуга у нижней рамы центрального стекла MOD-028 (#2109: Ø1,088 в (0; 1,33; −13,891), кромка y≈0,79,
+## хорда 0,9 м, чуть выпуклее рамы z=−13,93): бежит к +X со скоростью ARC_FLOW, уходит к WINDOW_GONE.
+const WINDOW_FROM := Vector3(-0.45, 0.79, -13.93)
+const WINDOW_TO := Vector3(0.45, 0.79, -13.93)
+const WINDOW_HALF := 0.55
 const WINDOW_GONE := 0.22
 ## Ветви от киля к точке касания — только если от киля до дна (по сетке дна, Seabed.mesh_height) не больше GROUND_GAP.
-const KEEL := Vector3(0.0, -1.6, 10.0)
+const KEEL := Vector3(0.0, -4.4, 10.0)   ## видимый киль корпуса MOD-028 (низ модели −4,5)
 const BRANCH_DZ := [-0.65, 0.0, 0.65]
 const BRANCH_HALF := 0.7
 const SPARK_HALF := 0.55
