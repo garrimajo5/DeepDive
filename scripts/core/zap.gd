@@ -8,9 +8,9 @@ const BASE_RADIUS := 20.0
 const COOLDOWN := 2.0
 const FLICKER := 0.8
 ## Рычаг: левый борт, кормовее пульта энергии (z −2), между рёбрами −1,25 и 0,25.
-const LEVER_POS := Vector3(-4.75, 1.05, -0.5)
+const LEVER_POS := Vector3(-4.75, 1.05, -8.4)
 ## Щиток MOD-014 (docs/concept-art/razryad.md): pivot — центр задней плоскости на стене.
-const PANEL_POS := Vector3(-4.85, 1.17, -0.5)
+const PANEL_POS := Vector3(-4.85, 1.17, -8.4)
 ## Ход рычага вокруг оси Z: +25° взведён, −25° разряд; держится внизу, пока мигает свет, потом плавно встаёт к концу отката.
 const LEVER_UP := 25.0
 const LEVER_DOWN := -25.0
@@ -20,7 +20,7 @@ const POST_AT := Vector2(-3.9, -0.5)
 ## z = ARC_FROM + ARC_SPEED·t, ширина ARC_WIDTH, к FLICKER гаснет до 0. Атлас 4×2 кадра, ARC_FPS кадров в секунду.
 ## Тот же расчёт — в shaders/hull_plating.gdshader (zap_t), тест test_zap.
 const ARC_TEX := "res://textures/razryad/dugi.png"
-const ARC_FROM := -7.2
+const ARC_FROM := -12.1
 const ARC_SPEED := 50.0
 const ARC_WIDTH := 7.0
 const ARC_FRAMES := 8

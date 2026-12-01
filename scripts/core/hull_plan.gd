@@ -56,8 +56,8 @@ const STERN_TIP_H := 5.9
 const NOSE_CUT := -13.89
 const STERN_END := MODEL_STERN
 ## Нижний шлюз трюма (ART-010) — интерьерная фича (проём в полу трюма, лебёдка `Samples`): видимой детали
-## снаружи модели нет; переезд под оболочку модели — вместе с интерьером в этапе 3 (#2109).
-const AIRLOCK_Z := 22.0
+## снаружи модели нет; z = трюм 9,5…13,9, как было «z0 + 2,5» (#2109 этап 3).
+const AIRLOCK_Z := 12.0
 const AIRLOCK_Y := -1.15
 const AIRLOCK_R := 1.1
 const AIRLOCK_THICK := 0.2

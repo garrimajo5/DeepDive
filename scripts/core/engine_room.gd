@@ -7,11 +7,11 @@ extends RefCounted
 ## Оси корабля; стены машинного на x ±3 (`ShipLayout.ROOMS`).
 
 ## Вентиль: корпус на стене, маховик — на 0,32 м от неё (ось вращения x).
-const VALVE_POS := Vector3(-3.0, 1.3, 17.2)
-const VALVE_WHEEL := Vector3(-2.68, 1.3, 17.2)
+const VALVE_POS := Vector3(-3.0, 1.3, 7.2)
+const VALVE_WHEEL := Vector3(-2.68, 1.3, 7.2)
 ## Щиток: центр задней стенки на стене, крышка — на верхнем шарнире (ось z, открыта на −110°).
-const PANEL_POS := Vector3(3.0, 1.4, 17.2)
-const LID_POS := Vector3(2.822, 1.425, 17.2)
+const PANEL_POS := Vector3(3.0, 1.4, 7.2)
+const LID_POS := Vector3(2.822, 1.425, 7.2)
 const LID_OPEN_DEG := -110.0
 const LID_TIME := 0.35
 ## Посты на полу у стен (x, z), радиус.

@@ -9,7 +9,7 @@ extends RefCounted
 ## Оси корабля; отсек x −4…4, z 8…14 (`ShipLayout.ROOMS`).
 
 ## Центры тумб колб на полу (x, z): две у левого борта у кормы, третья у правого у носа.
-const FLASKS: Array[Vector2] = [Vector2(-3.3, 13.3), Vector2(-2.5, 13.4), Vector2(3.3, 9.0)]
+const FLASKS: Array[Vector2] = [Vector2(-3.3, 3.3), Vector2(-2.5, 3.4), Vector2(3.3, -1.0)]
 const BASE := 0.6                   ## тумба 0,6 × 0,6 м
 const GLASS_Y := 0.35               ## низ стекла (верх тумбы)
 const SAMPLE_Y := 1.15              ## образец парит в середине колбы

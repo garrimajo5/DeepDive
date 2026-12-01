@@ -1,29 +1,30 @@
 class_name ShipLayout
 extends RefCounted
-## Отсеки «Ковчега-7» за мостиком (js/ship.js, pogrujenie Core/ShipLayout.cs): коридор z 2…8, лаборатория 8…14,
-## машинное 14…19,5, трюм 19,5…24; четыре люка в переборках. Отсеки симметричны по x — числа как в браузере.
-## Мостик (z −6…2) — Deck и BridgePlan. Люки 1,4 × 2,1 м, как рама MOD-006 на мостике.
+## Отсеки «Ковчега-7» за мостиком (js/ship.js, pogrujenie Core/ShipLayout.cs): коридор z −5,9…−2,
+## лаборатория −2…4, машинное 4…9,5, трюм 9,5…13,9; четыре люка в переборках. Отсеки симметричны по x.
+## Раскладка под оболочку MOD-028 (#2109 этап 3): мостик (z −13,8…−5,9) у порта модели −13,89, Deck и BridgePlan;
+## коридор сжат 6 → 3,9 м (проходной), иначе трюм не встаёт в корму +13,91. Люки 1,4 × 2,1 м, как рама MOD-006.
 
 enum Room { BRIDGE, CORRIDOR, LAB, ENGINE, CARGO }
 
 const ROOM_NAMES: Array[String] = ["Мостик", "Коридор", "Лаборатория", "Машинное отделение", "Трюм"]
 ## Короткие имена — для строки приборов «где я» (одна строка, #1361).
 const ROOM_SHORT: Array[String] = ["Мостик", "Коридор", "Лаборатория", "Машинное", "Трюм"]
-const DOOR_Z: Array[float] = [2.0, 8.0, 14.0, 19.5]
+const DOOR_Z: Array[float] = [-5.9, -2.0, 4.0, 9.5]
 const DOOR_HALF := BridgePlan.HATCH_HALF   ## полуширина проёма люка
 const DOOR_H := BridgePlan.HATCH_H
 ## Отсек: z от, z до, полуширина, высота потолка.
 const ROOMS := {
-	Room.CORRIDOR: [2.0, 8.0, 1.1, 2.6],
-	Room.LAB: [8.0, 14.0, 4.0, 3.4],
-	Room.ENGINE: [14.0, 19.5, 3.0, 3.2],
-	Room.CARGO: [19.5, 24.0, 2.5, 3.0],
+	Room.CORRIDOR: [-5.9, -2.0, 1.1, 2.6],
+	Room.LAB: [-2.0, 4.0, 4.0, 3.4],
+	Room.ENGINE: [4.0, 9.5, 3.0, 3.2],
+	Room.CARGO: [9.5, 13.9, 2.5, 3.0],
 }
 ## Реактор в машинном (ART-008, MOD-008): центр основания на полу.
-const REACTOR_POS := Vector3(0.0, 0.0, 17.2)
+const REACTOR_POS := Vector3(0.0, 0.0, 7.2)
 const REACTOR_R := 1.05
-## Окна лаборатории в обоих бортах: z 8,6+0,6…13,4−0,6 → 9,2…12,8, y 0,95…2,55.
-const LAB_WINDOW := Rect2(9.2, 0.95, 3.6, 1.6)   ## (z, y, длина, высота)
+## Окна лаборатории в обоих бортах: z −1,4+0,6…4,0−0,6 → −1,4…3,4, y 0,95…2,55.
+const LAB_WINDOW := Rect2(1.2, 0.95, 3.6, 1.6)   ## (z, y, длина, высота)
 
 
 ## Люк в переборке: открывается за ~0,55 с, проходим, когда открыт больше чем на 85 %.
@@ -81,7 +82,7 @@ const BULKHEAD := 10
 ## Люк открыт хоть на щель — за ним видно.
 const OPEN_SEEN := 0.001
 ## Глаз внутри корабля (мостик и отсеки, оси корабля): иначе — камера с борта, отсеки видны в окна лаборатории.
-const INSIDE := AABB(Vector3(-4.3, -0.5, -7.0), Vector3(8.6, 4.2, 31.2))
+const INSIDE := AABB(Vector3(-4.3, -0.5, -14.9), Vector3(8.6, 4.2, 29.1))
 
 
 static func group_of(part: BridgePlan.Part) -> int:
@@ -123,13 +124,13 @@ static func room_seen(room: int, eye: Vector3, at_doors: Array[Door]) -> bool:
 
 
 static func room_at(z: float) -> int:
-	if z < 1.9:
+	if z < -6.0:
 		return Room.BRIDGE
-	if z < 8.0:
+	if z < -2.0:
 		return Room.CORRIDOR
-	if z < 14.0:
+	if z < 4.0:
 		return Room.LAB
-	if z < 19.5:
+	if z < 9.5:
 		return Room.ENGINE
 	return Room.CARGO
 
@@ -212,7 +213,7 @@ static func parts() -> Array[BridgePlan.Part]:
 		var h := maxf(front[3], back[3])
 		_bulkhead(p, z, hw, h)
 	var cargo: Array = ROOMS[Room.CARGO]
-	add.call("Корма", M, Vector3(2 * float(cargo[2]), cargo[3], 0.2), Vector3(0, float(cargo[3]) / 2.0, 24.0))
+	add.call("Корма", M, Vector3(2 * float(cargo[2]), cargo[3], 0.2), Vector3(0, float(cargo[3]) / 2.0, float(cargo[1])))
 	return p
 
 
