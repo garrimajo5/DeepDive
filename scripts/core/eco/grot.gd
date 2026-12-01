@@ -40,9 +40,12 @@ const RIDERS := 5
 const HOME_UP := 0.6
 const RANGE := 4.0
 const HIDE_R := 5.0
-## Корабль задел панцирь: ближе R + SHIP_PAD по горизонтали и ниже верха рифа — замирает на SHY_T с, не чаще SHY_CD,
-## стая пугается на SHY_ALARM с.
+## Корабль задел панцирь: ближе R + SHIP_PAD по горизонтали и ниже верха рифа + SHIP_RISE — замирает на SHY_T с,
+## не чаще SHY_CD, стая пугается на SHY_ALARM с. SHIP_RISE — привязка к оболочке: на MOD-028 точка корабля на
+## 3 м выше прежней при том же зазоре киля (CLEARANCE 3 → 6, киль −1,6 → −4,6, зазор 1,4 м прежний); порог
+## «ниже верха рифа» сдвинут на эту разницу, геометрия триггера не изменилась (#2187 → поток А, #2109).
 const SHIP_PAD := 6.4
+const SHIP_RISE := Helm.Ship.CLEARANCE - 3.0
 const SHY_T := 10.0
 const SHY_CD := 25.0
 const SHY_ALARM := 3.0
@@ -155,10 +158,9 @@ func step(world: EcoWorld, dt: float) -> void:
 	gr.hide_cd -= dt
 	gr.drift_cd -= dt
 	var s := world.ship.pos
-	# NB: «корабль над ним» — по точке корабля. На оболочке MOD-028 она на 3 м выше прежней при том же
-	# зазоре киля, и испуг под нависшим кораблём не срабатывает — осознанная переделка порога нужна
-	# потоку А вместе с test_shy_cooldown_and_ship_above (#2187, комментарий в issue).
-	if Vector2(s.x - gr.p.x, s.z - gr.p.z).length() < R + SHIP_PAD and s.y < gr.top and gr.shy <= 0.0 \
+	# «корабль над ним» — по точке корабля с поправкой SHIP_RISE (оболочка MOD-028 подняла точку на 3 м
+	# при прежнем зазоре киля, триггер тот же, что у старого корпуса).
+	if Vector2(s.x - gr.p.x, s.z - gr.p.z).length() < R + SHIP_PAD and s.y < gr.top + SHIP_RISE and gr.shy <= 0.0 \
 			and gr.shy_cd <= 0.0:
 		gr.shy = SHY_T
 		gr.shy_cd = SHY_CD
