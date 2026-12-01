@@ -67,8 +67,9 @@ func test_scene_heroes_have_rim() -> void:
 		ok(n > 0, "%s: тело с ободком найдено" % who)
 	# нора и скальник собираются заново вместе с дном — ободок возвращается
 	ev.ground = func(_x: float, _z: float) -> float: return -40.0
-	var m: BaseMaterial3D = ev.skalnik_view.material
-	ok(m.rim_enabled, "скальник после пересборки — с ободком")
+	var m := ev.skalnik_view.mat_skin
+	ok(EcoRim.has_uniform(m), "скальник после пересборки — ободок в шейдере")
+	near(float(m.get_shader_parameter("rim")), EcoRim.STRENGTH, 1e-6, "у героя — сильный")
 	ok(not ev.grot_view.glow.mesh.surface_get_material(0).rim_enabled, "огоньки гротовика без ободка")
 	# прочие освещаемые тела — тот же флаг (иначе шейдеры раздвоятся), сила слабее
 	var spikes := ev.find_child("Шипоежи", true, false) as GeometryInstance3D
@@ -77,7 +78,6 @@ func test_scene_heroes_have_rim() -> void:
 		if mat is BaseMaterial3D and (mat as BaseMaterial3D).shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED:
 			ok((mat as BaseMaterial3D).rim_enabled, "шипоежи — флаг ободка")
 			near((mat as BaseMaterial3D).rim, EcoRim.SOFT, 1e-6, "у не-героя ободок слабее")
-	near(m.rim, EcoRim.STRENGTH, 1e-6, "у героя — сильный")
 	var plain := 0
 	for gi in ev.find_children("*", "GeometryInstance3D", true, false):
 		for mat in EcoRim.materials(gi as GeometryInstance3D):
@@ -100,7 +100,7 @@ func test_scene_heroes_have_rim() -> void:
 						found += 1
 		ok(found > 0, "%s: материал с ободком найден" % who)
 	ev.set_lite(true)
-	near(m.rim, 0.0, 1e-6, "EcoView.set_lite гасит ободок")
+	near(float(m.get_shader_parameter("rim")), 0.0, 1e-6, "EcoView.set_lite гасит ободок")
 	ok(EcoShaders.sway_lite, "и колыхание флоры")
 	ev.set_lite(false)
 	ev.queue_free()
