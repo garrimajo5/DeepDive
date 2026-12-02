@@ -242,7 +242,9 @@ static func wing_lift(ax: float, flap: float, flap_k: float) -> float:
 
 
 ## Шаг высоты к ty: нужный ход — follow × остаток, не больше CLIMB_MAX и не больше √(2·CLIMB_ACCEL·остаток) (успеть
-## встать), сам ход ry.vy меняется не быстрее CLIMB_ACCEL; проскочил цель — встаёт на ней. Возвращает новую высоту.
+## встать), сам ход ry.vy меняется не быстрее CLIMB_ACCEL; проскочил цель — встаёт на ней, только если ход можно
+## погасить за шаг незаметно (≤ CLIMB_ACCEL·dt); иначе ход гасится торможением на проскоке и обратном подходе —
+## срыв позиции в ноль у цели виден рывком (на оболочке MOD-028 — 1,0 → 0,0 у самого льда, #2199).
 static func climb(ry: Ray, ty: float, follow: float, dt: float) -> float:
 	if dt <= 0.0:
 		return ry.p.y
@@ -250,11 +252,9 @@ static func climb(ry: Ray, ty: float, follow: float, dt: float) -> float:
 	var want := signf(d) * minf(minf(absf(d) * follow, CLIMB_MAX), sqrt(2.0 * CLIMB_ACCEL * absf(d)))
 	ry.vy = move_toward(ry.vy, want, CLIMB_ACCEL * dt)
 	var y := ry.p.y + ry.vy * dt
-	if (ty - y) * d < 0.0:
+	if (ty - y) * d < 0.0 and absf(ry.vy) <= CLIMB_ACCEL * dt:
 		y = ty
-		# цель взята — ход гасим за шаг, а не срывом в ноль: на оболочке MOD-028 срыв vy 1,0 → 0,0
-		# у самого льда ложился рывком в замер (#2199)
-		ry.vy = move_toward(ry.vy, 0.0, CLIMB_ACCEL * dt)
+		ry.vy = 0.0
 	return y
 
 
