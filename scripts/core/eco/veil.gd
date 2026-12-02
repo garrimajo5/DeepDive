@@ -280,10 +280,15 @@ static func trail(vl: Veil, h: float, depth: float, t: float, flow: Vector3) -> 
 ## HullPlan.CENTER_Y от HULL_Z0 до HULL_Z1, к носу и корме сечение сужается конусом длиной HULL_NOSE и HULL_STERN:
 ## у тупого колпака нить у оси за кадр срывалась бы вбок на 2 м, конус раздвигает её заранее — носовой волной, на
 ## ходу 6 м/с — не быстрее ≈ 2,2 м/с вбок. Двойник шейдера щупалец.
-const HULL_A := 7.4
-const HULL_B := 3.9
-const HULL_Z0 := -4.0
-const HULL_Z1 := 20.0
+## Параметры эллипса — по оболочке, а не литералами (#2199, как #2187): A и B — полуоси с запасом 0,6/0,7 м над
+## точной коробкой EcoHull (на старой оболочке дают ровно прежние 7,4 × 3,9; у MOD-028 — 5,65 × 5,3), Z0 — 3,2 м
+## за срезом стекла (прежние −4,0), Z1 — за четверть длины корпуса до кормы (прежние 20,0; у MOD-028 — 7,0).
+## Конусы — прежние: раздвижение начинается за 20 м до зоны полной ширины у носа и за 16 м у кормы.
+static var HULL_A: float = maxf(absf(EcoHull.box(0.0).position.x), absf(EcoHull.box(0.0).end.x)) + 0.6
+static var HULL_B: float = maxf(HullPlan.CENTER_Y - EcoHull.box(0.0).position.y,
+		EcoHull.box(0.0).end.y - HullPlan.CENTER_Y) + 0.7
+static var HULL_Z0: float = HullPlan.NOSE_CUT + 3.2
+static var HULL_Z1: float = HullPlan.STERN_END - 0.2486 * (HullPlan.STERN_END - HullPlan.NOSE_CUT)
 const HULL_NOSE := 20.0
 const HULL_STERN := 16.0
 

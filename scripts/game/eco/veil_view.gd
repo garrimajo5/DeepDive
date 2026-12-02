@@ -379,7 +379,16 @@ func sync(t: float, ship: Vector3, yaw := 0.0, flow := Vector3.ZERO) -> void:
 			continue
 		hull_on = true
 		for k in EcoVeil.TENTACLES:
+			# Борт нити — по массе звеньев, а не одному на высоте середины корпуса (#2199): на высокой
+			# оболочке MOD-028 звено-зонд пересекало ось корабля, пока низ нити держался у своего борта,
+			# и середину нити таскало через ось рывками 2–4,5 м. Зонд — то же звено, но с x массы нити.
 			var probe := vl.p + EcoVeil.tentacle_point(vl, k, EcoVeil.probe_j(vl, k, ship.y), t, flow, true)
+			var pl := EcoHull.to_ship(probe, ship, yaw)
+			var ax := 0.0
+			for j in range(1, EcoVeil.SEGMENTS + 1):
+				ax += EcoHull.to_ship(vl.p + EcoVeil.tentacle_point(vl, k, j, t, flow, true), ship, yaw).x
+			pl.x = ax / EcoVeil.SEGMENTS
+			probe = ship + pl.rotated(Vector3.UP, yaw)
 			sides[i0 + k] = EcoVeil.keep_side(sides[i0 + k], probe, ship, yaw)
 	# корабль далеко — uniform корпуса не трогаем каждый кадр (шаг вида у старта, test_view_step_fits_frame)
 	if hull_on or was:
