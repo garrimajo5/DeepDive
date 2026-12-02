@@ -252,7 +252,9 @@ static func climb(ry: Ray, ty: float, follow: float, dt: float) -> float:
 	var y := ry.p.y + ry.vy * dt
 	if (ty - y) * d < 0.0:
 		y = ty
-		ry.vy = 0.0
+		# цель взята — ход гасим за шаг, а не срывом в ноль: на оболочке MOD-028 срыв vy 1,0 → 0,0
+		# у самого льда ложился рывком в замер (#2199)
+		ry.vy = move_toward(ry.vy, 0.0, CLIMB_ACCEL * dt)
 	return y
 
 
