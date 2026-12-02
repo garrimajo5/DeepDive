@@ -148,14 +148,28 @@ static func box(r: float) -> AABB:
 	return _boxes[key]
 
 
+## Размах единичной формы по её оси y (остальные оси — всегда ±0,5): капсула, цилиндр и конус — ±1,
+## куб и сфера — ±0,5, купол — от −0,25 (срез) до 0,5. Раньше углы брались ±1 для всех форм, и коробка
+## раздувалась вдоль оси формы (у сфер MOD-028 — вдвое по y, у купола старой оболочки — до z −19,2 вместо −7,2);
+## для широкой фазы это была только цена, а вот для замера габаритов оболочки (#2199) — неверные числа.
+static func _unit_y(form: int) -> Vector2:
+	match form:
+		HullPlan.Form.CUBE, HullPlan.Form.SPHERE:
+			return Vector2(-0.5, 0.5)
+		HullPlan.Form.DOME:
+			return Vector2(-0.25, 0.5)
+	return Vector2(-1.0, 1.0)
+
+
 ## Коробка в осях корабля вокруг деталей list (Shape).
 static func _box_of(list: Array) -> AABB:
 	var out := AABB()
 	var first := true
 	for sh: Shape in list:
 		var back := sh.to_unit.inverse()
+		var yr := _unit_y(sh.form)
 		for k in 8:
-			var u := Vector3(0.5 if k & 1 else -0.5, 1.0 if k & 2 else -1.0, 0.5 if k & 4 else -0.5)
+			var u := Vector3(0.5 if k & 1 else -0.5, yr.y if k & 2 else yr.x, 0.5 if k & 4 else -0.5)
 			var l := sh.pos + back * u
 			if first:
 				out = AABB(l, Vector3.ZERO)
