@@ -29,7 +29,7 @@ const WINCH_SPREAD := 0.16
 ## Сканер: края экрана (в осях модели экран лицом в −X, z ±0,37), ладони на раме.
 const SCANNER_GRIP := Vector3(-0.43, 0.95, 0.40)
 ## Щиток «Аварийный сброс»: правая рука на крышке.
-const SCRAM_GRIP := Vector3(2.78, 1.33, 17.2)
+const SCRAM_GRIP := Vector3(2.78, 1.33, 7.2)
 
 
 static func none() -> Array[Vector3]:

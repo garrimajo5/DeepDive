@@ -3,13 +3,13 @@ extends TestCase
 
 
 func test_walls_and_table_block() -> void:
-	ok(Deck.can_stand(0, -3), "середина мостика")
-	ok(not Deck.can_stand(4.9, 0), "у правого борта не пройти")
-	ok(not Deck.can_stand(0, -5.9), "у носовой стены не пройти")
-	ok(not Deck.can_stand(0, -1.2), "сквозь голостол не пройти")
-	ok(not Deck.can_stand(0, -3.95), "сквозь кресло не пройти")
-	ok(not Deck.can_stand(0.5, -5.3), "в пульт не войти")
-	ok(Deck.can_stand(2.5, -5.4), "у окна сбоку от пульта можно стоять")
+	ok(Deck.can_stand(0, -11), "середина мостика")
+	ok(not Deck.can_stand(4.9, -9.9), "у правого борта не пройти")
+	ok(not Deck.can_stand(2.0, -13.85), "у носовой стены не пройти")
+	ok(not Deck.can_stand(0, -9.1), "сквозь голостол не пройти")
+	ok(not Deck.can_stand(0, Deck.CHAIR_Z), "сквозь кресло не пройти")
+	ok(not Deck.can_stand(0.5, -13.4), "в пульт не войти")
+	ok(Deck.can_stand(2.5, -13.4), "у окна сбоку от пульта можно стоять")
 
 
 func test_walk_forward_to_nose() -> void:
@@ -18,16 +18,16 @@ func test_walk_forward_to_nose() -> void:
 	for i in 600:
 		w.walk(Vector2(0, 1), 1.0 / 60.0)
 	near(w.x, 3.0, 1e-6, "по прямой")
-	near(w.z, -6.0 + Deck.Walker.RADIUS, 0.05, "упёрлись в носовую стену")
+	near(w.z, Deck.BRIDGE_MIN.y + Deck.Walker.RADIUS, 0.05, "упёрлись в носовую стену")
 
 
 func test_slides_along_wall() -> void:
 	var w := Deck.Walker.new()
 	w.x = 4.5
-	w.z = -3.0
+	w.z = -12.0
 	for i in 60:
 		w.walk(Vector2(1, 1), 1.0 / 60.0)
-	ok(w.z < -3.5, "скользит вдоль борта к носу")
+	ok(w.z < -12.5, "скользит вдоль борта к носу")
 	ok(w.x <= 5.0 - Deck.Walker.RADIUS, "в борт не вошёл")
 
 

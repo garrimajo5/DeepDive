@@ -21,16 +21,16 @@ const DRIP_TOP := 3.05
 const DRIP_BOTTOM := 0.25
 const DRIP_SIZE := Vector2(0.028, 0.12)
 const DRIP_X := [4.66, 2.72]                      ## у борта мостика и машинного
-const DRIP_Z := [[-4.65, -0.35, 1.2], [14.7, 15.4, 18.8]]
-const DRIP_LEFT_Z := 0.8   ## пятая капля мостика слева — мимо щитка разряда (−3,9; −0,5)
+const DRIP_Z := [[-12.55, -8.25, -6.7], [4.7, 5.4, 8.8]]
+const DRIP_LEFT_Z := -7.1   ## пятая капля мостика слева — мимо щитка разряда (−3,9; −8,4)
 # искры: пакет раз в 9 с за фронтом пульта энергии, жизнь 0,16 с
-const SPARK_AT := Vector3(-4.58, 0.38, -0.98)
+const SPARK_AT := Vector3(-4.58, 0.38, -8.88)
 const SPARK_EVERY := 9.0
 const SPARK_LIFE := 0.16
 const SPARK_SIZE := Vector2(0.18, 0.07)
 const SPARK_GLOW := 0.2    ## эмиссия RGB × 1,2
 # пар над корпусом вентиля
-const STEAM_AT := Vector3(-2.92, 1.58, 17.2)
+const STEAM_AT := Vector3(-2.92, 1.58, 7.2)
 const STEAM_RISE := 0.48
 const STEAM_DRIFT := 0.12
 const STEAM_ALPHA := 0.11

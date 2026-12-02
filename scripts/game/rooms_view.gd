@@ -20,23 +20,23 @@ var lamps: Array[OmniLight3D] = []  ## огни отсеков C1, L1, E1, H1 п
 var _lamp_data: Array[CabinLight.Lamp] = []
 var plafond_mat: StandardMaterial3D   ## полосы-лампы отсеков ART-064 (set_cabin)
 ## Материалы машинного и трюма ART-055 (`otseki-materialy.md`), карты `textures/rooms/<имя>-*.png`, запись — как
-## `BridgeView.KITS`: [имя, сила нормалей, шероховатость, металл «Экономно», z от, z до]. Машинное z 14…19,5 (side),
-## трюм 19,5…24 и корма (aft), общий потолок обоих (down, у стен — низ перемычек над люками). Коридор и лаборатория —
+## `BridgeView.KITS`: [имя, сила нормалей, шероховатость, металл «Экономно», z от, z до]. Машинное z 4…9,5 (side),
+## трюм 9,5…13,9 и корма (aft), общий потолок обоих (down, у стен — низ перемычек над люками). Коридор и лаборатория —
 ## заливкой (своих карт нет). Переборка между отсеками — по стороне грани: z грани внутри отсека. Кромка шлюза
 ## (METAL, грань вверх) — заливкой, skip_up.
 const KIT_DIR := "res://textures/rooms/"
 const KITS := {
 	BridgePlan.Paint.DECK: {
-		"side": ["mash-pol", 0.6, 0.8, 0.15, 14.0, 19.5],
-		"aft": ["tryum-pol", 0.6, 0.8, 0.15, 19.5, 24.2],
+		"side": ["mash-pol", 0.6, 0.8, 0.15, 4.0, 9.5],
+		"aft": ["tryum-pol", 0.6, 0.8, 0.15, 9.5, 14.2],
 	},
 	BridgePlan.Paint.METAL: {
-		"side": ["mash-stena", 0.65, 0.8, 0.15, 14.0, 19.5],
-		"aft": ["tryum-stena", 0.65, 0.8, 0.15, 19.5, 24.2],
-		"down": ["otsek-potolok", 0.6, 0.85, 0.15, 14.0, 24.2],   # 0.85 — как у мостика (#2104)
+		"side": ["mash-stena", 0.65, 0.8, 0.15, 4.0, 9.5],
+		"aft": ["tryum-stena", 0.65, 0.8, 0.15, 9.5, 14.2],
+		"down": ["otsek-potolok", 0.6, 0.85, 0.15, 4.0, 14.2],   # 0.85 — как у мостика (#2104)
 		"skip_up": true,
 	},
-	BridgePlan.Paint.SEAM: {"down": ["otsek-potolok", 0.6, 0.8, 0.15, 14.0, 24.2]},
+	BridgePlan.Paint.SEAM: {"down": ["otsek-potolok", 0.6, 0.8, 0.15, 4.0, 14.2]},
 }
 var airlock_cover: Node3D          ## крышка нижнего шлюза: узел в центре крышки (Airlock.cover_pose), модель MOD-010 внутри
 var winch_drum: Node3D             ## барабан лебёдки (MOD-010), крутится по x

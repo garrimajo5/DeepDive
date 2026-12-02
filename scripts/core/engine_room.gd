@@ -15,12 +15,12 @@ const LID_POS := Vector3(2.822, 1.425, 7.2)
 const LID_OPEN_DEG := -110.0
 const LID_TIME := 0.35
 ## Посты на полу у стен (x, z), радиус.
-const VALVE_POST := Vector2(-2.2, 17.2)
-const PANEL_POST := Vector2(2.2, 17.2)
+const VALVE_POST := Vector2(-2.2, 7.2)
+const PANEL_POST := Vector2(2.2, 7.2)
 const POST_R := 0.9
 ## Что выступает со стен: в это место не встать (x0, z0, ширина, глубина).
-const VALVE_RECT := Rect2(-3.0, 16.95, 0.37, 0.5)
-const PANEL_RECT := Rect2(2.85, 16.9, 0.15, 0.6)
+const VALVE_RECT := Rect2(-3.0, 6.95, 0.37, 0.5)
+const PANEL_RECT := Rect2(2.85, 6.9, 0.15, 0.6)
 
 ## Сброс пара: градусов в секунду, шум (0…1), оборотов маховика в секунду.
 const VENT_RATE := 8.0

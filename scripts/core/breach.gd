@@ -58,13 +58,13 @@ static func spots() -> Array[Spot]:
 	var lab: Array = r[ShipLayout.Room.LAB]
 	var eng: Array = r[ShipLayout.Room.ENGINE]
 	return [
-		Spot.new(ShipLayout.Room.BRIDGE, "мостик", Vector3(-4.9, 1.0, -3.4), Vector3.RIGHT, Vector2(-4.0, -3.4),
-			Rect2(-4.9, -5.8, 9.8, 7.7)),
-		Spot.new(ShipLayout.Room.CORRIDOR, "коридор", Vector3(1.0, 1.0, 5.0), Vector3.LEFT, Vector2(0.2, 5.0),
+		Spot.new(ShipLayout.Room.BRIDGE, "мостик", Vector3(-4.9, 1.0, -11.3), Vector3.RIGHT, Vector2(-4.0, -11.3),
+			Rect2(-4.9, -13.7, 9.8, 7.7)),
+		Spot.new(ShipLayout.Room.CORRIDOR, "коридор", Vector3(1.0, 1.0, -3.9), Vector3.LEFT, Vector2(0.2, -3.9),
 			_room_floor(cor)),
-		Spot.new(ShipLayout.Room.LAB, "лаборатория", Vector3(-2.6, 1.0, 8.1), Vector3.BACK, Vector2(-2.6, 8.9),
+		Spot.new(ShipLayout.Room.LAB, "лаборатория", Vector3(-2.6, 1.0, -1.9), Vector3.BACK, Vector2(-2.6, -1.1),
 			_room_floor(lab)),
-		Spot.new(ShipLayout.Room.ENGINE, "машинное отделение", Vector3(-2.9, 1.0, 18.6), Vector3.RIGHT, Vector2(-2.1, 18.6),
+		Spot.new(ShipLayout.Room.ENGINE, "машинное отделение", Vector3(-2.9, 1.0, 8.6), Vector3.RIGHT, Vector2(-2.1, 8.6),
 			_room_floor(eng)),
 	]
 
