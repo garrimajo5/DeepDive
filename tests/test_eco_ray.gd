@@ -137,11 +137,13 @@ func test_over_ship_rises_above() -> void:
 
 
 ## Б3, плавность: над кораблём скат взмывает носом вверх и плавно выравнивается, а не всплывает «лифтом».
+## Корабль на −13 м: скат (−9 ± 1,5 м) заведомо ВЫШЕ середины корпуса (SHIP_TOP по оболочке, #2199) — идёт поверху,
+## а не под килем (у −10 м он оказывался ниже середины и нырял).
 func test_climbs_nose_up_over_ship_smoothly() -> void:
 	var w := _world()
 	var ry := _rays(w).rays[0]
 	var at := ry.ang + 6.0 / ry.radius
-	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -10.0, ry.center.z + sin(at) * ry.radius)
+	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -13.0, ry.center.z + sin(at) * ry.radius)
 	var top := 0.0
 	var prev := ry.pitch
 	var dt := 0.05
@@ -274,7 +276,7 @@ func test_flaps_harder_climbing_over_ship() -> void:
 	var w := _world()
 	var ry := _rays(w).rays[0]
 	var at := ry.ang + 25.0 / ry.radius
-	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -10.0, ry.center.z + sin(at) * ry.radius)
+	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -12.0, ry.center.z + sin(at) * ry.radius)   # −12 м: поверху (середина корпуса −10,4); после прохода — длинный спуск к качке −10,5, планирование заметно
 	var dt := 1.0 / 30.0
 	var top := 1.0
 	var low := 1.0
