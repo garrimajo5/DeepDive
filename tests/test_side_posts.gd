@@ -48,7 +48,7 @@ func test_scene_side_models_and_posts() -> void:
 	ok(b.sliders[0].global_position.dot(cam_right) < b.sliders[4].global_position.dot(cam_right), "двигатели левее прожектора")
 	ok(b.hatch_wheel.get_parent() == b.hatch_door, "колесо на створке люка")
 	main.walker.x = -3.9
-	main.walker.z = -2.0
+	main.walker.z = -9.9
 	var r := main.overlay.router
 	r.begin(1, r.layout.action.c)
 	r.end(1)
@@ -63,7 +63,7 @@ func test_scene_side_models_and_posts() -> void:
 	main.step(0.1)
 	ok(not main.at_power and not main.power_panel.visible, "кнопка закрывает пульт")
 	main.walker.x = 0.0
-	main.walker.z = 1.4
+	main.walker.z = -5.3
 	r.begin(2, r.layout.action.c)
 	r.end(2)
 	main.step(0.1)

@@ -27,12 +27,12 @@ const PLACES := [
 
 ## Лебёдка в осях корабля (tryum.md, MOD-010): опора у кормовой кромки проёма, барабан на конце стрелы над центром
 ## проёма, захват в покое висит в трюме над проёмом (pivot — крепление троса сверху).
-const BASE := Vector3(-0.6, 0.0, 23.1)
+const BASE := Vector3(-0.6, 0.0, 13.0)
 const DRUM := Vector3(0.0, 2.4, Airlock.Z)
 const DRUM_R := 0.18
 const REST := Vector3(0.0, 1.1, Airlock.Z)
 const COLUMN_R := 0.4                       ## колонна опоры — препятствие на полу
-const POST_AT := Vector2(-0.6, 23.1)
+const POST_AT := Vector2(-0.6, 13.0)
 const POST_R := 1.1
 
 class Sample:

@@ -41,7 +41,7 @@ func test_scene_ghost_stays_then_goes() -> void:
 	var main: Main = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(main)
 	await frames(2)
-	var m := main.add_mate(-3.5, -2.0, PI / 2.0, Crew.Role.ENGINEER, 0)
+	var m := main.add_mate(Main.POWER_STAND.x + 0.55, Main.POWER_STAND.y, PI / 2.0, Crew.Role.ENGINEER, 0)   # у пульта (#2109: переезд к стеклу)
 	m.name = "Игорь"
 	m.pad.action = true
 	main.step(DT)

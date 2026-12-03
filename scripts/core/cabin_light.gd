@@ -48,13 +48,13 @@ static func lamps() -> Array[Lamp]:
 	var R := ShipLayout.Room
 	return [
 		# B1/B2 — на линии плафонов y = 2,35 (были 2,8): в 0,4 м под потолком давали резкое пятно на нём (#2104)
-		Lamp.new("B1", Vector3(-1.65, 2.35, -3.6), "FFE3B5", 1.8, 5.0, 1.7, R.BRIDGE, Kind.SAFE),
-		Lamp.new("B2", Vector3(1.8, 2.35, -2.6), "B8D9E8", 1.65, 5.0, 1.6, R.BRIDGE, Kind.ALARM),
-		Lamp.new("C1", Vector3(0.0, 2.2, 5.0), "F1DEC2", 1.05, 3.0, 1.6, R.CORRIDOR, Kind.ALARM),
-		Lamp.new("L1", Vector3(-0.4, 2.9, 11.0), "B8E7ED", 1.4, 4.5, 1.5, R.LAB, Kind.SAFE),
-		Lamp.new("E1", Vector3(-1.1, 2.7, 16.5), "F4D9B0", 1.7, 4.2, 1.6, R.ENGINE, Kind.ALARM),
-		Lamp.new("H1", Vector3(0.6, 2.5, 21.7), "C6D6DE", 1.35, 3.6, 1.6, R.CARGO, Kind.ALARM),
-		Lamp.new("R1", Vector3(0.0, 1.6, 17.2), "67DDEB", 0.55, 2.8, 2.0, R.ENGINE, Kind.REACTOR),
+		Lamp.new("B1", Vector3(-1.65, 2.35, -11.5), "FFE3B5", 1.8, 5.0, 1.7, R.BRIDGE, Kind.SAFE),
+		Lamp.new("B2", Vector3(1.8, 2.35, -10.5), "B8D9E8", 1.65, 5.0, 1.6, R.BRIDGE, Kind.ALARM),
+		Lamp.new("C1", Vector3(0.0, 2.2, -3.9), "F1DEC2", 1.05, 3.0, 1.6, R.CORRIDOR, Kind.ALARM),
+		Lamp.new("L1", Vector3(-0.4, 2.9, 1.0), "B8E7ED", 1.4, 4.5, 1.5, R.LAB, Kind.SAFE),
+		Lamp.new("E1", Vector3(-1.1, 2.7, 6.5), "F4D9B0", 1.7, 4.2, 1.6, R.ENGINE, Kind.ALARM),
+		Lamp.new("H1", Vector3(0.6, 2.5, 11.7), "C6D6DE", 1.35, 3.6, 1.6, R.CARGO, Kind.ALARM),
+		Lamp.new("R1", Vector3(0.0, 1.6, 7.2), "67DDEB", 0.55, 2.8, 2.0, R.ENGINE, Kind.REACTOR),
 	]
 
 

@@ -12,10 +12,10 @@ func test_doors_and_side() -> void:
 	eq(AlarmWay.side(R.LAB, R.LAB), "", "уже там")
 	eq(AlarmWay.doors_text(1), "1 люк")
 	eq(AlarmWay.doors_text(3), "3 люка")
-	eq(AlarmWay.next_door(R.BRIDGE, R.ENGINE), 0, "с мостика — люк в переборке z 2")
-	eq(AlarmWay.next_door(R.CARGO, R.BRIDGE), 3, "из трюма — люк z 19,5")
+	eq(AlarmWay.next_door(R.BRIDGE, R.ENGINE), 0, "с мостика — люк в переборке z −5,9")
+	eq(AlarmWay.next_door(R.CARGO, R.BRIDGE), 3, "из трюма — люк z 9,5")
 	eq(AlarmWay.next_door(R.ENGINE, R.ENGINE), -1, "в отсеке цели люка нет")
-	eq(ShipLayout.DOOR_Z[AlarmWay.next_door(R.LAB, R.CORRIDOR)], 8.0, "из лаборатории в нос — z 8")
+	eq(ShipLayout.DOOR_Z[AlarmWay.next_door(R.LAB, R.CORRIDOR)], -2.0, "из лаборатории в нос — z −2")
 
 
 ## Пробоина в каждом из четырёх мест, игрок в каждом отсеке: в отсеке пробоины — «держите «Сварка»», иначе
@@ -73,7 +73,7 @@ func test_scene_breach_rows() -> void:
 	main.step(0.1)
 	ok(main.hint.text.split("\n").size() <= 3, "в машинном на экране ≤ 3 строк:\n%s" % main.hint.text)
 	main.walker.x = 0.0
-	main.walker.z = -2.0
+	main.walker.z = -10.0
 	main.step(0.1)
 	rows = main.status_rows()
 	ok(str(rows[2][0]).begins_with("ПРОБОИНА · машинное · вода ") and str(rows[2][0]).ends_with("в корму, 3 люка"),
@@ -179,7 +179,7 @@ func test_scene_pointer() -> void:
 	await frames(1)
 	main.open_breach(3)
 	main.walker.x = 0.0
-	main.walker.z = -2.0
+	main.walker.z = -10.0
 	main.walker.yaw = 0.0
 	main.walker.pitch = 0.0
 	main.step(0.1)
@@ -198,12 +198,12 @@ func test_scene_pointer() -> void:
 	eq(main.alarm_pointer_panel.text, "Пробоина · машинное")
 	var screen := main.get_viewport().get_visible_rect()
 	ok(screen.encloses(main.alarm_pointer_panel.box()), "подпись в кадре")
-	main.walker.z = 16.0   # машинное
+	main.walker.z = 7.0   # машинное
 	main.step(0.1)
 	await frames(1)
 	eq(main.alarm_pointer, null, "у пробоины — дальше ведёт рамка")
 	ok(not main.alarm_pointer_panel.visible and not main.hint_pointer.sprite.visible, "скрыт")
-	main.walker.z = -2.0
+	main.walker.z = -10.0
 	main.add_mate(1.0, -1.0, 0.0, 1, 0)
 	main.step(0.1)
 	await frames(1)
@@ -297,9 +297,9 @@ func test_pointer_drain() -> void:
 	var p := AlarmWay.pointer(b, r, R.CORRIDOR, true, false, v)
 	ok(p != null, "из коридора — есть")
 	eq(p.label(), "Утечка энергии · мостик")
-	eq(p.door, 0, "люк z 2")
+	eq(p.door, 0, "люк z −5,9")
 	ok(p.anchor.z > ShipLayout.DOOR_Z[0], "со стороны игрока")
-	eq(AlarmWay.pointer(b, r, R.CARGO, true, false, v).door, 3, "из трюма — ближний люк z 19,5")
+	eq(AlarmWay.pointer(b, r, R.CARGO, true, false, v).door, 3, "из трюма — ближний люк z 9,5")
 	eq(AlarmWay.pointer(b, r, R.BRIDGE, true, false, v), null, "на мостике — рамка у щитка")
 	r.hot = true
 	eq(AlarmWay.pointer(b, r, R.CORRIDOR, true, false, v).word, "Утечка энергии", "присоска главнее перегрева")
@@ -316,10 +316,10 @@ func test_scene_silt_drain_rows() -> void:
 	main.open_silt()
 	main.step(0.1)
 	main.walker.x = 0.0
-	main.walker.z = -1.0
+	main.walker.z = -10.0
 	main.step(0.1)
 	ok(str(main.status_rows()[2][0]).begins_with("ИЛ — СОНАР СЛЕП · выход: "), "на мостике: %s" % [main.status_rows()[2]])
-	main.walker.z = 6.0
+	main.walker.z = -3.9
 	main.step(0.1)
 	eq(str(main.status_rows()[2][0]), "ИЛ — СОНАР СЛЕП · штурвал: в нос, 1 люк", "из коридора")
 	main.silt.reset()
@@ -429,7 +429,7 @@ func test_scene_pointer_from_corridor() -> void:
 	main.vitals.drain("Стеклоуст", 0.01)
 	main.vitals.drain_left = 60.0
 	var ship: Node = main.get_node("Корабль")
-	for z in [3.5, 6.0, 7.8]:
+	for z in [-5.0, -3.9, -2.6]:
 		main.walker.x = 0.0
 		main.walker.z = z
 		main.walker.yaw = 0.0

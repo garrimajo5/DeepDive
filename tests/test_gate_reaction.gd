@@ -124,8 +124,9 @@ func test_scene_solo_lines_on_status() -> void:
 	main.helm.ground = func(_x: float, _z: float) -> float: return -80.0
 	main.helm.pos = Vector3(AT.x, -35.0, AT.y)
 	main.helm.speed = 0.0
-	main.walker.x = 3.85   # у поста «Сканер»
-	main.walker.z = -2.0
+	var scanner_at := _post_at("scanner")   # у поста «Сканер» — место из живой раскладки (#2109: переезд к стеклу MOD-028)
+	main.walker.x = scanner_at.x
+	main.walker.z = scanner_at.y
 	main.lore.learn(LayerLore.D07_RELAY)   # как из сохранения: без события
 	for i in 60:
 		main.step(DT)
@@ -149,8 +150,9 @@ func test_scene_solo_lines_on_status() -> void:
 	ok(rows.has(BIO), "1280×720: реплика одной строкой, не обрезана: %s" % str(rows))
 	eq(main.news.size(), 2, "гостям — только факт")
 	ok(String(main.news[1]) != BIO, "реплика по сети не идёт")
-	main.walker.x = 0.0   # к голостолу
-	main.walker.z = -1.2
+	var sonar_at := _post_at("sonar")   # к голостолу
+	main.walker.x = sonar_at.x
+	main.walker.z = sonar_at.y
 	main.message.clear(BIO)
 	for i in 3:
 		main.step(DT)
@@ -161,6 +163,14 @@ func test_scene_solo_lines_on_status() -> void:
 	main.queue_free()
 	await frames(1)
 	tree.root.size = was
+
+
+## Пост из живой раскладки палубы (#2109: посты переехали к стеклу MOD-028 — место не зашивать в тест).
+func _post_at(post_id: String) -> Vector2:
+	for p in Deck.posts():
+		if p.id == post_id:
+			return p.at
+	return Vector2.ZERO
 
 
 ## Шаг тестера `nests`: кадры 35d/35e не зависят от того, что прогон прочитал раньше (#1866).

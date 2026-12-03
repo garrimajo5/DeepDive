@@ -11,17 +11,17 @@ const MASK := preload("res://textures/ustalost/maska.png")
 const EASE := 0.3            ## с — вход сглажен: скачок потери 0 → 1 проходит за это время
 const GATE_W := 0.14         ## ширина перехода порога B
 const POSTS := [             ## x/z постов — вокруг них карта гаснет (подход к посту чистый)
-	Vector2(0.0, -4.2),      # штурвал
-	Vector2(-3.9, -2.0),     # энергия
-	Vector2(3.85, -2.0),     # сканер
-	Vector2(0.0, -1.2),      # сонар
-	Vector2(-3.9, -0.5),     # разряд
-	Vector2(-2.2, 17.2),     # вентиль
-	Vector2(2.2, 17.2),      # щиток
+	Vector2(0.0, -12.35),    # штурвал
+	Vector2(-3.9, -9.9),     # энергия
+	Vector2(3.85, -9.9),     # сканер
+	Vector2(0.0, -9.1),      # сонар
+	Vector2(-3.9, -8.4),     # разряд
+	Vector2(-2.2, 7.2),      # вентиль
+	Vector2(2.2, 7.2),       # щиток
 ]
 const POST_R := 0.8          ## м — у поста сухо
 const POST_FADE := 1.25      ## м — дальше карта в полную силу
-const WINDOW_Z := Vector2(-5.7, -5.35)   ## рамка носового окна чистая
+const WINDOW_Z := Vector2(-13.6, -13.25)   ## рамка носового окна чистая
 const STREAK_Y := Vector2(1.35, 2.85)    ## потёки гаснут к низу стены
 const ALBEDO_K := 0.68
 const ROUGH := 0.24
@@ -53,10 +53,10 @@ static func gate(b: float, l: float) -> float:
 	return smoothstep(b, b + GATE_W, l)
 
 
-## Отсеки, где есть износ: мостик (z < 2) и машинное (z 14…19,5).
+## Отсеки, где есть износ: мостик (z < −5,9) и машинное (z 4…9,5).
 static func zone(z: float) -> float:
-	var bridge := 1.0 - smoothstep(1.8, 2.0, z)
-	var engine := smoothstep(14.0, 14.2, z) * (1.0 - smoothstep(19.3, 19.5, z))
+	var bridge := 1.0 - smoothstep(-6.1, -5.9, z)
+	var engine := smoothstep(3.8, 4.0, z) * (1.0 - smoothstep(9.3, 9.5, z))
 	return maxf(bridge, engine)
 
 
@@ -70,7 +70,7 @@ static func safe(p: Vector3) -> float:
 
 ## У борта: стена мостика x 4,9, машинного 3,0; полоса 0,8 м.
 static func near_wall(p: Vector3) -> float:
-	var wall := lerpf(3.0, 4.9, 1.0 - smoothstep(1.8, 2.0, p.z))
+	var wall := lerpf(3.0, 4.9, 1.0 - smoothstep(-6.1, -5.9, p.z))
 	return smoothstep(wall - 0.8, wall - 0.15, absf(p.x))
 
 

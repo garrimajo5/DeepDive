@@ -9,8 +9,9 @@ const Route := preload("res://tools/route_plan.gd")
 func test_numbers_follow_level_decision() -> void:
 	near(Box.HALF * 2.0, 20.0, 1e-4, "ширина 20 м")
 	near(Box.HEIGHT, 30.0, 1e-4, "высота 30 м")
-	near(Route.HULL_BACK - Route.HULL_FRONT, 34.2, 0.01, "след корпуса 34,2 м по HullPlan")
-	near(Box.RIDE + Route.HULL_LOW, Box.LOW + 3.4, 0.01, "днище на 3,4 м выше низа (H+5,4)")
+	near(Route.HULL_BACK - Route.HULL_FRONT, 28.0, 0.01, "след корпуса 28 м по HullPlan (MOD-028)")
+	# Днище выше низа коридора на 0,5 м (MOD-028, киль −4,5; было 3,4 м у прежнего корпуса — уровни в курсе, #2109).
+	near(Box.RIDE + Route.HULL_LOW, Box.LOW + 0.5, 0.01, "днище на 0,5 м выше низа (MOD-028)")
 
 
 func test_foot_covers_nose_and_stern() -> void:

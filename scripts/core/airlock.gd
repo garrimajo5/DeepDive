@@ -13,8 +13,8 @@ const OPEN_TIME := 2.0
 const MAX_ANGLE := 100.0
 const HOLE := 1.6                        ## проём в полу трюма, м
 const SHAFT_DEPTH := 0.85                ## шахта от пола до крышки
-## Пост у правой кромки проёма: у носовой кромки (как в tryum.md) он слипался бы с люком в машинное (z 19,5).
-const POST_AT := Vector2(1.5, 22.0)
+## Пост у правой кромки проёма: у носовой кромки (как в tryum.md) он слипался бы с люком в машинное (z 9,5).
+const POST_AT := Vector2(1.5, 12.0)
 const POST_R := 0.9
 
 var open := false

@@ -32,7 +32,7 @@ func test_lite_half() -> void:
 
 
 func test_path_from_nozzle() -> void:
-	near(ValveSteam.NOZZLE.distance_to(Vector3(-2.82, 1.42, 17.2)), 0.0, 1e-5, "сопло у маховика")
+	near(ValveSteam.NOZZLE.distance_to(EngineRoom.VALVE_POS + Vector3(0.18, 0.12, 0.0)), 0.0, 1e-5, "сопло у маховика — от живого места вентиля (#2109)")
 	near(ValveSteam.pos(0.0, 1.0).distance_to(ValveSteam.NOZZLE), 0.0, 1e-6, "рождается в сопле")
 	var mid := ValveSteam.pos(0.6, 0.0) - ValveSteam.NOZZLE
 	ok(mid.x > 0.15 and mid.y > 0.35, "от стены (+X) и вверх: %s" % mid)

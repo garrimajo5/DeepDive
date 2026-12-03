@@ -46,7 +46,7 @@ func test_paints_and_parts() -> void:
 	for part in HullPlan.parts():
 		if HullMesh.drawn(part):
 			count += 1
-	eq(count, 27, "все детали ART-001, кроме крышки шлюза (её рисует RoomsView)")
+	eq(count, 5, "оболочка MOD-028: корпус, рельс, нос, корма и срез кормы (этап 2, #2109)")
 	var total := 0
 	for paint in HullMesh.paints():
 		var b := HullMesh.paint_builder(paint)

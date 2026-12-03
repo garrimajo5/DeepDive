@@ -42,13 +42,13 @@ func test_born_behind_rotors_and_drift_back() -> void:
 	var inv := ship.affine_inverse()
 	for b in w.bubbles:
 		var p := inv * b.pos
-		ok(absf(absf(p.x) - HullPlan.ENGINE_X) < Wake.SPREAD, "у ротора по x (%.2f)" % p.x)
-		ok(p.z >= Wake.EXIT_Z - 0.05, "за задним срезом кожуха (%.2f)" % p.z)
-	# реверс — передний выход, струя к носу
+		ok(absf(absf(p.x) - Wake.EXIT_X) < Wake.SPREAD, "у выхода канала по x (%.2f)" % p.x)
+		ok(p.z >= Wake.EXIT_Z - 0.05, "за срезом каналов на корме (%.2f)" % p.z)
+	# реверс — выход в носу, струя к носу
 	var w2 := Wake.new()
 	_run(w2, 0.5, -1.0, ship)
 	for b in w2.bubbles:
-		ok((inv * b.pos).z < Wake.FRONT_Z + 0.05, "при реверсе — впереди кожуха")
+		ok((inv * b.pos).z < Wake.FRONT_Z + 0.05, "при реверсе — впереди носа")
 
 
 func test_world_space_not_riding_with_ship() -> void:

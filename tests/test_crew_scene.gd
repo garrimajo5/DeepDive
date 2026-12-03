@@ -50,14 +50,14 @@ func test_mate_visible_whole() -> void:
 	near(_shown(1, "head").y, Deck.Walker.EYE, 0.05, "на высоте роста")
 
 
-func test_mate_not_inside_table() -> void:   # issue #156: сценарий ставил второго в голостол (0,4; −1,6)
-	ok(not main.layout.can_stand(0.4, -1.6), "место из сценария — внутри голостола")
-	var m := main.add_mate(0.4, -1.6, PI / 2.0, Crew.Role.BIOLOGIST, 0)
+func test_mate_not_inside_table() -> void:   # issue #156: сценарий ставил второго в голостол (0,4; TABLE_Z)
+	ok(not main.layout.can_stand(0.4, BridgeProps.TABLE_Z), "место из сценария — внутри голостола")
+	var m := main.add_mate(0.4, BridgeProps.TABLE_Z, PI / 2.0, Crew.Role.BIOLOGIST, 0)
 	ok(main.layout.can_stand(m.x, m.z), "стоит на полу у стола: (%.2f; %.2f)" % [m.x, m.z])
-	ok(Vector2(m.x, m.z).distance_to(Vector2(0.4, -1.6)) < 0.8, "рядом с указанным местом")
+	ok(Vector2(m.x, m.z).distance_to(Vector2(0.4, BridgeProps.TABLE_Z)) < 0.8, "рядом с указанным местом")
 	ok(Vector2(m.x, m.z).distance_to(Deck.OBSTACLES[0][0]) > 0.9, "снаружи стола")
-	var free := main.add_mate(0.2, -2.6, 0.0, Crew.Role.ENGINEER, 1)
-	eq(Vector2(free.x, free.z), Vector2(0.2, -2.6), "свободное место не трогаем")
+	var free := main.add_mate(-2.0, -8.2, 0.0, Crew.Role.ENGINEER, 1)   # свободное место на мостике (#2109)
+	eq(Vector2(free.x, free.z), Vector2(-2.0, -8.2), "свободное место не трогаем")
 	var seat := main.add_mate(0.0, Deck.SEAT_Z, 0.0, Crew.Role.SONAR, 0, true)
 	eq(seat.z, Deck.SEAT_Z, "в кресле — как есть")
 
@@ -362,7 +362,7 @@ func test_mate_action_sits_and_stands() -> void:   # кнопка действи
 
 
 func test_mate_action_power() -> void:   # товарищ у пульта энергии: держит пост, свой игрок к пульту не встаёт
-	var m := main.add_mate(-3.5, -2.0, PI / 2.0, Crew.Role.ENGINEER, 0)
+	var m := main.add_mate(Main.POWER_STAND.x + 0.55, Main.POWER_STAND.y, PI / 2.0, Crew.Role.ENGINEER, 0)   # у пульта (#2109: переезд к стеклу)
 	m.pad.action = true
 	main.step(1.0 / 30.0)
 	ok(m.at_power, "инженер у пульта")
@@ -375,7 +375,7 @@ func test_mate_action_power() -> void:   # товарищ у пульта эне
 	near(m.walker.z, Main.POWER_STAND.y, 0.01, "у пульта крестовина не ведёт ходока")
 	m.pad.clear()
 	main.walker.x = -3.3
-	main.walker.z = -1.5
+	main.walker.z = BridgeProps.SIDE_Z   # рядом с пультом (#2109)
 	main.step(1.0 / 30.0)
 	eq(main.overlay.action_label, "Занято", "на кнопке — «Занято»")
 	main.use_post("energy")
@@ -390,13 +390,13 @@ func test_mate_action_power() -> void:   # товарищ у пульта эне
 
 
 func test_busy_message_clears_when_mate_leaves() -> void:   # issue #419: «Пульт энергии занят: Инженер» после ухода
-	var m := main.add_mate(-3.5, -2.0, PI / 2.0, Crew.Role.ENGINEER, 0)
+	var m := main.add_mate(Main.POWER_STAND.x + 0.55, Main.POWER_STAND.y, PI / 2.0, Crew.Role.ENGINEER, 0)   # у пульта (#2109)
 	m.pad.action = true
 	main.step(1.0 / 30.0)
 	m.pad.clear()
 	ok(m.at_power, "инженер у пульта")
 	main.walker.x = -3.3
-	main.walker.z = -1.5
+	main.walker.z = BridgeProps.SIDE_Z   # рядом с пультом (#2109)
 	main.use_post("energy")
 	eq(main.message.text, "Пульт энергии занят: Инженер", "на приборах — кто держит")
 	main.step(1.0 / 30.0)
@@ -410,11 +410,11 @@ func test_busy_message_clears_when_mate_leaves() -> void:   # issue #419: «Пу
 
 
 func test_busy_message_clears_when_mate_stands() -> void:
-	var m := main.add_mate(-3.5, -2.0, PI / 2.0, Crew.Role.ENGINEER, 0)
+	var m := main.add_mate(Main.POWER_STAND.x + 0.55, Main.POWER_STAND.y, PI / 2.0, Crew.Role.ENGINEER, 0)   # у пульта (#2109)
 	m.pad.action = true
 	main.step(1.0 / 30.0)
 	main.walker.x = -3.3
-	main.walker.z = -1.5
+	main.walker.z = BridgeProps.SIDE_Z   # рядом с пультом (#2109)
 	main.use_post("energy")
 	m.pad.action = true
 	main.step(1.0 / 30.0)
@@ -442,9 +442,9 @@ func test_mate_action_vote() -> void:   # у голостола товарищ �
 
 
 func test_mate_action_sonar() -> void:   # ROADMAP «импульс сонара у гостя»: кнопка товарища у голостола — импульс хоста
-	var m := main.add_mate(-1.3, -1.6, -PI / 2.0, Crew.Role.SONAR, 1)
+	var m := main.add_mate(-1.3, BridgeProps.TABLE_Z, -PI / 2.0, Crew.Role.SONAR, 1)   # у голостола (#2109: переезд к стеклу)
 	m.walker.x = -1.3
-	m.walker.z = -1.6
+	m.walker.z = BridgeProps.TABLE_Z
 	main.time = 50.0
 	var n := main.sonar.count
 	var e0: float = main.vitals.energy
@@ -514,9 +514,9 @@ func test_coop_vote_timer_up() -> void:   # второй молчит — по �
 
 
 func test_walk_stops_at_mate() -> void:   # issue #602: шагом не войти в товарища — камера не в его голове
-	var mate := main.add_mate(-1.3, -1.6, 0.0, Crew.Role.SONAR, 0)
+	var mate := main.add_mate(-1.3, -9.6, 0.0, Crew.Role.SONAR, 0)   # на мостике у стола (#2109: переезд к стеклу)
 	main.walker.x = -1.3
-	main.walker.z = -2.6
+	main.walker.z = -10.6
 	main.walker.yaw = PI   # лицом к корме, на товарища
 	for i in 60:
 		main.walker.walk(Vector2(0.0, 1.0), 1.0 / 30.0)
@@ -530,13 +530,13 @@ func test_walk_stops_at_mate() -> void:   # issue #602: шагом не войт
 
 
 func test_overlapped_can_step_away() -> void:   # поставили вплотную (сценарий, сеть) — отойти можно
-	var mate := main.add_mate(-1.3, -1.6, 0.0, Crew.Role.SONAR, 0)
+	var mate := main.add_mate(-1.3, -9.6, 0.0, Crew.Role.SONAR, 0)   # на мостике у стола (#2109)
 	main.walker.x = -1.3
-	main.walker.z = -1.8
+	main.walker.z = -9.8
 	main.walker.yaw = 0.0   # лицом к носу, от товарища
 	main.walker.walk(Vector2(0.0, 1.0), 0.2)
-	ok(main.walker.z < -1.8 - 0.3, "отошёл: z %.2f" % main.walker.z)
-	ok(Crew.room_for(main.crew, main.me, -1.3, -1.4) == false, "к товарищу ближе GAP — нельзя")
+	ok(main.walker.z < -9.8 - 0.3, "отошёл: z %.2f" % main.walker.z)
+	ok(Crew.room_for(main.crew, main.me, -1.3, -9.4) == false, "к товарищу ближе GAP — нельзя")
 	ok(mate != null)
 
 
