@@ -1045,14 +1045,14 @@ const POST_BUTTON := {"helm": "Штурвал", "energy": "Энергия", "sca
 ## Подписи постов одного человека (Crew.BUSY), когда они свободны, — как в Deck.posts().
 const POST_FREE := {"helm": "Сесть за штурвал", "energy": "Пульт энергии"}
 ## Где встать у пульта энергии (у поста «energy») и куда смотреть, рад: ниже — ползунки и рука на выбранном.
-const POWER_STAND := Vector2(-4.05, -2.0)
+const POWER_STAND := Vector2(-4.05, -9.9)
 const POWER_PITCH := PowerScreen.CAM_PITCH   ## наклон взгляда у открытого пульта (ракурс ART-050)
 ## Где встать у щитка «Аварийный сброс»: правое плечо напротив крышки, фигура позади камеры (Crew.Member.back)
 ## достаёт рукой без наклона и поворота ключицы (issue #137).
-const SCRAM_STAND := Vector2(2.35, 17.0)
+const SCRAM_STAND := Vector2(2.35, 7.0)
 ## Где встать у рычага разряда: своя фигура позади камеры (Crew.Member.back) — из середины поста пришлось бы
 ## наклониться до предела.
-const ZAP_STAND := Vector2(-4.05, -0.5)
+const ZAP_STAND := Vector2(-4.05, -8.4)
 ## Пост «Маршрут» — у правого борта голостола (с остальных сторон стол — сонар).
 const ROUTE_POST := Vector2(1.5, BridgeProps.TABLE_Z)
 const ROUTE_POST_R := 0.6

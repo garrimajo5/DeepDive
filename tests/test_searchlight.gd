@@ -3,7 +3,7 @@ extends TestCase
 
 
 func test_numbers_as_browser() -> void:
-	near(Searchlight.pitch_deg(), 14.0, 0.1, "вниз на 14° (#47: при 18° пятно под пультом)")
+	near(Searchlight.pitch_deg(), 12.0, 0.1, "вниз на 12° (#47: при 18° пятно под пультом; #2109: глаз у стекла MOD-028 — и при 14° пряталось)")
 	near(Searchlight.spot_angle_deg() * 2.0, 51.57, 0.05, "раскрытие ≈ 52°")
 	near(Searchlight.range_m(1.0), 120.0, 1e-6, "120 м при штатной доле")
 	near(Searchlight.range_m(0.04), 60.0, 1e-6, "при малой доле не меньше половины")

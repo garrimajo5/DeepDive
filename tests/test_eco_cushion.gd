@@ -149,10 +149,12 @@ func test_ship_far_or_high_does_not_touch() -> void:
 	w.ship.pos = Vector3(7.0, FLAT, 0.0)
 	w.run(1.0)
 	ok(not cu.inked(), "дальше 6,8 м — не задел")
-	w.ship.pos = Vector3(2.0, cu.top.y + 3.1, 0.0)
+	# Вертикальный порог касания — SHIP_UP (= Helm.Ship.CLEARANCE): точка корабля на оболочке MOD-028 на 3 м
+	# выше прежней при том же зазоре киля, порог движется с ней (#2187 → поток А, #2109).
+	w.ship.pos = Vector3(2.0, cu.top.y + EcoCushion.SHIP_UP + 0.1, 0.0)
 	w.run(1.0)
-	ok(not cu.inked(), "выше 3 м над макушкой — не задел")
-	w.ship.pos = Vector3(2.0, cu.top.y + 2.9, 0.0)
+	ok(not cu.inked(), "выше порога над макушкой — не задел")
+	w.ship.pos = Vector3(2.0, cu.top.y + EcoCushion.SHIP_UP - 0.1, 0.0)
 	w.run(0.1)
 	ok(cu.inked(), "ниже — задел")
 

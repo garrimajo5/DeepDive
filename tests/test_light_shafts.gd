@@ -69,9 +69,10 @@ func test_cone_mesh_winding_outward() -> void:
 
 
 func test_no_light_inside_ship() -> void:
+	# Контур — эллипс вокруг оболочки MOD-028 (#2109, этап 2): z от `MODEL_NOSE` −0,2 (−14,29) до `MODEL_STERN` +0,5 (14,41).
 	ok(LightShafts.in_ship(Vector3(0, 1.6, 0)), "мостик — внутри")
-	ok(LightShafts.in_ship(Vector3(0, 1.6, 20)), "трюм — внутри")
-	ok(not LightShafts.in_ship(Vector3(0, 1.6, -12)), "перед носовым окном — снаружи")
+	ok(LightShafts.in_ship(Vector3(0, 1.6, 13)), "корма — внутри")
+	ok(not LightShafts.in_ship(Vector3(0, 1.6, -15)), "перед носовым окном — снаружи")
 	ok(not LightShafts.in_ship(Vector3(9, 1.6, 10)), "за бортом — снаружи")
 	ok(not LightShafts.in_ship(Vector3(0, 7, 10)), "над корпусом — снаружи")
 

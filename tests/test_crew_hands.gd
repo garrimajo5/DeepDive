@@ -21,17 +21,17 @@ func test_energy_hand_on_selected_slider() -> void:
 	var g4 := CrewHands.energy(4, 0.3)
 	ok(g4[1].z < g4[0].z, "прожектор — правый паз, правой рукой")
 	ok(CrewHands.energy(0, 1.0)[0].y > g[0].y + 0.3, "рука идёт за ползунком вверх")
-	var j := _stand(-3.9, -2.0, PI / 2.0, g)
+	var j := _stand(-3.9, -9.9, PI / 2.0, g)
 	ok(_hand(j, "l").distance_to(g[0]) < 0.06, "левая кисть на ползунке (%.3f)" % _hand(j, "l").distance_to(g[0]))
 	ok(_hand(j, "r").distance_to(g[1]) < 0.06, "правая — на крае пульта")
 
 
 func test_table_hands_face_player() -> void:
-	var g := CrewHands.table(0.0, 0.4)
+	var g := CrewHands.table(0.0, -7.5)
 	for h in g:
 		ok(h.z > BridgeProps.TABLE_Z + 0.9 and absf(h.y - CrewHands.TABLE_Y) < 1e-4, "ладонь на ближнем крае стола: %s" % h)
 	ok(g[0].x < g[1].x, "лицом к носу: левая рука — к левому борту")
-	var j := _stand(0.0, 0.4, 0.0, g)
+	var j := _stand(0.0, -7.5, 0.0, g)
 	ok(_hand(j, "r").distance_to(g[1]) < 0.06, "дотянулся до края")
 
 
@@ -48,7 +48,7 @@ func test_lever_follows_angle() -> void:
 func test_engine_room_and_hold_posts() -> void:
 	var v := CrewHands.valve()
 	ok(v[0].distance_to(EngineRoom.VALVE_WHEEL) < 0.25 and v[1].distance_to(EngineRoom.VALVE_WHEEL) < 0.25, "руки на колесе вентиля")
-	var w := CrewHands.winch(-0.6, 22.2)
+	var w := CrewHands.winch(-0.6, 12.2)
 	for h in w:
 		near(Vector2(h.x, h.z).distance_to(Vector2(Samples.BASE.x, Samples.BASE.z)), Samples.COLUMN_R + 0.04, 0.03, "на опоре лебёдки")
 		ok(h.z < Samples.BASE.z, "со стороны игрока")
@@ -100,7 +100,7 @@ func test_smooth_lean_and_eye() -> void:
 func test_own_back_still_reaches_posts() -> void:
 	var cases := [
 		[Main.POWER_STAND, PI / 2.0, CrewHands.energy(0, 0.3)],
-		[Vector2(0.0, 0.4), 0.0, CrewHands.table(0.0, 0.4)],
+		[Vector2(0.0, -7.5), 0.0, CrewHands.table(0.0, -7.5)],
 		[Main.ZAP_STAND, PI / 2.0, CrewHands.lever(Zap.LEVER_DOWN)],
 		[Main.ZAP_STAND, PI / 2.0, CrewHands.lever(Zap.LEVER_UP)],
 		[EngineRoom.VALVE_POST, PI / 2.0, CrewHands.valve()],

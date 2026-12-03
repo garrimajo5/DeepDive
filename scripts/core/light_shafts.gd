@@ -189,8 +189,8 @@ static func cone_arrays(segments: int = SEGMENTS, rings: int = RINGS) -> Array:
 
 
 ## Внутри ли точка корпуса (в осях корабля): шахта не светит сквозь мостик и отсеки. Та же форма — в шейдере.
-## SHIP — (полуширина, полувысота, нос, корма) вытянутого эллипса вокруг корпуса HullPlan.
-const SHIP := Vector4(6.8, 3.4, HullPlan.NOSE_CUT - 0.2, HullPlan.STERN_END + 0.5)
+## SHIP — (полуширина, полувысота, нос, корма) вытянутого эллипса вокруг оболочки HullPlan (MOD-028).
+const SHIP := Vector4(5.0, 4.7, HullPlan.MODEL_NOSE - 0.2, HullPlan.MODEL_STERN + 0.5)
 
 
 static func in_ship(local: Vector3) -> bool:

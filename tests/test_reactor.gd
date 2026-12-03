@@ -73,8 +73,9 @@ func test_scene_power_panel_drives_engines() -> void:
 	tree.root.add_child(main)
 	await frames(1)
 	main.reactor.set_share(Reactor.Sys.ZAP, 0)
-	main.walker.x = -3.9
-	main.walker.z = -2.0
+	var energy_at := _post_at("energy")   # пульт энергии — из живой раскладки (#2109: переезд к стеклу MOD-028)
+	main.walker.x = energy_at.x
+	main.walker.z = energy_at.y
 	var r := main.overlay.router
 	r.begin(1, r.layout.action.c)
 	r.end(1)
@@ -106,8 +107,9 @@ func test_scene_power_gesture_flick_shorter_than_frame() -> void:
 	var main: Main = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(main)
 	await frames(1)
-	main.walker.x = -3.9
-	main.walker.z = -2.0
+	var energy_at2 := _post_at("energy")
+	main.walker.x = energy_at2.x
+	main.walker.z = energy_at2.y
 	var r := main.overlay.router
 	r.begin(1, r.layout.action.c)
 	r.end(1)
@@ -126,3 +128,11 @@ func test_scene_power_gesture_flick_shorter_than_frame() -> void:
 	r.end(3)
 	main.step(0.1)
 	eq(main.reactor.share[Reactor.Sys.SONAR], 20, "флик вверх вернул: 0 → 20")
+
+
+## Пост из живой раскладки палубы (#2109: посты переехали к стеклу MOD-028 — место не зашивать в тест).
+func _post_at(post_id: String) -> Vector2:
+	for p in Deck.posts():
+		if p.id == post_id:
+			return p.at
+	return Vector2.ZERO

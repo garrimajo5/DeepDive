@@ -45,7 +45,7 @@ func test_keeps_clear_of_bottom_and_ice() -> void:
 	s.ground = func(_x: float, _z: float) -> float: return -30.0
 	s.in_vert = -1.0
 	_run(s, 20.0)
-	near(s.pos.y, -30.0 + Helm.Ship.CLEARANCE, 1e-4, "над дном 3 м")
+	near(s.pos.y, -30.0 + Helm.Ship.CLEARANCE, 1e-4, "над дном 6 м")
 	s.in_vert = 1.0
 	_run(s, 40.0)
 	near(s.pos.y, Helm.Ship.CEILING, 1e-4, "подо льдом не выше −5 м")
@@ -130,7 +130,8 @@ func test_turn_free_when_already_in_solid() -> void:
 
 
 func test_turn_at_grot_keeps_hull_out() -> void:
-	# Воспроизведение из #1847: гротовик стоит, корабль рядом разворачивается на месте.
+	# Воспроизведение из #1847: гротовик стоит, корабль рядом разворачивается на месте. С оболочкой MOD-028
+	# (REACH 14,5 м вместо 21 у корпуса 37 м) корабль ближе: сумма радиусов разворота и панциря ≈ 19 м (#2109, этап 2).
 	var w := EcoWorld.new()
 	w.ground = func(_x: float, _z: float) -> float: return -40.0
 	var g := w.add(EcoGrot.new()) as EcoGrot
@@ -138,7 +139,7 @@ func test_turn_at_grot_keeps_hull_out() -> void:
 	var s := Helm.Ship.new()
 	s.ground = w.ground
 	s.solid = func(p: Vector3, yaw: float) -> bool: return EcoLink.solid(w.systems, p, yaw)
-	s.pos = Vector3(g.grot.p.x - 10.0, -37.0, g.grot.p.z - 20.0)
+	s.pos = Vector3(g.grot.p.x - 8.0, -37.0, g.grot.p.z - 12.0)
 	s.yaw = 0.0
 	ok(not g.blocks(s.pos, s.yaw), "постановка: у гротовика свободно")
 	s.in_turn = -1.0
@@ -200,7 +201,8 @@ func _dig(s: Helm.Ship) -> float:
 
 
 ## Склон за кормой (#1481): грунт поднимается к +Z на 0,5 м/м. Раньше над дном держался только центр — корма
-## (z до +29) уходила в грунт на ~14 м; теперь днище всего корпуса над грунтом.
+## (z до +29) уходила в грунт на ~14 м; теперь днище всего корпуса над грунтом. С оболочкой MOD-028 (корма +13,9)
+## превышение над пределом «одного центра» — ≈ 4,7 м (было ~11 м у корпуса 37 м).
 func test_stern_stays_out_of_slope() -> void:
 	var s := Helm.Ship.new()
 	s.ground = func(_x: float, z: float) -> float: return -60.0 + maxf(0.0, z) * 0.5
@@ -208,14 +210,14 @@ func test_stern_stays_out_of_slope() -> void:
 	s.in_vert = -1.0
 	_run(s, 30.0)
 	ok(_dig(s) <= 1e-3, "корма не в грунте: %.2f м" % _dig(s))
-	ok(s.pos.y > -60.0 + Helm.Ship.CLEARANCE + 10.0, "центр выше, чем держал бы один центр: %.1f" % s.pos.y)
+	ok(s.pos.y > -60.0 + Helm.Ship.CLEARANCE + 4.0, "центр выше, чем держал бы один центр: %.1f" % s.pos.y)
 	near(s.pos.y, s.floor_at(s.pos, s.yaw), 1e-4, "лежит на нижнем пределе")
 
 
 func test_flat_floor_same_as_center() -> void:
 	var s := Helm.Ship.new()
 	s.ground = func(_x: float, _z: float) -> float: return -30.0
-	near(s.floor_at(Vector3(5.0, 0.0, 7.0), 1.1), -30.0 + Helm.Ship.CLEARANCE, 1e-4, "на ровном — 3 м, как раньше")
+	near(s.floor_at(Vector3(5.0, 0.0, 7.0), 1.1), -30.0 + Helm.Ship.CLEARANCE, 1e-4, "на ровном — 6 м, как раньше")
 	ok(Helm.Ship.foot().size() >= 30, "днище — не одна точка: %d" % Helm.Ship.foot().size())
 	var zs := Helm.Ship.foot().map(func(q: Vector3) -> float: return q.z)
 	ok(zs.min() <= HullPlan.NOSE_CUT + 1.0 and zs.max() >= HullPlan.STERN_END - 1.0, "от носа до кормы")

@@ -137,11 +137,13 @@ func test_over_ship_rises_above() -> void:
 
 
 ## Б3, плавность: над кораблём скат взмывает носом вверх и плавно выравнивается, а не всплывает «лифтом».
+## Корабль на −13 м: скат (−9 ± 1,5 м) заведомо ВЫШЕ середины корпуса (SHIP_TOP по оболочке, #2199) — идёт поверху,
+## а не под килем (у −10 м он оказывался ниже середины и нырял).
 func test_climbs_nose_up_over_ship_smoothly() -> void:
 	var w := _world()
 	var ry := _rays(w).rays[0]
 	var at := ry.ang + 6.0 / ry.radius
-	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -10.0, ry.center.z + sin(at) * ry.radius)
+	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -13.0, ry.center.z + sin(at) * ry.radius)
 	var top := 0.0
 	var prev := ry.pitch
 	var dt := 0.05
@@ -189,6 +191,28 @@ func test_climb_over_ship_near_ice_without_jerk() -> void:
 			"поднялся над корпусом: %.2f" % top)
 
 
+## #2199: цель взята с большим вертикальным ходом — позицию на цель не срывает (скачок за кадр у льда), ход гасится
+## торможением и скат подходит снова; с ходом, что гаснет за шаг незаметно (≤ CLIMB_ACCEL·dt), — встаёт на цель.
+func test_climb_overshoot_brakes_without_snap() -> void:
+	var dt := 1.0 / 30.0
+	# быстрый подход: 4 м/с к цели в 5 см — за шаг проскок с запасом
+	var fast := EcoRay.Ray.new()
+	fast.p = Vector3(0.0, -20.0, 0.0)
+	fast.vy = EcoRay.CLIMB_MAX
+	var ty := fast.p.y + 0.05
+	var y := EcoRay.climb(fast, ty, 3.0, dt)
+	ok(y > ty, "проскочил цель, позиция не сорвана: %.3f при цели %.3f" % [y, ty])
+	near(fast.vy, EcoRay.CLIMB_MAX - EcoRay.CLIMB_ACCEL * dt, 1e-5, "ход гаснет торможением: %.2f" % fast.vy)
+	# мягкий подход: ход гаснет за шаг незаметно — встаёт на цель и гаснет
+	var soft := EcoRay.Ray.new()
+	soft.p = Vector3(0.0, -20.0, 0.0)
+	soft.vy = 0.1
+	var ty2 := soft.p.y + 0.001
+	var y2 := EcoRay.climb(soft, ty2, 100.0, dt)
+	eq(y2, ty2, "встал на цель")
+	eq(soft.vy, 0.0, "ход погашен")
+
+
 ## Корабль идёт навстречу ходом 3 м/с из 40 м впереди ската (yaw — курс корабля). Возвращает худшее ускорение тела
 ## (м/с², по трём точкам пути после 10-го шага) и было ли касание корпуса.
 func _head_on(yaw: float, ship_y: float) -> Dictionary:
@@ -200,6 +224,7 @@ func _head_on(yaw: float, ship_y: float) -> Dictionary:
 	w.ship.yaw = yaw
 	w.ship.speed = 3.0
 	w.ship.pos = c - fwd * 40.0
+	var d0 := ry.p.distance_to(w.ship.pos)
 	var dt := 1.0 / 30.0
 	var prev := ry.p
 	var prev_v := Vector3.ZERO
@@ -216,15 +241,19 @@ func _head_on(yaw: float, ship_y: float) -> Dictionary:
 		under = under or ry.under
 		prev_v = v
 		prev = ry.p
-	return {"a": worst, "touch": touched, "under": under}
+	return {"a": worst, "touch": touched, "under": under, "d0": d0}
 
 
 ## Б3, плавность: корабль идёт навстречу — скат видит его за LOOK вперёд и уходит с пути заранее; обшивка его не
 ## сдвигает. Раньше скат замечал корпус только под крылом, не успевал подняться, и push_out двигал тело до метра за
 ## кадр (ускорение 881 м/с² при курсе 7/8 оборота; снизу — 114…138 м/с²: скат тёрся под днищем и выскакивал у носа).
 func test_ship_head_on_without_jerk() -> void:
-	for c in [[7.0, -8.0], [3.0, -8.0], [3.0, -12.0], [0.0, -16.0], [5.0, -12.0]]:
+	# курсы 6/8 и 1/8 вместо 3/8 (#2199): при 3/8 линия курса через точку в 40 м впереди проходила в 7 м от
+	# старта ската — встреча в упор, без упреждения; на глубоком киле MOD-028 скат снизу не успевал нырнуть.
+	# Сценарий теста — обход с упреждением (скат видит корабль за LOOK), поэтому дистанция проверяется.
+	for c in [[7.0, -8.0], [6.0, -8.0], [1.0, -12.0], [0.0, -16.0], [5.0, -12.0]]:
 		var r := _head_on(c[0] * TAU / 8.0, c[1])
+		ok(r["d0"] >= 30.0, "курс %d/8, корабль на %.0f м: встреча с упреждением (начали с %.0f м)" % [c[0], c[1], r["d0"]])
 		ok(r["a"] <= 40.0, "курс %d/8, корабль на %.0f м: ускорение тела %.1f м/с²" % [c[0], c[1], r["a"]])
 		ok(not r["touch"], "курс %d/8, корабль на %.0f м: тело не в корпусе" % [c[0], c[1]])
 
@@ -274,7 +303,7 @@ func test_flaps_harder_climbing_over_ship() -> void:
 	var w := _world()
 	var ry := _rays(w).rays[0]
 	var at := ry.ang + 25.0 / ry.radius
-	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -10.0, ry.center.z + sin(at) * ry.radius)
+	w.ship.pos = Vector3(ry.center.x + cos(at) * ry.radius, -12.0, ry.center.z + sin(at) * ry.radius)   # −12 м: поверху (середина корпуса −10,4); после прохода — длинный спуск к качке −10,5, планирование заметно
 	var dt := 1.0 / 30.0
 	var top := 1.0
 	var low := 1.0

@@ -74,7 +74,7 @@ func test_helm_mark_near_and_far() -> void:
 	ok(not main.name_tags.tags[i].visible, "табличка над головой скрыта — она на метке")
 	var p: Vector3 = v.roots["helm"].position
 	ok(p.y > 1.4 and p.y < 2.0, "над колесом штурвала (%.2f м)" % p.y)
-	main.walker.z = 1.0   # дальше 3 м от штурвала
+	main.walker.z = -6.9   # дальше 3 м от штурвала (#2109: тот же сдвиг от колеса, что был до переезда)
 	main.step(1.0 / 30.0)
 	ok(not v.roots["helm"].visible, "дальше 3 м метки нет")
 	ok(main.name_tags.tags[i].visible, "издали — обычная табличка над головой")
@@ -89,12 +89,12 @@ func test_own_post_unmarked() -> void:
 
 
 func test_energy_mark() -> void:
-	var mate := main.add_mate(-3.5, -2.0, PI * 0.5, Crew.Role.ENGINEER, 0)
+	var mate := main.add_mate(-3.5, BridgeProps.SIDE_Z, PI * 0.5, Crew.Role.ENGINEER, 0)   # у пульта у стекла (#2109)
 	mate.pad.action = true   # своей кнопкой — к пульту
 	main.step(1.0 / 30.0)
 	eq(mate.post, "energy", "инженер у пульта")
 	main.walker.x = -2.6
-	main.walker.z = -1.2
+	main.walker.z = BridgeProps.SIDE_Z + 0.8   # тот же сдвиг от пульта, что был до переезда (#2109)
 	main.walker.yaw = PI * 0.5
 	main.step(1.0 / 30.0)
 	var v := main.busy_marks
@@ -138,11 +138,11 @@ func _mark_rect(id: String) -> Rect2:
 
 func test_energy_mark_in_frame() -> void:
 	# #373: игрок у пульта, как в шаге 213 сценария, — метка уходила за правый край и под noclip
-	var mate := main.add_mate(-3.5, -2.0, PI * 0.5, Crew.Role.ENGINEER, 0)
+	var mate := main.add_mate(-3.5, BridgeProps.SIDE_Z, PI * 0.5, Crew.Role.ENGINEER, 0)   # у пульта у стекла (#2109)
 	mate.pad.action = true
 	main.step(1.0 / 30.0)
 	main.walker.x = -3.3
-	main.walker.z = -1.3
+	main.walker.z = -9.2   # точка кадра 25-power-busy после переезда (#2109)
 	main.walker.yaw = deg_to_rad(100.0)
 	main.walker.pitch = deg_to_rad(-12.0)
 	main.step(1.0 / 30.0)
@@ -156,9 +156,9 @@ func test_energy_mark_in_frame() -> void:
 
 func test_no_drawing_on_press() -> void:
 	# #375: подложку и плашку рисовали в кадр нажатия — 60 мс кода; теперь заранее
-	var mate := main.add_mate(-3.5, -2.0, PI * 0.5, Crew.Role.ENGINEER, 0)
+	var mate := main.add_mate(-3.5, BridgeProps.SIDE_Z, PI * 0.5, Crew.Role.ENGINEER, 0)   # у пульта у стекла (#2109)
 	main.walker.x = -2.6
-	main.walker.z = -1.2
+	main.walker.z = BridgeProps.SIDE_Z + 0.8   # тот же сдвиг от пульта, что был до переезда (#2109)
 	main.walker.yaw = PI * 0.5
 	main.step(1.0 / 30.0)
 	var n := main.busy_marks.images_built
@@ -176,11 +176,11 @@ func test_front_depth() -> void:
 
 func test_energy_mark_before_holder() -> void:
 	# #382: шаг 213–216 сценария (25-power-busy) — голова инженера в щитке закрывала конец слова «Инженер»
-	var mate := main.add_mate(-3.5, -2.0, PI * 0.5, Crew.Role.ENGINEER, 0)
+	var mate := main.add_mate(-3.5, BridgeProps.SIDE_Z, PI * 0.5, Crew.Role.ENGINEER, 0)   # у пульта у стекла (#2109)
 	mate.pad.action = true
 	main.step(1.0 / 30.0)
 	main.walker.x = -3.3
-	main.walker.z = -1.3
+	main.walker.z = -9.2   # точка кадра 25-power-busy после переезда (#2109)
 	main.walker.yaw = deg_to_rad(100.0)
 	main.walker.pitch = deg_to_rad(-12.0)
 	main.step(1.0 / 30.0)
@@ -203,7 +203,7 @@ func test_helm_mark_off_status_plate() -> void:
 	var was := tree.root.size
 	tree.root.size = Vector2i(1600, 720)   # экран телефона, как в снимках тестера
 	main.walker.x = 0.6
-	main.walker.z = -3.3
+	main.walker.z = -11.2   # точка кадра 23-helm-busy после переезда (#2109)
 	main.walker.yaw = 0.0
 	main.walker.pitch = deg_to_rad(-10.0)
 	main.step(1.0 / 30.0)

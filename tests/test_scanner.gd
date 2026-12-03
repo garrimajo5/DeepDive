@@ -147,7 +147,7 @@ func test_scene_scanner_post() -> void:
 	tree.root.add_child(main)
 	await frames(2)
 	main.walker.x = 3.85
-	main.walker.z = -2.0
+	main.walker.z = BridgeProps.SIDE_Z   # у поста «Сканер» (#2109: переезд к стеклу)
 	main.step(1.0 / 30.0)
 	eq(main.overlay.action_label, "Сканер", "кнопка «Сканер»")
 	main.step(1.0 / 30.0)

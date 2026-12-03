@@ -30,7 +30,7 @@ func test_obstacles_and_posts() -> void:
 	for f in Lab.FLASKS:
 		ok(not l.can_stand(f.x, f.y), "в тумбу не встать (%s)" % f)
 	ok(not l.can_stand(Lab.JOURNAL.x, Lab.JOURNAL.y), "в стойку журнала не встать")
-	ok(l.can_stand(0.0, 11.0), "центр отсека свободен")
+	ok(l.can_stand(0.0, 1.0), "центр отсека свободен")
 	for p in Lab.posts():
 		var at := p.at
 		if p.id.begins_with("flask"):
@@ -40,7 +40,7 @@ func test_obstacles_and_posts() -> void:
 		ok(l.can_stand(at.x, at.y), "к посту %s можно подойти" % p.id)
 		ok(at.distance_to(p.at) <= p.r, "точка подхода в радиусе поста %s" % p.id)
 	# колба 1 и 2 рядом: ближний пост — своей колбы
-	var near1 := Deck.nearest(Lab.posts(), -3.3, 12.6)
+	var near1 := Deck.nearest(Lab.posts(), -3.3, 2.6)
 	eq(near1.id, "flask0", "у первой колбы — пост первой")
 
 
@@ -77,7 +77,7 @@ func test_scene_flasks_and_journal() -> void:
 	await frames(2)
 	main.samples.cargo.append([Samples.Kind.CORAL, -1])
 	main.walker.x = -2.9
-	main.walker.z = 12.5
+	main.walker.z = 2.5
 	main.step(1.0 / 30.0)
 	ok(main.rooms.lab_samples[0].visible, "образец в первой колбе виден")
 	ok(not main.rooms.lab_samples[1].visible, "вторая пуста")
@@ -132,7 +132,7 @@ func test_scene_ceiling_ring() -> void:   # кольцо-светильник MO
 	near(ship_box.size.z, Lab.RING_D, 0.05)
 	ok(ship_box.size.y <= 0.25, "высота ≤ 0,25 м")
 	near(ship_box.end.y, ceil, 0.02, "верх — у потолка")
-	near(ship_box.get_center().z, 11.0, 0.05, "над серединой отсека")
+	near(ship_box.get_center().z, 1.0, 0.05, "над серединой отсека")
 	ok(ship_box.position.y > 3.0, "над головой, не мешает пройти")
 	eq(mi.layers, OceanView.LAYER_SHIP, "слой корабля: солнце сквозь потолок не светит")
 	var mat := mi.material_override as BaseMaterial3D

@@ -820,11 +820,13 @@ func test_hull_parts_tentacles() -> void:
 
 
 ## Корпус целиком внутри эллипса раздвигания: точка обшивки EcoHull сдвигается всегда (иначе нить прошла бы сквозь).
+## Сетка — по фактической коробке корпуса (#2199: у MOD-028 нос на −14,3 и киль на −4,6, старая сетка их не доставала).
 func test_hull_part_covers_hull() -> void:
 	var miss := 0
-	for zi in range(-80, 300, 6):
-		for xi in range(0, 75, 3):
-			for yi in range(-18, 50, 3):
+	var hb := EcoHull.box(0.05)
+	for zi in range(int(floor(hb.position.z * 10.0)) - 1, int(ceil(hb.end.z * 10.0)) + 1, 6):
+		for xi in range(0, int(ceil(hb.end.x * 10.0)) + 1, 3):
+			for yi in range(int(floor(hb.position.y * 10.0)) - 1, int(ceil(hb.end.y * 10.0)) + 1, 3):
 				var l := Vector3(xi * 0.1, yi * 0.1, zi * 0.1)
 				if EcoHull.touches_local(l, 0.05) and EcoVeil.hull_part(l, 1.0, Vector3.ZERO, 0.0) == l:
 					miss += 1

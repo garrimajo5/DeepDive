@@ -188,7 +188,7 @@ func test_scene_vote_in_frame() -> void:
 	tree.root.add_child(main)
 	await frames(2)
 	main.walker.x = 1.6
-	main.walker.z = -1.2
+	main.walker.z = BridgeProps.TABLE_Z   # у поста «Маршрут» голостола (#2109: переезд к стеклу)
 	main.walker.yaw = PI / 2.0
 	main.walker.pitch = deg_to_rad(-38.0)
 	main.step(0.1)
@@ -245,7 +245,7 @@ func test_scene_timer_ring() -> void:
 	tree.root.add_child(main)
 	await frames(2)
 	main.walker.x = 1.6
-	main.walker.z = -1.2
+	main.walker.z = BridgeProps.TABLE_Z   # у поста «Маршрут» голостола (#2109: переезд к стеклу)
 	main.walker.yaw = PI / 2.0
 	main.walker.pitch = deg_to_rad(-38.0)
 	main.step(0.1)
@@ -256,7 +256,7 @@ func test_scene_timer_ring() -> void:
 	main.step(0.5)
 	var vv := main.sonar_view.vote
 	ok(vv.visible and not vv.timer.visible, "один у стола — таймера нет (решает сразу)")
-	var mate := main.add_mate(1.85, -0.75, PI / 2.0, Crew.Role.BIOLOGIST, 0)
+	var mate := main.add_mate(1.85, BridgeProps.TABLE_Z + 0.45, PI / 2.0, Crew.Role.BIOLOGIST, 0)   # к голосованию у голостола (#2109)
 	mate.pad.action = true
 	main.step(0.1)
 	ok(mate.at_vote, "биолог встал к голосованию")

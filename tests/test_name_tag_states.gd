@@ -66,9 +66,9 @@ func test_member_press_and_snapshot() -> void:
 
 func _mate() -> Crew.Member:
 	main.walker.x = 0.0
-	main.walker.z = 0.0
+	main.walker.z = -7.0   # на мостике (#2109: переезд к стеклу)
 	main.walker.yaw = 0.0
-	var mate := main.add_mate(0.0, -4.0, PI, Crew.Role.BIOLOGIST, 1)
+	var mate := main.add_mate(0.0, -11.0, PI, Crew.Role.BIOLOGIST, 1)   # в том же отсеке, без люка между (#2109)
 	mate.name = "Марина"
 	return mate
 

@@ -272,12 +272,17 @@ func test_shy_cooldown_and_ship_above() -> void:
 	var w := _lone()
 	var g: EcoGrot = _sys(w, EcoGrot)
 	var gr := g.grot
-	w.ship.pos = Vector3(gr.p.x, gr.top + 1.0, gr.p.z)
+	# Порог «корабль над рифом» — с поправкой SHIP_RISE (оболочка MOD-028 подняла точку корабля на 3 м
+	# при прежнем зазоре киля, #2187 → поток А): выше верха рифа + SHIP_RISE киль далеко — не задевает.
+	w.ship.pos = Vector3(gr.p.x, gr.top + EcoGrot.SHIP_RISE + 0.5, gr.p.z)
 	w.run(2.0)
 	eq(_notes(w, "grot", "shy").size(), 0, "над рифом — не задевает")
+	w.ship.pos = Vector3(gr.p.x, gr.top + EcoGrot.SHIP_RISE - 0.5, gr.p.z)
+	w.run(2.0)
+	eq(_notes(w, "grot", "shy").size(), 1, "ниже порога — испуг")
 	w.ship.pos = Vector3(gr.p.x + 5.0, gr.body_y, gr.p.z)
 	w.run(15.0)
-	eq(_notes(w, "grot", "shy").size(), 1, "раз — и 25 с перезарядки")
+	eq(_notes(w, "grot", "shy").size(), 1, "перезарядка 25 с")
 	w.run(12.0)
 	eq(_notes(w, "grot", "shy").size(), 2, "через 25 с — снова")
 
@@ -641,10 +646,11 @@ func test_ship_cannot_pass_through_grot() -> void:
 	ok(s.pos.z > gr.p.z, "не прошёл насквозь: z %.1f" % s.pos.z)
 
 
-## Корабль задним ходом идёт мимо гротовика так, что корпус проходит рядом, а двигатель правого борта (кожух
-## |x| до 6,7 м, кормовой переход там — 3,6 м) — сквозь панцирь. Твёрдое — корабль целиком (`EcoHull.touches_whole`),
-## а не только основной объём: двигатель в панцирь не входит (по примеру арки 07, #1835).
-func test_engine_does_not_pass_through_grot() -> void:
+## Корабль задним ходом идёт мимо гротовика так, что борт проходит сквозь панцирь и риф: твёрдое — корабль целиком
+## (`EcoHull.touches_whole`), а не только основной объём (по примеру арки 07, #1835). Габарит борта — зондом по
+## оболочке (#2187): на старой это кожух двигателя (выступ, |x| до 6,7 м там, где кормовой переход 3,6 м), на
+## MOD-028 выступов нет — самое широкое место кормы в основном объёме.
+func test_hull_side_does_not_pass_through_grot() -> void:
 	var w := _world()
 	var g: EcoGrot = _sys(w, EcoGrot)
 	var gr := g.grot
@@ -652,43 +658,105 @@ func test_engine_does_not_pass_through_grot() -> void:
 	gr.yaw = 0.0
 	g.place()
 	var s := _helm(w)
-	var engine := Vector3(HullPlan.ENGINE_X, HullPlan.ENGINE_Y, HullPlan.ENGINE_Z)
-	var side := HullPlan.ENGINE_X + EcoGrot.SHELL.x   # край панциря — под осью двигателя, риф — в кожухе
-	s.pos = Vector3(gr.p.x - side, maxf(gr.body_y + 0.5 - HullPlan.ENGINE_Y, FLAT + Helm.Ship.CLEARANCE),
-			gr.p.z - engine.z - 40.0)
+	var probe := _side_probe(gr)
+	if probe.x <= 0.0:
+		ok(false, "борт на высоте панциря и рифа не найден")
+		return
+	var x_side: float = probe.x
+	var z_ref: float = probe.y
+	var gap: float = probe.z
+	var d: float = EcoGrot.REEF_R.x + x_side - 0.3   # борт на 0,3 м врезается в кольцо рифа
+	s.pos = Vector3(gr.p.x - d, FLAT + Helm.Ship.CLEARANCE, gr.p.z - z_ref - 40.0)
 	s.yaw = 0.0   # нос к −Z, задним ходом — к +Z, на гротовика
 	s.in_thrust = -1.0
-	# на траверзе гротовика основной объём его не задевает — без выступов корабль прошёл бы
-	var beside := Vector3(gr.p.x - side, s.pos.y, gr.p.z - engine.z)   # двигатель — на траверзе гротовика
-	var main_hits := 0
-	for q in EcoGrot.body_points():
-		if EcoHull.touches(Vector3(gr.p.x, gr.body_y, gr.p.z) + gr.basis() * q, beside, 0.0, EcoGrot.HULL_PAD):
-			main_hits += 1
-	eq(main_hits, 0, "корпус без выступов проходит мимо")
-	ok(g.blocks(beside, 0.0), "корабль целиком — задевает двигателем")
+	# на траверзе гротовика основной объём его не задевает — без выступов корабль прошёл бы (только оболочка
+	# с выступами: у MOD-028 выступов нет, «целиком» совпадает с основным объёмом)
+	var beside := Vector3(s.pos.x, s.pos.y, gr.p.z - z_ref)   # самое широкое место борта — на траверзе гротовика
+	if gap >= 0.5:
+		var main_hits := 0
+		for q in EcoGrot.body_points():
+			if EcoHull.touches(Vector3(gr.p.x, gr.body_y, gr.p.z) + gr.basis() * q, beside, 0.0, EcoGrot.HULL_PAD):
+				main_hits += 1
+		eq(main_hits, 0, "корпус без выступов проходит мимо")
+	ok(g.blocks(beside, 0.0), "корабль целиком — задевает бортом")
+	var base := Vector3(gr.p.x, gr.body_y, gr.p.z)
 	var dt := 1.0 / 60.0
 	for i in int(25.0 / dt):
 		s.update(dt)
 		w.ship.pos = s.pos
 		w.ship.yaw = s.yaw
-		var hit := _in_engine(gr, s, engine)
-		if hit >= 0.0:
-			ok(false, "панцирь или риф в кожухе двигателя на %.1f с (%.2f м от оси), корабль z %.1f" % [i * dt, hit, s.pos.z])
-			return
-	print("  двигатель встал у панциря: корабль z %.1f, гротовик z %.1f, сдвиг вдоль борта %.1f м" % [s.pos.z, gr.p.z,
-			s.pos.z + engine.z - gr.p.z])
-	ok(s.pos.z + engine.z < gr.p.z, "двигатель не прошёл мимо центра гротовика")
+		for q in EcoGrot.body_points():
+			if EcoHull.touches_whole(base + gr.basis() * q, s.pos, s.yaw):
+				ok(false, "панцирь или риф в корпусе на %.1f с (корабль z %.1f)" % [i * dt, s.pos.z])
+				return
+	print("  борт встал у панциря: корабль z %.1f, гротовик z %.1f, сдвиг вдоль борта %.1f м" % [s.pos.z, gr.p.z,
+			s.pos.z + z_ref - gr.p.z])
+	ok(s.pos.z + z_ref < gr.p.z + 1.0, "борт не прошёл мимо центра гротовика")
 
 
-## Ближайшая к оси кожуха двигателя (оси корабля) точка панциря или рифа gr внутри кожуха — расстояние до оси; нет — −1.
-func _in_engine(gr: EcoGrot.Walker, s: Helm.Ship, engine: Vector3) -> float:
-	var best := -1.0
-	for q in EcoGrot.body_points():
-		var l := EcoHull.to_ship(Vector3(gr.p.x, gr.body_y, gr.p.z) + gr.basis() * q, s.pos, s.yaw)
-		var r := Vector2(l.x - engine.x, l.y - engine.y).length()
-		if r <= HullPlan.SHROUD_D / 2.0 and absf(l.z - engine.z) <= HullPlan.SHROUD_L / 2.0 and (best < 0.0 or r < best):
-			best = r
-	return best
+## Борт корабля напротив панциря и рифа gr: (x самого широкого места в кормовой половине, его z, выступ над
+## основным объёмом). Высоты — по точкам панциря/рифа, корабль на минимальной осадке; ширина — бисекцией по
+## оболочке, поэтому работает и на старой, и на MOD-028. Выступ есть (старая оболочка, кожух двигателя) — берётся
+## место с наибольшим выступом; нет (MOD-028) — просто самое широкое.
+func _side_probe(gr: EcoGrot.Walker) -> Vector3:
+	var sy: float = FLAT + Helm.Ship.CLEARANCE
+	var y0: float = gr.body_y - sy - 0.3
+	var y1: float = gr.body_y + EcoGrot.REEF_TOP - sy + 0.3
+	var wx: Dictionary = {}   # z -> ширина борта целиком на этой позиции (максимум по высотам панциря/рифа)
+	var mx: Dictionary = {}   # z -> то же для основного объёма
+	var z := 0.0
+	while z <= 30.0:
+		var wb := -1.0
+		var mb := -1.0
+		var y := y0
+		while y <= y1 + 0.01:
+			wb = maxf(wb, _hull_x(y, z, true))
+			mb = maxf(mb, _hull_x(y, z, false))
+			y += 0.25
+		wx[z] = wb
+		mx[z] = mb
+		z += 0.5
+	var gap_best := -1.0
+	var z_best := -1.0
+	var w_best := -1.0
+	for zz: float in wx:
+		var gap: float = wx[zz] - mx[zz]
+		if gap > gap_best or (gap == gap_best and zz > z_best):
+			gap_best = gap
+			z_best = zz
+			w_best = wx[zz]
+	if gap_best < 0.5:   # выступов нет — самое широкое место (кормовее при равной ширине)
+		z_best = -1.0
+		w_best = -1.0
+		for zz: float in wx:
+			if wx[zz] > w_best or (wx[zz] == w_best and zz > z_best):
+				w_best = wx[zz]
+				z_best = zz
+	var z_ref := z_best
+	for zz: float in wx:
+		if wx[zz] >= w_best - 0.3 and zz > z_ref:
+			z_ref = zz
+	return Vector3(w_best, z_ref, gap_best)
+
+
+## Ширина корпуса по +x на высоте y и позиции z (оси корабля, корабль в начале координат) — бисекцией;
+## whole — корабль целиком (`touches_whole`), иначе только основной объём (`touches`). −1 — корпуса там нет.
+func _hull_x(y: float, z: float, whole: bool) -> float:
+	var inside := EcoHull.touches_whole(Vector3(0.0, y, z), Vector3.ZERO, 0.0) if whole \
+			else EcoHull.touches(Vector3(0.0, y, z), Vector3.ZERO, 0.0)
+	if not inside:
+		return -1.0
+	var lo := 0.0
+	var hi := 12.0
+	while hi - lo > 0.05:
+		var mid := (lo + hi) * 0.5
+		var hit := EcoHull.touches_whole(Vector3(mid, y, z), Vector3.ZERO, 0.0) if whole \
+				else EcoHull.touches(Vector3(mid, y, z), Vector3.ZERO, 0.0)
+		if hit:
+			lo = mid
+		else:
+			hi = mid
+	return lo
 
 
 func test_grot_does_not_walk_into_ship() -> void:

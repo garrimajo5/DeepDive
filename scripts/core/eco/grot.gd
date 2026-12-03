@@ -40,9 +40,12 @@ const RIDERS := 5
 const HOME_UP := 0.6
 const RANGE := 4.0
 const HIDE_R := 5.0
-## Корабль задел панцирь: ближе R + SHIP_PAD по горизонтали и ниже верха рифа — замирает на SHY_T с, не чаще SHY_CD,
-## стая пугается на SHY_ALARM с.
+## Корабль задел панцирь: ближе R + SHIP_PAD по горизонтали и ниже верха рифа + SHIP_RISE — замирает на SHY_T с,
+## не чаще SHY_CD, стая пугается на SHY_ALARM с. SHIP_RISE — привязка к оболочке: на MOD-028 точка корабля на
+## 3 м выше прежней при том же зазоре киля (CLEARANCE 3 → 6, киль −1,6 → −4,6, зазор 1,4 м прежний); порог
+## «ниже верха рифа» сдвинут на эту разницу, геометрия триггера не изменилась (#2187 → поток А, #2109).
 const SHIP_PAD := 6.4
+const SHIP_RISE := Helm.Ship.CLEARANCE - 3.0
 const SHY_T := 10.0
 const SHY_CD := 25.0
 const SHY_ALARM := 3.0
@@ -155,7 +158,9 @@ func step(world: EcoWorld, dt: float) -> void:
 	gr.hide_cd -= dt
 	gr.drift_cd -= dt
 	var s := world.ship.pos
-	if Vector2(s.x - gr.p.x, s.z - gr.p.z).length() < R + SHIP_PAD and s.y < gr.top and gr.shy <= 0.0 \
+	# «корабль над ним» — по точке корабля с поправкой SHIP_RISE (оболочка MOD-028 подняла точку на 3 м
+	# при прежнем зазоре киля, триггер тот же, что у старого корпуса).
+	if Vector2(s.x - gr.p.x, s.z - gr.p.z).length() < R + SHIP_PAD and s.y < gr.top + SHIP_RISE and gr.shy <= 0.0 \
 			and gr.shy_cd <= 0.0:
 		gr.shy = SHY_T
 		gr.shy_cd = SHY_CD
@@ -175,15 +180,22 @@ func step(world: EcoWorld, dt: float) -> void:
 			var diff := wrapf(atan2(to.x, to.y) - gr.yaw, -PI, PI)
 			var want := want_stride(diff, gr.lift)
 			gr.stride = move_toward(gr.stride, want, (ACCEL if want > gr.stride else BRAKE) * dt)
-			gr.yaw += diff * minf(1.0, dt * TURN)
 			var was := gr.p
+			var was_yaw := gr.yaw
+			gr.yaw += diff * minf(1.0, dt * TURN)
 			gr.p.x += sin(gr.yaw) * SPEED * gr.stride * dt
 			gr.p.z += cos(gr.yaw) * SPEED * gr.stride * dt
 			if touches_ship(gr, world.ship.pos, world.ship.yaw):   # в корабль не шагает — стоит
 				var p_new := gr.p
+				var yaw_new := gr.yaw
 				gr.p = was
+				gr.yaw = was_yaw
 				if touches_ship(gr, world.ship.pos, world.ship.yaw):
-					gr.p = p_new   # уже в обшивке (корабль сел сверху) — не держим, уходит
+					# Задевал и в позе до шага — корабль сел сверху: не держим, уходит. Позу проверяем
+					# целиком (и курс): поворот тела тоже заносит панцирь в обшивку, иначе гротовик,
+					# упершись носом, доворотом протискивался бы в корпус (#2187).
+					gr.p = p_new
+					gr.yaw = yaw_new
 				else:
 					gr.stride = 0.0
 			if Vector2(gr.p.x - gr.tilt_at.x, gr.p.z - gr.tilt_at.y).length() > TILT_STEP \
