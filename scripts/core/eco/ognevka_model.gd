@@ -64,7 +64,7 @@ static func antenna_k(p: Vector3) -> float:
 
 
 ## Меш модели без материала (его ставит OgnevkaView): собирается один раз, общий для всех станций.
-## Запас рамки — на колебание усиков и гребок.
+## Запас рамки — на колебание усиков (кончики до z +0,1975 и ±0,02 м колебания) и сжатие гребка.
 static var _cached: ArrayMesh = null
 
 
@@ -79,6 +79,6 @@ static func mesh() -> ArrayMesh:
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = tris
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	out.custom_aabb = AABB(Vector3(-0.1, -0.1, BODY_Z0 - 0.05), Vector3(0.2, 0.2, BODY_Z1 - BODY_Z0 + 0.15))
+	out.custom_aabb = AABB(Vector3(-0.1, -0.1, BODY_Z0 - 0.05), Vector3(0.2, 0.2, 0.42))
 	_cached = out
 	return out

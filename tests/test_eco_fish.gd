@@ -1591,6 +1591,12 @@ func test_view_one_multimesh_follows_world() -> void:
 	var code := mat.shader.code
 	ok(code.contains("VERTEX.x +=") and code.contains("%.5f" % EcoFishLook.TAIL_K)
 		and code.contains("%.5f" % EcoFishLook.TAIL_AMP), "волна хвоста в шейдере — числа из EcoFishLook")
+	eq(mat.get_shader_parameter("use_tex"), 1.0, "светляк — моделью MOD-031 (#2198)")
+	near(float(mat.get_shader_parameter("tail_from")), EcoSvetlyakModel.TAIL_FROM, 1e-6, "волна — по разметке модели")
+	ok(mat.get_shader_parameter("skin_tex") != null, "карта тела модели на материале")
+	var marr := fv.multimesh.mesh.surface_get_arrays(0)
+	eq((marr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(), EcoSvetlyakModel.verts.size(), "меш — модель MOD-031")
+	eq((marr[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3, EcoSvetlyakModel.TRIS, "треугольников — по приёмке")
 	EcoShaders.set_sway_lite(true)
 	eq(mat.get_shader_parameter("sway_k"), 0.0, "«Экономно» гасит волну хвоста")
 	EcoShaders.set_sway_lite(false)
