@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/ognevka_ognevka-color.png-95b64efd816d8fbf6ba
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
