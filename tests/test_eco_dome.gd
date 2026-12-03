@@ -113,7 +113,9 @@ func test_ship_in_the_way_waits() -> void:
 	d.reset(w)
 	_run(w, d, 20.0)
 	eq(d.state, EcoDome.State.GO, "в пути")
-	w.ship.pos = d.pos + Vector3(0.0, 4.0, 10.0)   # корабль у самого купольника
+	# Корабль у самого купольника: тот в 0,8 м перед носом корпуса (со старым носом −9,2 это было +10;
+	# у MOD-028 нос дальше, прежние +10 ставят купольника внутрь корпуса, и push_out его таскает).
+	w.ship.pos = d.pos + Vector3(0.0, 4.0, -EcoHull.box(0.0).position.z + 0.8)
 	var from := d.pos
 	_run(w, d, 1.0)
 	ok(d.pos.distance_to(from) < 0.3, "тормозит, а не плывёт дальше (%.2f м)" % d.pos.distance_to(from))

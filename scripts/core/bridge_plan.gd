@@ -17,16 +17,17 @@ const COLORS := {
 const HALF_W := 5.0          ## внешняя полуширина отсека (борта по x ±5)
 const SIDE_INNER := 4.9
 const CEILING := 3.2
-const NOSE_INNER := -5.9
-const STERN := 2.0
+## Мостик у стекла модели MOD-028 (порт z −13,891, #2109 этап 3): носовая стена −13,8, корма −5,9.
+const NOSE_INNER := -13.8
+const STERN := -5.9
 const WINDOW_HALF := 3.8
 const WINDOW_BOTTOM := 0.8
 const WINDOW_TOP := 2.7
 const MULLIONS: Array[float] = [-1.3, 1.3]
 const SLOPE_DEPTH := 1.0
-const LAMP_Z: Array[float] = [-5.0, -3.5, -2.0, -0.5, 1.0]
+const LAMP_Z: Array[float] = [-12.9, -11.4, -9.9, -8.4, -6.9]
 const LAMP_Y := 2.35
-const RIB_Z: Array[float] = [-4.25, -2.75, -1.25, 0.25]
+const RIB_Z: Array[float] = [-12.15, -10.65, -9.15, -7.65]
 const HATCH_HALF := 0.7      ## люк в коридор: проём 1,4 × 2,1 м — как у рамы MOD-006
 const HATCH_H := 2.1
 
@@ -83,12 +84,12 @@ static func parts() -> Array[Part]:
 	# рама и переплёты окна
 	var wy := (WINDOW_TOP + WINDOW_BOTTOM) / 2.0
 	var wh := WINDOW_TOP - WINDOW_BOTTOM
-	add.call("Рама окна: низ", Paint.METAL, Vector3(2 * WINDOW_HALF + 0.2, 0.1, 0.3), Vector3(0, WINDOW_BOTTOM, -5.92))
-	add.call("Рама окна: верх", Paint.METAL, Vector3(2 * WINDOW_HALF + 0.2, 0.1, 0.3), Vector3(0, WINDOW_TOP, -5.92))
+	add.call("Рама окна: низ", Paint.METAL, Vector3(2 * WINDOW_HALF + 0.2, 0.1, 0.3), Vector3(0, WINDOW_BOTTOM, NOSE_INNER - 0.02))
+	add.call("Рама окна: верх", Paint.METAL, Vector3(2 * WINDOW_HALF + 0.2, 0.1, 0.3), Vector3(0, WINDOW_TOP, NOSE_INNER - 0.02))
 	for s in [-1.0, 1.0]:
-		add.call("Рама окна: бок", Paint.METAL, Vector3(0.14, wh, 0.3), Vector3(s * (WINDOW_HALF + 0.03), wy, -5.92))
+		add.call("Рама окна: бок", Paint.METAL, Vector3(0.14, wh, 0.3), Vector3(s * (WINDOW_HALF + 0.03), wy, NOSE_INNER - 0.02))
 	for x in MULLIONS:
-		add.call("Переплёт окна", Paint.METAL, Vector3(0.16, wh, 0.3), Vector3(x, wy, -5.95))
+		add.call("Переплёт окна", Paint.METAL, Vector3(0.16, wh, 0.3), Vector3(x, wy, NOSE_INNER - 0.05))
 	# скос потолка от верхней кромки окна назад до потолка
 	var rise := CEILING - WINDOW_TOP
 	var slope_len := sqrt(SLOPE_DEPTH * SLOPE_DEPTH + rise * rise)

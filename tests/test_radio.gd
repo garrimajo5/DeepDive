@@ -257,10 +257,10 @@ func test_voice_tags_only_in_sight_and_heard() -> void:
 
 func test_in_sight_through_doors() -> void:
 	var l := ShipLayout.new()
-	ok(ShipLayout.in_sight(-3.0, 0.5, l.doors), "в одном отсеке — видно")
-	ok(not ShipLayout.in_sight(0.0, 10.0, l.doors), "мостик и лаборатория за закрытыми люками — не видно")
+	ok(ShipLayout.in_sight(-10.0, -7.0, l.doors), "в одном отсеке — видно")
+	ok(not ShipLayout.in_sight(-10.0, 1.0, l.doors), "мостик и лаборатория за закрытыми люками — не видно")
 	l.doors[0].t = 1.0
-	ok(not ShipLayout.in_sight(0.0, 10.0, l.doors), "второй люк закрыт — не видно")
+	ok(not ShipLayout.in_sight(-10.0, 1.0, l.doors), "второй люк закрыт — не видно")
 	l.doors[1].t = 1.0
-	ok(ShipLayout.in_sight(10.0, 0.0, l.doors), "оба открыты — видно (порядок не важен)")
-	ok(not ShipLayout.in_sight(0.0, 16.0, l.doors), "машинное за закрытым люком")
+	ok(ShipLayout.in_sight(1.0, -10.0, l.doors), "оба открыты — видно (порядок не важен)")
+	ok(not ShipLayout.in_sight(1.0, 7.0, l.doors), "машинное за закрытым люком")

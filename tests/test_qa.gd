@@ -498,7 +498,7 @@ func test_gone_step() -> void:   # товарищ отключился, как �
 	var main: Main = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(main)
 	await frames(2)
-	main.start_qa('[{"do": "mate", "x": -3.5, "z": -2.0, "yaw": 90, "role": 2, "look": 0}, {"do": "act"},'
+	main.start_qa('[{"do": "mate", "x": -3.5, "z": -9.9, "yaw": 90, "role": 2, "look": 0}, {"do": "act"},'
 		+ ' {"do": "wait", "s": 0.3}, {"do": "gone"}, {"do": "wait", "s": 0.3}]')
 	for i in 30:
 		main.step(1.0 / 30.0)
@@ -807,6 +807,23 @@ func test_drain_step() -> void:   # issue #131: тревога о стеклоу
 	var q := QaScript.parse('[{"do": "drain", "s": 2.5}]')
 	eq(q.errors.size(), 0, "шаг drain известен")
 	eq(q.advance(0.1)[0], ["drain", 2.5], "стеклоуст на корпусе 2,5 с")
+
+
+func test_zap_step() -> void:   # 10a (#2109): дуга у окна живёт 0,22 с — разряд шагом, нажатие с переходом не успевает
+	var q := QaScript.parse('[{"do": "zap"}]')
+	eq(q.errors.size(), 0, "шаг zap известен")
+	eq(q.advance(0.1)[0], ["zap"], "разряд сцене")
+	var chain := QaScript.parse('[{"do": "goto", "x": -1.2, "z": -11.5, "yaw": 0}, {"do": "zap"}, {"do": "shot", "name": "a"}]')
+	eq(chain.advance(0.1).map(func(c): return c[0]), ["goto", "zap"], "разряд — в шаге перехода")
+	eq(chain.advance(0.1).map(func(c): return c[0]), ["shot", "done"], "снимок — следующим: дуга ещё видна")
+
+
+func test_song_step() -> void:   # 37a (#2109): песни ледокрылов приглушены постановкой на окно кадра створки — шаг song
+	var q := QaScript.parse('[{"do": "song", "on": false}, {"do": "song"}]')
+	eq(q.errors.size(), 0, "шаг song известен")
+	var out := q.advance(0.1)
+	eq(out[0], ["song", false], "песни приглушены постановкой")
+	eq(out[1], ["song", true], "без on — песни снова вкл")
 
 
 func test_hull_step() -> void:   # следы повреждений ART-049 на виде с борта
@@ -1291,7 +1308,7 @@ func test_layer_shots_look_out_window() -> void:   # issue #967: 32i–32m сн�
 			"shot":
 				var name: String = st["name"]
 				if name == "32g-kosti-skan":
-					ok(is_equal_approx(float(look["x"]), 3.5) and is_equal_approx(float(look["z"]), -2.0), "32g — у сканера")
+					ok(is_equal_approx(float(look["x"]), 3.5) and is_equal_approx(float(look["z"]), -9.9), "32g — у сканера")
 					ok(not held, "32g — кнопку не держат: «Новый вид» не перебивает строку костей")
 					ok(waited > EcoBones.INSPECT_TIME and waited < EcoBones.INSPECT_TIME + Status.MESSAGE_SECONDS,
 						"32g — стоим дольше осмотра (%.1f с), строка ещё на приборах" % waited)
@@ -1460,7 +1477,7 @@ func test_gate_window_sequence_keeps_the_stand() -> void:
 					ships += 1
 				if q[j]["do"] == "goto":
 					looks += 1
-					eq([q[j]["x"], q[j]["z"], q[j]["yaw"], q[j]["pitch"]], [0.9, -2.9, 0.0, -9.0], "%s: взгляд кадра 37b" % st["name"])
+					eq([q[j]["x"], q[j]["z"], q[j]["yaw"], q[j]["pitch"]], [0.9, -10.8, 0.0, -14.0], "%s: взгляд кадра 37b" % st["name"])
 			eq(ships, 1, "%s: корабль возвращён на стоянку перед кадром" % st["name"])
 			eq(looks, 1, "%s: взгляд поставлен перед кадром" % st["name"])
 			prev = i

@@ -46,10 +46,56 @@ const DRAG_NOTE := 3
 ## Размер цели сканера (r: 0,4).
 const TARGET_R := 0.4
 ## Места на корпусе в осях корабля — как RM_SLOTS браузера (нос у нижней кромки стекла, крыша рубки, борта, корма),
-## но на обшивке HullPlan (корпус здесь длиннее, до z = 29): в 0,08 м снаружи, брюхом к обшивке.
-const SLOTS: Array[Vector3] = [Vector3(-3.3, 0.85, -7.25), Vector3(3.4, 0.85, -7.25), Vector3(-2.5, 4.66, -3),
-	Vector3(2.5, 4.66, -3.6), Vector3(0, 4.69, 2), Vector3(-6.61, 1.6, -0.9), Vector3(6.89, 1.6, -3.2),
-	Vector3(0, 4.69, 12), Vector3(-6.03, 0.45, 17.5), Vector3(6.03, 0.45, 16.6)]
+## но на обшивке HullPlan: якорь у нужной части корпуса привязывается бисекцией к обшивке (HullPlan.inside) —
+## в 0,08 м снаружи, брюхом к обшивке. Якоря заданы от констант оболочки, поэтому формула одна на обе оболочки
+## (#2199: у MOD-028 носовые места ложатся у нижней кромки её стекла −13,89, бортовые — на рельс ±5,05);
+## на старой оболочке привязка даёт те же точки, что были расставлены руками (съёмка 0,08 наружу).
+static var SLOTS: Array[Vector3] = _slots()
+
+## Якоря мест (порядок — как у прежних ручных мест) и привязка каждого к обшивке.
+static func _slots() -> Array[Vector3]:
+	var cy := HullPlan.CENTER_Y
+	var top := cy + HullPlan.BODY_H / 2.0
+	var z_end := HullPlan.STERN_END
+	var anchors: Array[Vector3] = [
+		Vector3(-3.3, cy - 0.75, HullPlan.NOSE_CUT - 0.05), Vector3(3.4, cy - 0.75, HullPlan.NOSE_CUT - 0.05),
+		Vector3(-2.5, top + 0.06, -3.0), Vector3(2.5, top + 0.06, -3.6), Vector3(0.0, top + 0.09, 2.0),
+		Vector3(-(HullPlan.BODY_W / 2.0 + 0.21), cy, -0.9), Vector3(HullPlan.BODY_W / 2.0 + 0.49, cy, -3.2),
+		Vector3(0.0, top + 0.09, z_end * 0.41),
+		Vector3(-6.03, cy - 1.15, z_end * 0.603), Vector3(6.03, cy - 1.15, z_end * 0.572)]
+	var out: Array[Vector3] = []
+	for a in anchors:
+		out.append(_snap_to_skin(a))
+	return out
+
+
+## Точка на обшивке рядом с якорем: бисекция между якорем и осью корпуса на его z (ось внутри основного объёма на
+## всём размахе z) до границы «внутри/снаружи» и шаг 0,08 м наружу от оси. Якорь за пределами корпуса по z
+## (у новой оболочки корма ближе) — сначала подтягиваем z оси внутрь корпуса.
+static func _snap_to_skin(a: Vector3) -> Vector3:
+	var axis := Vector3(0.0, HullPlan.CENTER_Y, a.z)
+	var z_mid := (HullPlan.NOSE_CUT + HullPlan.STERN_END) * 0.5
+	var tries := 0
+	while not HullPlan.inside(axis) and tries < 200:
+		axis.z += 0.5 * signf(z_mid - axis.z)
+		tries += 1
+	var dir := a - axis
+	dir.z = 0.0
+	if dir.length_squared() < 1e-9:
+		dir = Vector3.UP
+	dir = dir.normalized()
+	var lo := axis
+	var hi := a
+	if HullPlan.inside(a):
+		lo = a
+		hi = a + dir * 4.0
+	for i in 32:
+		var mid := (lo + hi) * 0.5
+		if HullPlan.inside(mid):
+			lo = mid
+		else:
+			hi = mid
+	return hi + dir * 0.08
 ## Места на спине ската в осях его меша (+Z — по курсу; RM_ON_RAY): ближе к хребту, чем в браузере (там на x ±0,9–1
 ## сидели светящиеся пятнышки спины), и на 0,1 м над горбом тела RayView.
 const ON_RAY: Array[Vector3] = [Vector3(-0.4, 0.37, 0.6), Vector3(0.45, 0.43, -0.4), Vector3(0.15, 0.48, -1.6)]

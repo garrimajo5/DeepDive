@@ -99,6 +99,9 @@ func test_new_touch_refreshes_without_blink() -> void:
 	var pair := _under_longest(c)
 	var i: int = pair[0]
 	var ship: EcoLink.ShipState = pair[1]
+	# С корпусом MOD-028 (уже и короче прежнего) четвёртая нить докачивается до борта к 25,1 с (3 -> 4
+	# касания); сдвиг на 0,5 м держит сценарий «те же три нити» (зонд поз scratchpad/probe_fringe.gd).
+	ship.pos.x += 0.5
 	c.step(ship, 0.0, 0.1)
 	c.step(ship, 0.5, 0.1)
 	var first := c.touches
@@ -170,10 +173,14 @@ func test_in_eco_view() -> void:
 func test_hull_box_holds_every_touching_point() -> void:
 	var rng := EcoRandom.new(1174)
 	var b := EcoHull.box(EcoFringe.TOUCH_R)
+	# Регион — сама коробка с запасом 2 м (прежний прямоугольник −12..12, −10..10, −20..34 был от старого
+	# корпуса 34,2 м; MOD-028 короче и уже, прежний регион давал меньше 300 попаданий).
+	var region := b.grow(2.0)
 	var hit := 0
 	var lost := 0
 	for n in 4000:
-		var l := Vector3(rng.range_f(-12.0, 12.0), rng.range_f(-10.0, 10.0), rng.range_f(-20.0, 34.0))
+		var l := Vector3(rng.range_f(region.position.x, region.end.x),
+				rng.range_f(region.position.y, region.end.y), rng.range_f(region.position.z, region.end.z))
 		if EcoHull.touches(l, Vector3.ZERO, 0.0, EcoFringe.TOUCH_R):
 			hit += 1
 			if not b.has_point(l):

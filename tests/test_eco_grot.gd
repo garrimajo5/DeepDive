@@ -272,12 +272,17 @@ func test_shy_cooldown_and_ship_above() -> void:
 	var w := _lone()
 	var g: EcoGrot = _sys(w, EcoGrot)
 	var gr := g.grot
-	w.ship.pos = Vector3(gr.p.x, gr.top + 1.0, gr.p.z)
+	# Порог «корабль над рифом» — с поправкой SHIP_RISE (оболочка MOD-028 подняла точку корабля на 3 м
+	# при прежнем зазоре киля, #2187 → поток А): выше верха рифа + SHIP_RISE киль далеко — не задевает.
+	w.ship.pos = Vector3(gr.p.x, gr.top + EcoGrot.SHIP_RISE + 0.5, gr.p.z)
 	w.run(2.0)
 	eq(_notes(w, "grot", "shy").size(), 0, "над рифом — не задевает")
+	w.ship.pos = Vector3(gr.p.x, gr.top + EcoGrot.SHIP_RISE - 0.5, gr.p.z)
+	w.run(2.0)
+	eq(_notes(w, "grot", "shy").size(), 1, "ниже порога — испуг")
 	w.ship.pos = Vector3(gr.p.x + 5.0, gr.body_y, gr.p.z)
 	w.run(15.0)
-	eq(_notes(w, "grot", "shy").size(), 1, "раз — и 25 с перезарядки")
+	eq(_notes(w, "grot", "shy").size(), 1, "перезарядка 25 с")
 	w.run(12.0)
 	eq(_notes(w, "grot", "shy").size(), 2, "через 25 с — снова")
 

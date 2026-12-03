@@ -1,36 +1,51 @@
 extends TestCase
-## Корпус снаружи по ART-001 (порт тестов pogrujenie HullPlanTests): детали, отсеки внутри, стекло, окна, двигатели.
+## Логическая оболочка корпуса под модель MOD-028 (#2109, этап 2): 4 детали покрывают габарит модели 10 × 9 × 28 м
+## (сечения — замер зонда по треугольникам GLB, комментарий этапа 1 в #2109). Процедурные детали ART-001
+## (двигатели, рули, манипулятор, стёкла-пластины) сняты: у v3 движители — внутренние каналы, манипуляторы модели
+## упрятаны под нос (внутри оболочки). Проверка «отсеки внутри корпуса» убрана до этапа 3: интерьер (z до 24)
+## выходит за оболочку модели и переедет к её портам в этапе 3.
 
 
 func _of(piece: int) -> Array:
 	return HullPlan.parts().filter(func(p: HullPlan.Part) -> bool: return p.piece == piece)
 
 
-func test_28_parts_by_artist_table() -> void:
-	eq(HullPlan.parts().size(), 28, "28 деталей")
-	var expect := {
-		HullPlan.Piece.BODY: 1, HullPlan.Piece.NOSE: 1, HullPlan.Piece.STERN: 1, HullPlan.Piece.GLASS: 1,
-		HullPlan.Piece.LAB_WINDOW: 4, HullPlan.Piece.SHROUD: 2, HullPlan.Piece.ROTOR: 2, HullPlan.Piece.MOUNT: 2,
-		HullPlan.Piece.RUDDER: 2, HullPlan.Piece.STABILIZER: 2, HullPlan.Piece.SEARCHLIGHT: 2,
-		HullPlan.Piece.MANIPULATOR: 5, HullPlan.Piece.AIRLOCK: 1, HullPlan.Piece.COVER: 2,
-	}
-	for k in expect:
-		eq(_of(k).size(), expect[k], "деталей вида %d" % k)
+func test_shell_of_four_parts() -> void:
+	eq(HullPlan.parts().size(), 5, "5 деталей оболочки")
+	eq(_of(HullPlan.Piece.BODY).size(), 2, "корпус и рельс борта")
+	eq(_of(HullPlan.Piece.NOSE).size(), 1, "нос")
+	eq(_of(HullPlan.Piece.STERN).size(), 2, "корма и её срез")
 
 
-func test_rooms_entirely_inside_hull() -> void:
-	var n := 0
-	var all: Array = BridgePlan.parts() + ShipLayout.parts()
-	for b in all:
-		for c in b.corners():
-			# снаружи у отсеков только оболочка мостика за окном — рама окна стоит на срезе носа, ей допуск
-			if not ok(HullPlan.inside(c), "%s: угол %s торчит из корпуса" % [b.name, str(c)]):
-				return
-			n += 1
-	ok(n > 300, "проверено углов: %d" % n)
-	ok(not HullPlan.inside(Vector3(0, 1.6, -8)), "перед стеклом вода")
-	ok(not HullPlan.inside(Vector3(7.5, 1.6, 10)), "за бортом вода")
-	ok(not HullPlan.inside(Vector3(0, 1.6, 29.5)), "за кормой вода")
+## Оболочка покрывает сечения модели (z, полуось x, верх, низ — из замера этапа 1): точки в 1,5 % от границы
+## внутри; с запасом 0,25 м снаружи — вне (стыки деталей не проверяю: там покрывает соседняя).
+func test_covers_model_sections() -> void:
+	var secs := [
+		[-13.0, 3.34, 2.77, -1.21], [-11.0, 4.49, 3.92, -4.49], [-6.0, 4.72, 4.50, -4.49],
+		[2.0, 4.68, 4.11, -4.28], [7.0, 4.60, 3.53, -4.50], [12.0, 1.90, 2.91, -2.85], [13.5, 1.90, 2.10, -2.13],
+	]
+	for s: Array in secs:
+		var z: float = s[0]
+		ok(HullPlan.inside(Vector3(s[1] * 0.985, 0.0, z)), "борт x %.2f при z %.1f внутри" % [s[1], z])
+		ok(HullPlan.inside(Vector3(-s[1] * 0.985, 0.0, z)), "левый борт при z %.1f внутри" % z)
+		ok(HullPlan.inside(Vector3(0.0, s[2] * 0.985, z)), "верх %.2f при z %.1f внутри" % [s[2], z])
+		ok(HullPlan.inside(Vector3(0.0, s[3] * 0.985, z)), "низ %.2f при z %.1f внутри" % [s[3], z])
+
+
+func test_shell_tight_to_model() -> void:
+	ok(HullPlan.inside(Vector3(0, 0, -14.0)), "кончик носа внутри")
+	ok(not HullPlan.inside(Vector3(0, 0, -14.35)), "за носом вода")
+	ok(HullPlan.inside(Vector3(0, 0, 13.8)), "срез кормы внутри")
+	ok(not HullPlan.inside(Vector3(0, 0, 14.05)), "за кормой вода")
+	ok(HullPlan.inside(Vector3(0, -4.5, -2)), "киль внутри")
+	ok(not HullPlan.inside(Vector3(0, -4.7, -2)), "под килем вода")
+	ok(HullPlan.inside(Vector3(0, 4.5, -2)), "верх корпуса внутри")
+	ok(not HullPlan.inside(Vector3(0, 4.7, -2)), "над корпусом вода")
+	ok(HullPlan.inside(Vector3(4.7, 0, -2)), "борт внутри")
+	ok(not HullPlan.inside(Vector3(4.85, 2.0, -2)), "над рельсом — вода")
+	ok(HullPlan.inside(Vector3(5.0, 1.0, -2)), "рельс борта внутри")
+	ok(not HullPlan.inside(Vector3(5.15, 0, -2)), "за бортом вода")
+	ok(HullPlan.inside(Vector3(0, 0, -13.0)), "точка у стекла носа — в оболочке")
 
 
 func test_rotate_unrotate() -> void:
@@ -41,34 +56,8 @@ func test_rotate_unrotate() -> void:
 			ok(p.unrotate(r).distance_to(v) < 1e-5, "%s: обратный поворот" % p.name)
 	# (90, 0, 0): ось y формы — вдоль +Z корабля
 	var body: HullPlan.Part = _of(HullPlan.Piece.BODY)[0]
-	ok(body.rotate(Vector3.UP).distance_to(Vector3(0, 0, 1)) < 1e-5, "капсула корпуса лежит вдоль корабля")
+	ok(body.rotate(Vector3.UP).distance_to(Vector3(0, 0, 1)) < 1e-5, "цилиндр корпуса лежит вдоль корабля")
 	ok(body.xform().basis.y.normalized().distance_to(Vector3(0, 0, 1)) < 1e-5, "xform поворачивает так же")
-
-
-func test_glass_in_front_of_bridge_window() -> void:
-	var g: HullPlan.Part = _of(HullPlan.Piece.GLASS)[0]
-	ok(g.pos.z < -6.1, "стекло перед носовой стеной мостика")
-	near(g.pos.z, HullPlan.NOSE_CUT, 0.05, "на срезе носа")
-	ok(g.size.x / 2 >= BridgePlan.WINDOW_HALF, "стекло не уже окна")
-	ok(g.pos.y - g.size.y / 2 <= BridgePlan.WINDOW_BOTTOM and g.pos.y + g.size.y / 2 >= BridgePlan.WINDOW_TOP, "по высоте окна")
-	ok(g.rotate(Vector3.BACK).z < -0.99, "лицом вперёд")
-
-
-func test_lab_windows_on_sides() -> void:
-	for p in _of(HullPlan.Piece.LAB_WINDOW):
-		ok(p.pos.z - p.size.x / 2 > 8 and p.pos.z + p.size.x / 2 < 14, "у лаборатории")
-		var s := signf(p.pos.x)
-		ok(HullPlan.inside(p.pos - Vector3(s * 0.1, 0, 0)), "лежит на борту")
-		ok(not HullPlan.inside(p.pos + Vector3(s * 0.05, 0, 0)), "и смотрит в воду")
-		near(p.rotate(Vector3.BACK).x, s, 1e-4, "лицом наружу")
-
-
-func test_engines_behind_stern() -> void:
-	for s in _of(HullPlan.Piece.SHROUD):
-		ok(s.pos.z - s.size.y > 24.2, "кожух за кормой трюма")
-		var r: HullPlan.Part = _of(HullPlan.Piece.ROTOR).filter(func(q): return signf(q.pos.x) == signf(s.pos.x))[0]
-		near(r.pos.z, s.pos.z, 1e-4, "ротор в кожухе")
-		ok(r.size.x / 2 < s.size.x * 0.42, "лопасти не задевают кожух")
 
 
 func test_symmetric() -> void:
@@ -81,9 +70,9 @@ func test_symmetric() -> void:
 
 func test_inside_world_follows_ship() -> void:
 	var ship := Vector3(100, -30, 50)
-	ok(HullPlan.inside_world(ship + Vector3(0, 1.6, 10), ship, 0.0), "кормовая часть по курсу 0")
-	ok(not HullPlan.inside_world(ship + Vector3(0, 1.6, 20), ship, PI / 2), "повернули влево на 90° — там уже вода")
-	ok(HullPlan.inside_world(ship + Vector3(20, 1.6, 0), ship, PI / 2), "а корма теперь на востоке")
+	ok(HullPlan.inside_world(ship + Vector3(0, 0, 5), ship, 0.0), "кормовая часть по курсу 0")
+	ok(not HullPlan.inside_world(ship + Vector3(0, 0, 20), ship, PI / 2), "повернули влево на 90° — там уже вода")
+	ok(HullPlan.inside_world(ship + Vector3(12, 0, 0), ship, PI / 2), "а корма теперь на востоке")
 
 
 func test_palette() -> void:

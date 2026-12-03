@@ -73,7 +73,7 @@ func test_scene_ping_at_holotable() -> void:
 	main.eco = fake
 	main.add_child(fake)
 	main.walker.x = 0.0
-	main.walker.z = 0.2
+	main.walker.z = BridgeProps.TABLE_Z + 1.4   # у голостола с кормы (#2109: переезд к стеклу)
 	main.step(0.1)
 	eq(main.overlay.action_label, "Сонар", "у голостола — кнопка «Сонар»")
 	var r := main.overlay.router

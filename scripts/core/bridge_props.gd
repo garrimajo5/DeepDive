@@ -10,9 +10,10 @@ const TABLE := "golostol-korpus"
 const CONSOLE := "pult-pilota"
 const SCREENS := "pult-ekrany"
 
-## Штурвал: центр колеса и наклон к пилоту (градусы вокруг x), чтобы из кресла был виден обод.
+## Штурвал: центр колеса и наклон к пилоту (градусы вокруг x), чтобы из кресла был виден обод. Место колеса — за
+## креслом (0,4 м перед сиденьем пилота; переезд к стеклу MOD-028, #2109 — прежние −5,25 оставляли колесо в коридоре).
 const WHEEL_Y := 0.95
-const WHEEL_Z := -5.25
+const WHEEL_Z := Deck.SEAT_Z - 0.4
 const WHEEL_TILT := -20.0
 ## Колесо поворачивается вслед за штурвалом: градусов на единицу поворота (Helm.Ship.turn −1…1).
 const WHEEL_TURN_DEG := 80.0
@@ -32,7 +33,7 @@ const STAND_SCALE_Y := WHEEL_Y / SHAFT_Y
 const STAND_Z := WHEEL_Z - WHEEL_HALF_DEPTH - SHAFT_FRONT
 
 const CHAIR_Z := Deck.CHAIR_Z
-const TABLE_Z := -1.2
+const TABLE_Z := -9.1
 
 ## Пульт MOD-004: 2,5 × 1,42 × 0,65 м вплотную к носовой стене. Окно в игре начинается с 0,8 м, поэтому пульт ниже
 ## концепта (×0,74), а по глубине ужат (×0,75), чтобы не задевать колесо; стойка штурвала — в проёме между тумбами.
@@ -129,8 +130,8 @@ const HATCH_FRAME := "lyuk-rama"
 const HATCH_DOOR := "lyuk-stvorka"
 const HATCH_WHEEL := "lyuk-koleso"
 
-## Пульт энергии на левом борту и сканер на правом — между рёбрами бортов z −2,75 и −1,25 (пульт шириной 1,2 м).
-const SIDE_Z := -2.0
+## Пульт энергии на левом борту и сканер на правом — между рёбрами бортов z −10,65 и −9,15 (пульт шириной 1,2 м).
+const SIDE_Z := -9.9
 const WALL_X := 4.9
 ## Пульт энергии: модель лицом в −Z, задняя плоскость z = 0; поворот −90° — лицом в отсек (+X). 1,2 × 1,6 × 0,4 м.
 const ENERGY_POS := Vector3(-WALL_X, 0.0, SIDE_Z)
@@ -155,7 +156,7 @@ const SCANNER_DEPTH := 0.45
 const SCANNER_SCREEN := Vector3(-0.39, 1.06, 0.0)
 const SCANNER_SCREEN_SIZE := Vector2(0.74, 1.32)
 ## Люк в кормовой переборке: рама лицом в мостик (−Z), проём 1,4 × 2,1 м; створка за рамой, колесо на створке.
-const HATCH_POS := Vector3(0.0, 0.0, 2.0)
+const HATCH_POS := Vector3(0.0, 0.0, BridgePlan.STERN)
 const HATCH_DOOR_OFFSET := Vector3(0.0, -0.10, 0.14)
 const HATCH_WHEEL_OFFSET := Vector3(0.0, 1.15, -0.10)
 

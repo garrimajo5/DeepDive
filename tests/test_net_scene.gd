@@ -231,9 +231,9 @@ func _picks_route_and_gets_vote() -> void:   # кнопка гостя у пос
 func _pings_sonar_for_all() -> void:   # кнопка гостя у голостола — импульс хоста, кадр везёт его гостю
 	ok(_pump(func() -> bool: return main.crew.size() == 2), "гость на палубе")
 	var m: Crew.Member = main.crew[1]
-	m.place(-1.3, -1.6, 0.0)
+	m.place(-1.3, BridgeProps.TABLE_Z - 0.4, 0.0)   # у голостола у стекла (#2109: переезд)
 	m.walker.x = -1.3
-	m.walker.z = -1.6
+	m.walker.z = BridgeProps.TABLE_Z - 0.4
 	main.time = 50.0
 	var n := main.sonar.count
 	var pad := Crew.Pad.new()

@@ -40,6 +40,9 @@ extends RefCounted
 ##                                                     над люком — только в соло: товарищей сначала gone, #1361)
 ##   {"do": "hull", "pct": 30}                       — прочность корпуса, % (следы повреждений ART-049 снаружи)
 ##   {"do": "charge", "units": 100}                  — заряд корабля, ед. (разряд по шагам не зависит от длины прогона)
+##   {"do": "zap"}                                   — разряд по корпусу (10a: дуга у окна живёт 0,22 с, нажатие с переходом не успевает, #2109)
+##   {"do": "song", "on": false}                    — песни ледокрылов приглушены постановкой (37a: окно кадра створки
+##                                                     не перекрывает строка песни, #2109); без "on" или true — снова вкл
 ##   {"do": "pred", "n": 0, "bush": 0}             — серпохвост n проходит мимо куста огнецвета bush (EcoCoral.BASES)
 ##                                                     поперёк взгляда с корабля, в 2 м над вершиной, по PRED_SPAN м
 ##                                                     в обе стороны (#1401: гаснут кончики #1339, прячется ряд каменщиков #1337);
@@ -103,9 +106,9 @@ extends RefCounted
 ##   {"do": "log", "note": "после хода"}             — записать состояние игры в лог
 ##   {"do": "quit"}                                  — закрыть игру
 ## advance(dt) возвращает команды для сцены: ["begin", id, what, dir], ["move", id, delta], ["end", id],
-## ["shot", name[, вырез [x, y, w, h, k]]], ["goto", x, z, yaw°[, pitch°]], ["lean", pitch°|null, yaw°|null], ["ship", x, y, z[, yaw°]], ["floor"], ["outside", on, at, lamp], ["fly", on, y, pitch°], ["hot", heat], ["sample", n], ["breach", n (−1 — закрыть)], ["mate", x, z, yaw°, role, look, seated[, walk x, walk y, s]], ["silt", on], ["drain", s], ["hull", pct], ["charge", units], ["ping"], ["pred", n, bush, away], ["zamer", n, side], ["jerk", n, s, lite], ["dome", t], ["route"], ["act"], ["mate_hold", on], ["gone"], ["save", on], ["wreck"], ["back"], ["tutorial", on, шаг 1…7], ["brief", on], ["cards", on], ["nests"], ["voice", role, text, fake, ask, silent], ["slow"], ["hud", on], ["luch_ten", on], ["play", n], ["log", note], ["quit"], ["done"]. Сцена переводит what в точку экрана по раскладке.
+## ["shot", name[, вырез [x, y, w, h, k]]], ["goto", x, z, yaw°[, pitch°]], ["lean", pitch°|null, yaw°|null], ["ship", x, y, z[, yaw°]], ["floor"], ["outside", on, at, lamp], ["fly", on, y, pitch°], ["hot", heat], ["sample", n], ["breach", n (−1 — закрыть)], ["mate", x, z, yaw°, role, look, seated[, walk x, walk y, s]], ["silt", on], ["drain", s], ["hull", pct], ["charge", units], ["ping"], ["zap"], ["song", on], ["pred", n, bush, away], ["zamer", n, side], ["jerk", n, s, lite], ["dome", t], ["route"], ["act"], ["mate_hold", on], ["gone"], ["save", on], ["wreck"], ["back"], ["tutorial", on, шаг 1…7], ["brief", on], ["cards", on], ["nests"], ["voice", role, text, fake, ask, silent], ["slow"], ["hud", on], ["luch_ten", on], ["play", n], ["log", note], ["quit"], ["done"]. Сцена переводит what в точку экрана по раскладке.
 
-const KINDS := ["wait", "shot", "press", "hold", "swipe", "goto", "lean", "hot", "sample", "breach", "mate", "act", "mate_hold", "silt", "drain", "hull", "charge", "ping", "pred", "zamer", "jerk", "dome", "ship", "floor", "outside", "fly", "route", "gone", "save", "wreck", "back", "tutorial", "brief", "cards", "nests", "voice", "slow", "hud", "luch_ten", "play", "log", "quit"]
+const KINDS := ["wait", "shot", "press", "hold", "swipe", "goto", "lean", "hot", "sample", "breach", "mate", "act", "mate_hold", "silt", "drain", "hull", "charge", "ping", "zap", "song", "pred", "zamer", "jerk", "dome", "ship", "floor", "outside", "fly", "route", "gone", "save", "wreck", "back", "tutorial", "brief", "cards", "nests", "voice", "slow", "hud", "luch_ten", "play", "log", "quit"]
 const BUTTONS := ["action", "up", "down", "light", "pad", "dive", "resume", "map", "map_back", "hint_map", "new", "exit", "yes", "no", "crew", "journal", "settings", "graphics", "g0", "g1", "g2", "fps", "golos", "zvuk", "s0", "v_hold", "v_voice", "v_hear", "v_mic", "lite_yes", "lite_no", "ask", "brief", "join", "last", "lobby_new", "lobby_addr", "lobby_refresh",
 	"jcell0", "jcell1", "jcell2", "jcell3", "jcell4", "jcell5", "jprev", "jnext", "jclose", "jtab0", "jtab1", "jlore0", "jlore1", "jlore2",
 	"key0", "key1", "key2", "key3", "key4", "key5", "key6", "key7", "key8", "key9", "key.", "keydel"]
@@ -312,6 +315,10 @@ func _begin(st: Dictionary, out: Array) -> void:
 			out.append(["hull", clampf(float(st.get("pct", 100.0)), 0.0, 100.0)])
 		"ping":
 			out.append(["ping"])
+		"zap":   # разряд без нажатия (#2109): дуга у окна живёт 0,22 с (Zap.WINDOW_GONE), press+goto не успевают
+			out.append(["zap"])
+		"song":   # песни ледокрылов приглушены постановкой (#2109, 37a): окно кадра не перекрывает строка песни
+			out.append(["song", bool(st.get("on", true))])
 		"pred":
 			out.append(["pred", int(st.get("n", 0)), int(st.get("bush", 0)), bool(st.get("away", false))])
 		"zamer":

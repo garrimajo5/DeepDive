@@ -553,7 +553,9 @@ func test_ping_scatter_from_pred_or_ship() -> void:
 func test_coins_stay_outside_hull() -> void:
 	var w := _world()
 	var sc := _coins(w).schools[0]
-	w.ship.pos = sc.center + Vector3(0, 3.5, 4)
+	# Низ корпуса на 1,9 м выше центра стайки (геометрия прогона со старым корпусом, киль был −1,6):
+	# с корпусом MOD-028 (киль ниже) прежняя +3,5 закапчивает киль под дно и стайка внутри корпуса.
+	w.ship.pos = sc.center + Vector3(0, 1.9 - EcoHull.box(0.0).position.y, 4)
 	w.run(10.0)
 	for cn in sc.members:
 		if cn.alive:

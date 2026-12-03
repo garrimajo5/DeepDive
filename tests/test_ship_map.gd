@@ -87,19 +87,26 @@ func test_kegl_second_plan() -> void:
 		var ruler_px := int(ShipMap.RULER_PX * kk)
 		ok(door_px >= need, "кегль «Люк закрыт» %d ≥ %d (%s)" % [door_px, need, size])
 		ok(ruler_px >= need, "кегль «5 м» %d ≥ %d (%s)" % [ruler_px, need, size])
-		# Плашки соседних люков: ширина строки + 16·kk ≤ расстояние между центрами − 12·kk.
+		# Плашки соседних люков на одной строке: ширина строки + 16·kk ≤ расстояние между центрами − 12·kk.
+		# На разных строках (разнос по высоте ≥ кегль + 4·kk) горизонтальное сближение не страшно (#2109:
+		# коридор сжат 6 → 3,9 м, люки 0/1 на плане ближе, но подписи под мостиком и под лабораторией).
 		var w := font.get_string_size(ShipMap.DOOR_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, door_px).x + 16.0 * kk
 		for i in ShipLayout.DOOR_Z.size() - 1:
-			var dist := absf(ShipMap.door_label(i + 1, size).x - ShipMap.door_label(i, size).x)
+			var a := ShipMap.door_label(i, size)
+			var b := ShipMap.door_label(i + 1, size)
+			var dy := absf(a.y - b.y)
+			if dy >= float(door_px) + 4.0 * kk:
+				continue
+			var dist := absf(b.x - a.x)
 			ok(w <= dist - 12.0 * kk, "плашки люков %d/%d: %.1f ≤ %.1f (%s)" % [i, i + 1, w, dist - 12.0 * kk, size])
 		# Верх «5 м» не ближе 8·kk к контуру мостика (в панели строка рисуется выше линейки на RULER_PX + 10).
 		var bridge_bottom := (ShipMap.CENTER_Y + Deck.BRIDGE_MAX.x * ShipMap.plan_s(size)) * kk
 		var top5: float = ShipMap.ruler(size)[0].y - (ShipMap.RULER_PX + 10.0) * kk
 		ok(top5 >= bridge_bottom + 8.0 * kk, "верх «5 м»: %.1f ≥ %.1f (%s)" % [top5, bridge_bottom + 8.0 * kk, size])
-		# Низ плашки люка z = 2 (верх + кегль) не ниже верха легенды (центр значка − ICON/2).
-		var at := ShipMap.door_label(ShipLayout.DOOR_Z.find(2.0), size)
+		# Низ самой нижней плашки люка (z = −5,9, под мостиком) не ниже верха легенды (центр значка − ICON/2).
+		var at := ShipMap.door_label(ShipLayout.DOOR_Z.find(-5.9), size)
 		var legend_top := ShipMap.legend_at(0, size).y - ShipMap.ICON * 0.5 * kk
-		ok(at.y + ShipMap.DOOR_PX * kk <= legend_top, "плашка люка z=2: низ %.1f ≤ %.1f (%s)"
+		ok(at.y + ShipMap.DOOR_PX * kk <= legend_top, "плашка люка z=-5,9: низ %.1f ≤ %.1f (%s)"
 			% [at.y + ShipMap.DOOR_PX * kk, legend_top, size])
 
 
@@ -133,7 +140,7 @@ func test_marks_keep_ruler_clear() -> void:
 		near(zone.end.y, ru[0].y + 8.0 * kk, 0.01, "зона: низ — засечки линейки (%s)" % size)
 		var r := ShipMap.MARK * 0.5 * kk
 		# Стенд: точка на нижней кромке мостика под центром линейки — на экране кружок достаёт до зоны.
-		var at := Vector2(Deck.BRIDGE_MIN.x, -3.5)
+		var at := Vector2(Deck.BRIDGE_MIN.x, Deck.BRIDGE_MIN.y + ShipMap.RULER_M * 0.5)
 		ok(ShipMap._covers(ShipMap.to_screen(at.x, at.y, size), zone, r), "стенд: точка накрывает линейку (%s)" % size)
 		var pts := [Vector2(0.0, 10.0), at, at]
 		var ms := ShipMap.marks(pts, ["П", "И", "С"], 0, size)

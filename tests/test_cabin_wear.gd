@@ -21,7 +21,7 @@ func test_gate_by_threshold() -> void:
 	near(CabinWear.gate(0.5, 0.4), 0.0, 1e-6, "до порога — сухо")
 	near(CabinWear.gate(0.5, 0.64), 1.0, 1e-6, "порог + 0,14 — в полную силу")
 	var low := Color(1.0, 1.0, 0.37)
-	var p := Vector3(-4.9, 2.6, -3.0)
+	var p := Vector3(-4.9, 2.6, -10.9)
 	near(CabinWear.amount(p, CabinWear.Face.WALL, low, CabinWear.target(70.0)), 0.0, 1e-6, "при 70 % сухо")
 	ok(CabinWear.amount(p, CabinWear.Face.WALL, low, CabinWear.target(15.0)) > 0.9, "при 15 % потёк на стене")
 
@@ -31,18 +31,18 @@ func test_clean_posts_window_and_rooms() -> void:
 	var l := 1.0
 	for q: Vector2 in CabinWear.POSTS:
 		near(CabinWear.amount(Vector3(q.x, 2.6, q.y), CabinWear.Face.WALL, d, l), 0.0, 1e-6, "у поста (%.1f; %.1f) сухо" % [q.x, q.y])
-	near(CabinWear.amount(Vector3(-4.9, 2.6, -5.75), CabinWear.Face.WALL, d, l), 0.0, 1e-6, "рамка носового окна чистая")
-	near(CabinWear.amount(Vector3(-1.5, 2.6, 8.0), CabinWear.Face.WALL, d, l), 0.0, 1e-6, "коридор и лаборатория — без износа")
-	near(CabinWear.amount(Vector3(-2.9, 2.6, 22.0), CabinWear.Face.WALL, d, l), 0.0, 1e-6, "трюм — без износа")
-	ok(CabinWear.amount(Vector3(-2.9, 2.6, 15.0), CabinWear.Face.WALL, d, l) > 0.9, "машинное — потёк")
+	near(CabinWear.amount(Vector3(-4.9, 2.6, -13.65), CabinWear.Face.WALL, d, l), 0.0, 1e-6, "рамка носового окна чистая")
+	near(CabinWear.amount(Vector3(-1.5, 2.6, 1.0), CabinWear.Face.WALL, d, l), 0.0, 1e-6, "коридор и лаборатория — без износа")
+	near(CabinWear.amount(Vector3(-2.9, 2.6, 12.0), CabinWear.Face.WALL, d, l), 0.0, 1e-6, "трюм — без износа")
+	ok(CabinWear.amount(Vector3(-2.9, 2.6, 5.0), CabinWear.Face.WALL, d, l) > 0.9, "машинное — потёк")
 
 
 func test_floor_wet_by_walls_only() -> void:
 	var d := Color(1.0, 1.0, 0.37)
-	ok(CabinWear.amount(Vector3(-4.8, 0.0, -3.4), CabinWear.Face.FLOOR, d, 1.0) > 0.9, "у борта мостика мокро")
-	near(CabinWear.amount(Vector3(-1.5, 0.0, -3.4), CabinWear.Face.FLOOR, d, 1.0), 0.0, 1e-6, "проход сухой")
-	near(CabinWear.amount(Vector3(-4.9, 0.6, -3.0), CabinWear.Face.WALL, d, 1.0), 0.0, 1e-6, "потёки гаснут к низу стены")
-	near(CabinWear.amount(Vector3(-4.8, 2.9, -3.0), CabinWear.Face.CEILING, d, 1.0), 0.6, 1e-3, "потолок у борта — 0,6")
+	ok(CabinWear.amount(Vector3(-4.8, 0.0, -11.3), CabinWear.Face.FLOOR, d, 1.0) > 0.9, "у борта мостика мокро")
+	near(CabinWear.amount(Vector3(-1.5, 0.0, -11.3), CabinWear.Face.FLOOR, d, 1.0), 0.0, 1e-6, "проход сухой")
+	near(CabinWear.amount(Vector3(-4.9, 0.6, -10.9), CabinWear.Face.WALL, d, 1.0), 0.0, 1e-6, "потёки гаснут к низу стены")
+	near(CabinWear.amount(Vector3(-4.8, 2.9, -10.9), CabinWear.Face.CEILING, d, 1.0), 0.6, 1e-3, "потолок у борта — 0,6")
 
 
 func test_mask_is_seamless_data() -> void:

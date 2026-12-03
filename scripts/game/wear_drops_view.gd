@@ -18,7 +18,7 @@ func _init() -> void:
 	cards = CardSwarm.Cards.new(mm)
 	cards.commit(WearDrops.STEAM_AT)
 	# от носа мостика до кормы машинного, борт к борту, пол — потолок
-	mm.custom_aabb = AABB(Vector3(-4.9, 0.0, -4.9), Vector3(9.8, 3.4, 24.0))
+	mm.custom_aabb = AABB(Vector3(-4.9, 0.0, -13.9), Vector3(9.8, 3.4, 28.1))
 	visible = false
 
 

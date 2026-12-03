@@ -7,7 +7,7 @@ extends RefCounted
 ## Вход — «Схема корабля» в паузе / меню забега ART-037 (`Pause`), «Назад» и системная «Назад» возвращают туда.
 ## Здесь — состояние и раскладка без узлов; рисует `scripts/game/ship_map_panel.gd` (`main.ship_map_panel`),
 ## шаг — `PauseFlow.map_step`. Раскладка — в пикселях макета высотой 1080 на всю ширину экрана: масштаб H/1080,
-## ширина макета W·1080/H. Нос влево, правый борт (+X) вверх: X = X0 + (z + 6)·s, Y = 520 − x·s.
+## ширина макета W·1080/H. Нос влево, правый борт (+X) вверх: X = X0 + (z + 13,9)·s, Y = 520 − x·s.
 
 const REF_H := 1080.0
 const TITLE := "Схема корабля"
@@ -26,7 +26,7 @@ const NAMES_TOP := 220.0             ## верх глифов названий �
 const NAMES_PX := 30.0
 const NAMES: Array[String] = ["Мостик", "Коридор", "Лаборатория", "Машинное", "Трюм"]
 const CENTER_Y := 520.0
-const PLAN_M := 30.0                 ## длина плана, м: z −6…24
+const PLAN_M := 30.0                 ## длина плана, м: z −13,9…16,1 (оболочка MOD-028, #2109)
 const SIDE := 720.0                  ## поля по бокам вместе: s = min(50, (W − 720)/30)
 const MAX_S := 50.0
 const EDGE := 3.0                    ## контур отсека, px
@@ -136,7 +136,7 @@ static func plan_x0(size: Vector2) -> float:
 ## Точка корабля (x — к правому борту, z — к корме) на экране.
 static func to_screen(x: float, z: float, size: Vector2) -> Vector2:
 	var s := plan_s(size)
-	return Vector2(plan_x0(size) + (z + 6.0) * s, CENTER_Y - x * s) * k(size)
+	return Vector2(plan_x0(size) + (z - Deck.BRIDGE_MIN.y) * s, CENTER_Y - x * s) * k(size)
 
 
 ## Точка макета на экране.

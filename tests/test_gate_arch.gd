@@ -120,9 +120,11 @@ func test_ship_through_passage_not_through_pillar() -> void:
 
 func test_turn_does_not_swing_stern_into_pillar() -> void:
 	# #1847: корабль за аркой, бортом к ней (нос к −X, корма у правой опоры); разворот заводил корму в опору.
+	# Поза калибрована под оболочку MOD-028 (#2109, этап 2): корма 8,41 м от центра (была 29) — корабль ближе
+	# к арке (z −16): вдоль неё свободно (запас 2,5 м до расширенного блока), контакт кормой — с доворота ≈ 0,30 рад.
 	var ship := Helm.Ship.new()
 	ship.solid = GateArch.hits   # без дна: проверяем только твёрдое арки
-	ship.pos = _c(30.0, GateArch.floor_y() + 12.0, -20.0)
+	ship.pos = _c(30.0, GateArch.floor_y() + 12.0, -16.0)
 	ship.yaw = PI / 2.0
 	ok(not GateArch.hits(ship.pos, ship.yaw), "постановка: вдоль арки свободно")
 	ok(GateArch.hits(ship.pos, ship.yaw - 0.5), "постановка: довернуть на 0,5 рад — корма в опоре")

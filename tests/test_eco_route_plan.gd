@@ -6,8 +6,9 @@ const Plan := preload("res://tools/route_plan.gd")
 
 
 func test_hull_matches_hull_plan() -> void:
-	near(Plan.HULL_BACK - Plan.HULL_FRONT, 34.2, 0.05, "длина корпуса от носового среза до кормы")
-	near(Plan.HULL_HALF_W * 2.0, HullPlan.NOSE_W, 1e-4, "ширина — носовая оболочка")
+	near(Plan.HULL_BACK - Plan.HULL_FRONT, HullPlan.MODEL_STERN - HullPlan.MODEL_NOSE, 0.05,
+		"длина корпуса от носового среза до кормы (у MOD-028 — 28 м)")
+	near(Plan.HULL_HALF_W * 2.0, HullPlan.RAIL_W, 1e-4, "ширина — рельс борта, самое широкое у MOD-028 (была носовая оболочка)")
 	ok(Plan.HULL_LOW < 0.0 and Plan.HULL_TOP > 0.0, "днище ниже точки хода, верх выше")
 
 
