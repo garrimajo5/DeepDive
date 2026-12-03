@@ -176,13 +176,13 @@ func test_scene_water_slows_walker() -> void:
 	main.open_breach(1)
 	main.breach.water = 0.3
 	main.walker.x = 0.0
-	main.walker.z = 3.5
+	main.walker.z = -3.9
 	main.walker.yaw = PI   # лицом к корме
 	var r := main.overlay.router
 	r.begin(2, r.layout.pad.c + Vector2(0, -r.layout.pad.r * 0.9))
 	main.step(0.5)
 	r.end(2)
-	near(main.walker.z - 3.5, Deck.Walker.SPEED * Breach.SLOW * 0.5, 0.05, "по щиколотку шаг медленнее")
+	near(main.walker.z + 3.9, Deck.Walker.SPEED * Breach.SLOW * 0.5, 0.05, "по щиколотку шаг медленнее")
 	main.queue_free()
 	await frames(1)
 

@@ -16,10 +16,13 @@ const PER_VENT := 36                  ## живых на выпуск
 const PER_VENT_LITE := 12
 const Q_MIN := 0.04                   ## тяга меньше — рождения нет, живые доживают
 
-## Выходы струи в осях корабля (`HullPlan`): задний срез кожуха, при реверсе — передний.
-const EXIT_Z := HullPlan.ENGINE_Z + HullPlan.SHROUD_L / 2.0 + 0.15      ## 27,75
-const FRONT_Z := HullPlan.ENGINE_Z - HullPlan.SHROUD_L / 2.0 - 0.15     ## 25,25
-const VENTS := [Vector3(-0.9, 4.79, 15.5), Vector3(0.9, 4.79, 19.0)]   ## сервисные крышки
+## Выходы струи в осях корабля (`HullPlan`): у MOD-028 движители — внутренние каналы (#2109, этап 2): срез каналов
+## на корме у киля, при реверсе — сопла в носу.
+const EXIT_Z := HullPlan.MODEL_STERN + 0.15                 ## 14,06
+const FRONT_Z := HullPlan.MODEL_NOSE - 0.15                 ## −14,24
+const EXIT_X := 1.6                                         ## выходы каналов по бортам от киля
+const EXIT_Y := -2.0
+const VENTS := [Vector3(-0.9, 4.6, 8.0), Vector3(0.9, 4.6, 11.0)]   ## продувка — на верху корпуса модели (4,5)
 
 const LIFE := Vector2(2.5, 3.8)       ## жизнь пузыря струи, с
 const LIFE_LITE := 2.5
@@ -205,7 +208,7 @@ func _spawn_rotor(side: int, ship: Transform3D, ship_vel: Vector3, spin: float, 
 	var b := Bubble.new()
 	var sx := -1.0 if side == Src.LEFT else 1.0
 	var back := spin >= 0.0                    # вперёд — струя назад (+Z корабля), реверс — вперёд
-	var local := Vector3(sx * HullPlan.ENGINE_X, HullPlan.ENGINE_Y, EXIT_Z if back else FRONT_Z)
+	var local := Vector3(sx * EXIT_X, EXIT_Y, EXIT_Z if back else FRONT_Z)
 	var a := rng.randf() * TAU
 	var off := Vector3(cos(a), sin(a), 0.0)    # поперёк струи — в плоскости XY корабля
 	var r := rng.randf() * R0

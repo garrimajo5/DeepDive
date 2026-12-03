@@ -67,7 +67,8 @@ func test_closed_lock_no_events() -> void:
 func test_lamp_and_color() -> void:
 	var l: Array = LockWater.lamp()
 	near((l[0] as Vector3).y, 2.98, 1e-6, "полоса плафона на потолке трюма")
-	near((l[0] as Vector3).z, 21.75, 1e-6, "по середине трюма")
+	var cargo: Array = ShipLayout.ROOMS[ShipLayout.Room.CARGO]   # середина трюма — за живой раскладкой (#2109)
+	near((l[0] as Vector3).z, (float(cargo[0]) + float(cargo[1])) * 0.5, 1e-6, "по середине трюма")
 	var c := LockWater.color(20.0)
 	var f := Seabed.Water.fog_color(20.0)
 	near(c.b, f.b * 0.65, 1e-6, "цвет — туман × 0,65")

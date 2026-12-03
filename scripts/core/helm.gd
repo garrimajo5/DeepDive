@@ -59,18 +59,18 @@ class Ship:
 	const DEEP := -310.0       ## ниже не уходим — дно склона за восточным краем (`Seabed.Slope.BOTTOM`, #822)
 	const EDGE := 300.0        ## край отмели; на восток дальше — только в проход и котловину склона (`east_ok`)
 	const EAST_END := 640.0    ## и не дальше этого x — у восточной стены котловины
-	const CLEARANCE := 3.0     ## над ровным дном (самая низкая точка днища — на CLEARANCE + `bottom()` выше грунта)
-	## Днище по всему корпусу (#1481): точки `foot()` под носом, кормой, бортами и кожухами держатся над грунтом
+	const CLEARANCE := 6.0     ## над ровным дном (самая низкая точка днища — на CLEARANCE + `bottom()` выше грунта: киль оболочки MOD-028 на −4,6, зазор киля 1,4 м, как у прежнего корпуса)
+	## Днище по всему корпусу (#1481): точки `foot()` под носом, кормой и бортами держатся над грунтом
 	## с тем же зазором, что днище под центром. Не только центр — иначе на склоне корма уходит в грунт.
-	const FOOT_X: Array[float] = [-6.0, 0.0, 6.0]
-	const FOOT_Z0 := -9.0      ## от носа (срез носа — `HullPlan.NOSE_CUT`, линза ниже)
-	const FOOT_Z1 := 29.0      ## до кормы (`HullPlan.STERN_END`)
+	const FOOT_X: Array[float] = [-4.0, 0.0, 4.0]
+	const FOOT_Z0 := -14.0     ## от носа (модель MOD-028 — от −14,09)
+	const FOOT_Z1 := 13.9      ## до кормы (`HullPlan.STERN_END`)
 	const FOOT_DZ := 2.5
 	## Стена: днище за шаг поднялось бы больше, чем пускает уклон GRADE (плюс STEP) на сдвиг дальней точки корпуса, —
 	## корабль не вспрыгивает на скалу, а стоит или скользит вдоль, как у края отмели.
 	const STEP := 0.5
 	const GRADE := 1.5
-	const REACH := 21.0        ## дальняя точка корпуса от центра, м (сдвиг при повороте — dyaw · REACH)
+	const REACH := 14.5        ## дальняя точка корпуса от центра, м (сдвиг при повороте — dyaw · REACH)
 	const RUB_GAP := 0.15      ## м над нижним пределом — ещё трёмся о дно (rub)
 	const START := Vector3(0.0, -30.0, 95.0)  ## место 00 `LayerMap` на 30 м (#827)
 
@@ -150,8 +150,8 @@ class Ship:
 	## точками (#1481) — `_nb[4·i]` и `_nb[4·i + 1]` по z, `_nb[4·i + 2]` и `_nb[4·i + 3]` по x.
 	static var _nb := PackedInt32Array()
 
-	## Точки днища в осях корабля (нос в −Z): x, z и низ корпуса y — по `HullPlan.inside` (корпус, носовая оболочка,
-	## кормовой переход), плюс кожухи двигателей и нижний стабилизатор (их формы `inside` не считает).
+	## Точки днища в осях корабля (нос в −Z): x, z и низ корпуса y — по `HullPlan.inside` (оболочка MOD-028:
+	## корпус, носовая и кормовая оболочки). У v3 движители внутренние, выступов снаружи нет.
 	static func foot() -> Array[Vector3]:
 		if not _foot.is_empty():
 			return _foot
@@ -163,7 +163,7 @@ class Ship:
 		while z <= FOOT_Z1 + 0.01:
 			for ix in FOOT_X.size():
 				var x := FOOT_X[ix]
-				var y := -2.5
+				var y := -5.0   # ниже киля оболочки (−4,6)
 				while y < HullPlan.CENTER_Y + 0.01:
 					if HullPlan.inside(Vector3(x, y, z)):
 						at[Vector2(x, z)] = _foot.size()
@@ -172,18 +172,6 @@ class Ship:
 						break
 					y += 0.05
 			z += FOOT_DZ
-		var low := HullPlan.ENGINE_Y - HullPlan.SHROUD_D * 0.5
-		for sx: float in [-1.0, 1.0]:   # кожух двигателя: три точки по длине
-			var row := PackedInt32Array()
-			for dz: float in [-1.0, 0.0, 1.0]:
-				row.append(_foot.size())
-				_foot.append(Vector3(sx * HullPlan.ENGINE_X, low, HullPlan.ENGINE_Z + dz))
-			rows.append(row)
-		var fin := PackedInt32Array()
-		for zz: float in [24.0, 25.0, 26.0]:   # нижний стабилизатор: центр −0,8, размах 1,2
-			fin.append(_foot.size())
-			_foot.append(Vector3(0.0, -1.4, zz))
-		rows.append(fin)
 		for q in _foot:
 			_bottom = minf(_bottom, q.y)
 		_nb.resize(_foot.size() * 4)
@@ -201,7 +189,7 @@ class Ship:
 				_nb[4 * int(l) + 3] = int(at[key])
 		return _foot
 
-	## Самая низкая точка днища в осях корабля (под носовой оболочкой, ≈ −1,6 м).
+	## Самая низкая точка днища в осях корабля (киль оболочки MOD-028, −4,6 м).
 	static func bottom() -> float:
 		foot()
 		return _bottom

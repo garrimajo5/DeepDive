@@ -116,10 +116,10 @@ func test_scene_world_and_edge() -> void:
 	_tick(2)
 	ok(not spr.visible, "пост за спиной — мировой скрыт")
 	eq(main.tutorial_panel.arrow.size(), 2, "стрелка у края")
-	# шаг энергии: стоим справа на палубе, пульт у левой стены
+	# шаг энергии: стоим справа на палубе, пульт у левой стены у стекла (#2109)
 	main.tutorial.step = 3
 	main.walker.x = 2.0
-	main.walker.z = -2.0
+	main.walker.z = BridgeProps.SIDE_Z
 	main.walker.yaw = 0.0
 	_tick(2)
 	eq(main.tutorial_panel.arrow.size(), 2, "пульт сбоку — стрелка")
@@ -162,7 +162,7 @@ func test_scene_lowered_under_box() -> void:
 	main.walker.x = 0.0
 	main.walker.yaw = 0.0
 	main.walker.pitch = 0.0
-	for z: float in [-3.9, -4.3]:
+	for z: float in [Deck.CHAIR_Z + 0.55, Deck.CHAIR_Z + 0.15]:   # у кресла после переезда (#2109)
 		main.walker.z = z
 		_tick(10)
 		ok(spr.visible, "z %.1f: указатель над постом виден" % z)

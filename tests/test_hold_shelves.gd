@@ -6,9 +6,9 @@ func test_cells_match_tryum_md() -> void:
 	var cells := HoldShelves.cells()
 	eq(cells.size(), HoldShelves.CAPACITY, "24 ячейки")
 	var left := HoldShelves.cell_at(0, 0, 0)
-	ok(left.is_equal_approx(Vector3(-2.215, 0.55, 20.6)), "левый борт, нижний ярус, к носу: %s" % left)
+	ok(left.is_equal_approx(Vector3(-2.215, 0.55, 10.6)), "левый борт, нижний ярус, к носу: %s" % left)
 	var right := HoldShelves.cell_at(1, 2, 0)
-	ok(right.is_equal_approx(Vector3(2.215, 2.05, 23.0)), "правый борт повёрнут: z меняет знак — %s" % right)
+	ok(right.is_equal_approx(Vector3(2.215, 2.05, 13.0)), "правый борт повёрнут: z меняет знак — %s" % right)
 	var seen := {}
 	for c in cells:
 		ok(absf(absf(c.x) - 2.215) < 1e-4, "банка у борта: %s" % c)
@@ -33,11 +33,11 @@ func test_fill_nearest_to_winch_first() -> void:
 
 func test_racks_block_walls_not_aisle() -> void:
 	var lay := ShipLayout.new()
-	ok(not lay.can_stand(-2.0, 21.8), "у левого стеллажа не встать")
-	ok(not lay.can_stand(1.9, 22.5), "у правого — тоже")
-	ok(lay.can_stand(-1.35, 22.6), "проход у лебёдки (сценарий тестера) свободен")
-	ok(lay.can_stand(1.4, 21.0), "проход справа от шлюза свободен")
-	ok(lay.can_stand(1.4, 23.5), "у кормы справа свободно")
+	ok(not lay.can_stand(-2.0, 11.8), "у левого стеллажа не встать")
+	ok(not lay.can_stand(1.9, 12.5), "у правого — тоже")
+	ok(lay.can_stand(-1.35, 12.6), "проход у лебёдки (сценарий тестера) свободен")
+	ok(lay.can_stand(1.4, 11.0), "проход справа от шлюза свободен")
+	ok(lay.can_stand(1.4, 13.5), "у кормы справа свободно")
 
 
 func test_jars_in_scene_follow_cargo() -> void:

@@ -181,7 +181,7 @@ func test_scene_card_at_sonar() -> void:
 	main.tutorial.on = false
 	ok(main.role_card.on, "карточки включены")
 	main.walker.x = 0.0
-	main.walker.z = -2.4
+	main.walker.z = BridgeProps.TABLE_Z - 1.2   # к носу от голостола (#2109: переезд к стеклу)
 	_tick(10)
 	eq(main.role_card.post, "sonar", "у голостола")
 	ok(main.role_card_panel.visible, "карточка на экране")
