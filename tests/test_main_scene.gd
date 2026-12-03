@@ -45,11 +45,11 @@ func test_action_label_at_helm() -> void:
 	await frames(1)
 	eq(main.overlay.action_label, "Штурвал", "у кресла кнопка — штурвал")
 	main.walker.x = 2.0
-	main.walker.z = 0.0
+	main.walker.z = (Deck.BRIDGE_MIN.y + Deck.BRIDGE_MAX.y) * 0.5   # посреди мостика (#2109: переезд)
 	await frames(1)
 	eq(main.overlay.action_label, "", "посреди мостика кнопка пустая")
 	main.walker.x = 0.0
-	main.walker.z = 1.5
+	main.walker.z = ShipLayout.DOOR_Z[0] - 0.5   # у люка мостика (#2109: переезд)
 	await frames(1)
 	eq(main.overlay.action_label, "Люк", "у кормы — люк")
 

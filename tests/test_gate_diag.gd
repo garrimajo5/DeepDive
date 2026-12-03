@@ -143,8 +143,8 @@ func test_scene_scanner_reads_gate() -> void:   # без купольника: �
 	await frames(2)
 	main.helm.pos = OVER
 	main.helm.speed = 0.0
-	main.walker.x = 3.85   # у поста «Сканер»
-	main.walker.z = -2.0
+	main.walker.x = 3.85   # у поста «Сканер» (#2109: переезд к стеклу)
+	main.walker.z = BridgeProps.SIDE_Z
 	main.step(1.0 / 30.0)
 	main.step(1.0 / 30.0)
 	ok(main.gate.active(), "у 07 сканер берёт гнездо: цель %s" % str(main.scanner.target.get("species", "")))

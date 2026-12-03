@@ -354,6 +354,8 @@ func tick(dt: float) -> void:
 				main.ping_sonar()
 			"zap":   # разряд без нажатия: дуга у окна живёт 0,22 с (Zap.WINDOW_GONE), press + переход не успевают (#2109)
 				main.fire_zap()
+			"song":   # песни ледокрылов приглушены постановкой (#2109, 37a): окно кадра не перекрывает строка песни
+				song_mute(main, not bool(c[1]))
 			"pred":   # серпохвост мимо куста огнецвета поперёк взгляда с корабля (#1401)
 				pred_pass(main, c[1], c[2], c[3])
 			"zamer":   # фаза «замер» #1498: хищник у корабля, свет горит (#1498: строки знака в логе тестера не было)
@@ -448,6 +450,15 @@ static func luch_ten(m: Main, on: bool) -> void:
 		return
 	m.searchlight.spot.shadow_enabled = on and int(Graphics.level(m.graphics_level)["shadows"]) > 0
 	m.say("тень прожектора: " + ("по графике" if on else "выкл"))
+
+
+## Постановка (#2109): песни ледокрылов выкл/вкл. Выкл — отсчёт до следующей песни заморожен далеко вперёд, вкл —
+## снова с первой паузы, как после reset (EcoRay.SONG_FIRST). Песня сама не ошибка: с оболочкой MOD-028 фаза мира
+## сдвинулась, и скат пел в окне кадра 37a — его строка перекрывала строку створки.
+static func song_mute(m: Main, off: bool) -> void:
+	if m.eco == null or m.eco.rays == null:
+		return
+	m.eco.rays._song_cd = INF if off else EcoRay.SONG_FIRST
 
 
 ## Графика сейчас одной строкой: уровень `Main.graphics_level` и фактические MSAA, масштаб сцены и тени солнца.

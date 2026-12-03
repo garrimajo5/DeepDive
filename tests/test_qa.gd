@@ -818,6 +818,14 @@ func test_zap_step() -> void:   # 10a (#2109): дуга у окна живёт 0
 	eq(chain.advance(0.1).map(func(c): return c[0]), ["shot", "done"], "снимок — следующим: дуга ещё видна")
 
 
+func test_song_step() -> void:   # 37a (#2109): песни ледокрылов приглушены постановкой на окно кадра створки — шаг song
+	var q := QaScript.parse('[{"do": "song", "on": false}, {"do": "song"}]')
+	eq(q.errors.size(), 0, "шаг song известен")
+	var out := q.advance(0.1)
+	eq(out[0], ["song", false], "песни приглушены постановкой")
+	eq(out[1], ["song", true], "без on — песни снова вкл")
+
+
 func test_hull_step() -> void:   # следы повреждений ART-049 на виде с борта
 	var q := QaScript.parse('[{"do": "hull", "pct": 30}, {"do": "hull", "pct": 140}]')
 	eq(q.errors.size(), 0, "шаг hull известен")

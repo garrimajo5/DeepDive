@@ -217,7 +217,7 @@ func test_scene_card_clear_of_places() -> void:
 	tree.root.add_child(main)
 	await frames(2)
 	main.walker.x = 1.6
-	main.walker.z = -1.2
+	main.walker.z = BridgeProps.TABLE_Z   # точка кадра 09c-route после переезда голостола (#2109)
 	main.walker.yaw = PI / 2.0
 	main.walker.pitch = deg_to_rad(-38.0)
 	for r in range(-1, Run.ROUTES.size()):   # у маршрутов слоя 1 (#829) по пять мест — карточка выше; −1 — цели слоя
@@ -292,7 +292,7 @@ func test_scene_numbers_clear_of_icons() -> void:
 	tree.root.add_child(main)
 	await frames(2)
 	main.walker.x = 1.6
-	main.walker.z = -1.2
+	main.walker.z = BridgeProps.TABLE_Z   # точка кадра 09c-route после переезда голостола (#2109)
 	main.walker.yaw = PI / 2.0
 	main.walker.pitch = deg_to_rad(-38.0)
 	main.run.choose(0)
@@ -328,7 +328,7 @@ func test_scene_far_numbers_readable() -> void:
 	tree.root.add_child(main)
 	await frames(2)
 	main.walker.x = 1.6
-	main.walker.z = -1.2
+	main.walker.z = BridgeProps.TABLE_Z   # точка кадра 09c-route после переезда голостола (#2109)
 	main.walker.yaw = PI / 2.0
 	main.walker.pitch = deg_to_rad(-38.0)
 	main.run.choose(0)
