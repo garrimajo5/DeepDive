@@ -1,0 +1,1353 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Часть 1 из 3: файлов 99
+  ок     test_ambience.test_loops_imported_as_loops
+  ок     test_ambience.test_shelf_covers_depth_until_deep_loop
+  ок     test_ambience.test_scene_plays_on_buses
+  ок     test_android_permissions.test_network_permissions_on
+  ок     test_autosave.test_points_on_map
+  ок     test_autosave.test_enter_once_and_rearm
+  ок     test_autosave.test_scene_autosaves_at_spot
+  ок     test_bridge_screens.test_screens_sit_in_frames
+  ок     test_bridge_screens.test_old_flat_quad_fails
+  ок     test_bridge_screens.test_mesh_faces_pilot
+  ок     test_cabin_gate.test_key_ignores_clock_without_breach
+  ок     test_cabin_gate.test_bridge_cabin_and_screens
+  ок     test_cabin_gate.test_bridge_glints_and_wear
+  ок     test_cabin_gate.test_rooms_cabin_wear_journal
+  ок     test_cabin_gate.test_bridge_sliders_and_hatch
+  ок     test_campaign_death.test_subtitle_by_save
+  ок     test_campaign_death.test_destroyed_hull_not_saved
+  ок     test_campaign_death.test_scene_death_loads_save
+  ок     test_campaign_death.test_scene_death_without_save
+  ок     test_card_swarm.test_setup_builds_swarm
+  ок     test_card_swarm.test_park_one_clear_card
+  ок     test_card_swarm.test_views_share_frame
+  ок     test_card_swarm.test_smooth_matches_smoothstep
+  ок     test_card_swarm.test_cards_one_buffer_and_park_once
+  ок     test_crew_anim.test_skeleton_and_mesh
+  ок     test_crew_anim.test_clips_and_loops
+  ок     test_crew_anim.test_loops_are_seamless
+  ок     test_crew_anim.test_walk_stride
+  ок     test_crew_anim.test_sit_pose
+  ок     test_crew_anim.test_rest_pose_without_clip
+  ок     test_crew_rig.test_rest_index_table
+  ок     test_crew_rig.test_standing_matches_model_rest
+  ок     test_crew_rig.test_bone_lengths_kept
+  ок     test_crew_rig.test_faces_yaw
+  ок     test_crew_rig.test_seated_hands_on_wheel
+  ок     test_crew_rig.test_hands_rest_on_rim_not_inside
+  ок     test_crew_rig.test_pilot_elbows_bent
+  ок     test_crew_rig.test_knees_forward_elbows_back
+  ок     test_crew_rig.test_own_mesh_cut
+  ок     test_crew_rig.test_own_mesh_no_torso
+  ок     test_deck.test_walls_and_table_block
+  ок     test_deck.test_walk_forward_to_nose
+  ок     test_deck.test_slides_along_wall
+  ок     test_deck.test_swipe_right_turns_right
+  ок     test_deck.test_helm_post_near_chair
+  ок     test_deck.test_sit_and_stand_behind_chair
+  ок     test_deck.test_wheel_zero_turned_half
+  ок     test_eco_calm_mid.test_glazun_eyes_never_in_beam
+  ок     test_eco_calm_mid.test_eel_lair_beyond_warning
+  ок     test_eco_calm_mid.test_echo_does_not_listen
+  ок     test_eco_calm_mid.test_pred_starts_beyond_senses
+  ок     test_eco_calm_mid.test_tool_moves_pred_like_reset
+  ок     test_eco_calm_mid.test_tool_chain_done
+  ок     test_eco_calm_mid.test_route_fern_opens_in_beam_before_stop
+  ок     test_eco_calm_mid.test_tool_band_and_goal
+  ок     test_eco_calm_mid.test_home_band_only_own_pred
+  ок     test_eco_coins.test_default_spots_near_start_like_bladders
+  ок     test_eco_coins.test_reset_schools_glazuns_and_coins
+  ок     test_eco_coins.test_coins_graze_over_moss
+  ок     test_eco_coins.test_coins_eat_moss
+  ок     test_eco_coins.test_glazun_grabs_coin_overhead
+  ок     test_eco_coins.test_ambush_line_once_per_episode
+    у границы: до ближайшего глазуна 85.4 м (слух 80, запас 10)
+  ок     test_eco_coins.test_ambush_episode_by_place
+    глазун 0 в (32.13738, -37.53489, 96.20695): от 00 33.0 м; от 01 до ближайшего глазуна 97.7 м (слух 80, запас 10)
+  ок     test_eco_coins.test_unheard_ambush_does_not_extend_episode
+    строка засады в темноте на 11.8 с
+    засада после света: через 7.6 с после прошлой
+  ок     test_eco_coins.test_dark_stay_ambush_line_then_silent_after_light
+  ок     test_eco_coins.test_glazun_lunge_rises_without_snap
+  ок     test_eco_coins.test_glazun_waits_and_ignores_high_coins
+  ок     test_eco_coins.test_eaten_coin_returns_not_over_glazun
+  ок     test_eco_coins.test_ambushes_over_time
+  ок     test_eco_coins.test_eyes_flash_in_beam
+  ок     test_eco_coins.test_ping_scatters_away_from_glazun
+  ок     test_eco_coins.test_ping_message_once_in_30_s_far_ignored
+  ок     test_eco_coins.test_ping_scatter_from_pred_or_ship
+  ок     test_eco_coins.test_coins_stay_outside_hull
+  ок     test_eco_coins.test_targets
+  ок     test_eco_coins.test_sonar_does_not_show_glazun_but_scanner_does
+  ок     test_eco_coins.test_coins_feed_on_bladder_spores
+  ок     test_eco_coins.test_same_seed_same_story
+  ок     test_eco_coins.test_reset_restores
+  ок     test_eco_coins.test_view_two_draws
+  ок     test_eco_coins.test_glazun_one_mesh
+  ок     test_eco_coins.test_glazun_eyes_where_world_sees
+  ок     test_eco_coins.test_meshes_face_outward
+  ок     test_eco_coins.test_coin_faces_its_swim
+  ок     test_eco_coins.test_coin_turns_smoothly
+  ок     test_eco_coins.test_coin_turn_rate_eases
+  ок     test_eco_coins.test_coin_banks_into_turn
+  ок     test_eco_coins.test_coin_holds_course_when_stopped
+  ок     test_eco_coins.test_coin_pitch_limited
+  ок     test_eco_coins.test_coins_turn_smoothly_in_world
+  ок     test_eco_coins.test_eco_view_has_coins
+  ок     test_eco_coins.test_view_lite_draws_two_of_three_per_school
+  ок     test_eco_coins.test_tail_wave_mesh_and_shader
+  ок     test_eco_coins.test_tail_offset_twin
+  ок     test_eco_coins.test_view_new_coin_grows
+  ок     test_eco_coins.test_view_glazun_eyes_ease
+  ок     test_eco_coins.test_view_tail_phase_and_time
+  ок     test_eco_coins.test_view_glazun_breathes_held_in_beam
+  ок     test_eco_coins.test_view_coin_breathes
+  ок     test_eco_cove.test_place_from_layer_map
+  ок     test_eco_cove.test_landmarks_match_layer_map
+  ок     test_eco_cove.test_shelters_off_lanes
+  ок     test_eco_cove.test_world_shelters
+  ок     test_eco_cove.test_no_shoal_home_in_cove
+  ок     test_eco_crown_wait_tool.test_short_run_reports
+  ок     test_eco_crown_wait_tool.test_cause_by_mode_and_goal
+  ок     test_eco_crown_wait_tool.test_prey_key_by_shoal
+  ок     test_eco_dome_anim.test_skeleton_and_mesh
+  ок     test_eco_dome_anim.test_clips_and_loops
+  ок     test_eco_dome_anim.test_loops_seamless_and_petal_from_idle
+  ок     test_eco_dome_anim.test_petal_lift
+  ок     test_eco_dome_anim.test_grip_where_stand_expects
+  ок     test_eco_dome_model.test_one_mesh
+  ок     test_eco_dome_model.test_size_and_pivot
+  ок     test_eco_dome_model.test_graspers_front
+  ок     test_eco_dome_model.test_matte_with_glow_mask
+  ок     test_eco_dome_model.test_no_static_model
+  ок     test_eco_echo.test_lies_outside_cage_between_ribs
+  ок     test_eco_echo.test_without_bones_offset_from_center
+  ок     test_eco_echo.test_on_slope_body_above_floor
+  ок     test_eco_echo.test_reset_restores
+  ок     test_eco_echo.test_ears_turn_to_near_ship_each_separately
+  ок     test_eco_echo.test_ear_turn_speed_limited
+  ок     test_eco_echo.test_ear_starts_and_stops_smoothly
+  ок     test_eco_echo.test_ear_does_not_swing_through_the_back
+  ок     test_eco_echo.test_ear_joint_limits
+  ок     test_eco_echo.test_far_ship_ears_idle
+  ок     test_eco_echo.test_hidden_from_sonar_and_scanner
+  ок     test_eco_echo.test_ping_reveals_for_120s
+  ок     test_eco_echo.test_far_ping_does_not_reveal
+  ок     test_eco_echo.test_reveal_text_uses_scanned_name
+  ок     test_eco_echo.test_fake_call_when_ship_near
+  ок     test_eco_echo.test_fake_answers_old_word_on_later_dive
+  ок     test_eco_echo.test_light_off_sometimes_asks_light
+  ок     test_eco_echo.test_asked_ping_strikes_hull
+  ок     test_eco_echo.test_asked_ping_far_no_strike
+  ок     test_eco_echo.test_unasked_ping_reveals_and_stops_fakes
+  ок     test_eco_echo.test_asked_light_lures_predator
+  ок     test_eco_echo.test_ignored_bait_expires
+  ок     test_eco_echo.test_real_reports_near_bones
+  ок     test_eco_echo.test_voices_repeat_with_seed_and_reset
+  ок     test_eco_echo.test_lines_from_txt002
+  ок     test_eco_echo.test_fake_lines_vary
+  ок     test_eco_echo.test_view_six_draw_calls
+  ок     test_eco_echo.test_view_lite_coarser_body_sac_and_ears
+  ок     test_eco_echo.test_body_breathes_against_sac
+  ок     test_eco_echo.test_revealed_breathes_faster_without_jump
+  ок     test_eco_echo.test_folds_glow_eases_in_and_out
+  ок     test_eco_fern_dust.test_unfurl_shakes_silt_off_leaf_tips
+  ок     test_eco_fern_dust.test_closed_fern_and_far_shoals_make_no_dust
+  ок     test_eco_fern_dust.test_shoal_pecks_mollusks
+  ок     test_eco_fern_dust.test_far_and_lite_make_no_dust
+  ок     test_eco_fern_dust.test_same_world_same_dust
+  ок     test_eco_fern_dust.test_scene_multimesh
+  ок     test_eco_field.test_place_from_layer_map
+  ок     test_eco_field.test_fans_off_lane_and_view
+  ок     test_eco_field.test_world_sparse
+  ок     test_eco_field.test_scene_only_fans_near
+  ок     test_eco_field.test_big_turns_at_belt
+  ок     test_eco_field.test_small_passes_belt
+  ок     test_eco_field.test_belt_only_west
+  ок     test_eco_field.test_big_homes_off_belt
+  ок     test_eco_field.test_rhythm_only_at_08
+  ок     test_eco_field.test_world_sends_rhythm_once_per_ping
+  ок     test_eco_fish_dust.test_alarm_kicks_low_fish
+  ок     test_eco_fish_dust.test_high_fish_no_kick
+  ок     test_eco_fish_dust.test_hide_in_coral_raises_ring
+  ок     test_eco_fish_dust.test_crown_and_high_home_no_ring
+  ок     test_eco_fish_dust.test_far_or_lite_no_dust
+  ок     test_eco_fish_dust.test_same_world_same_dust
+  ок     test_eco_fish_dust.test_new_run_resets
+  ок     test_eco_fish_dust.test_guest_sees_host_alarm
+  ок     test_eco_fish_dust.test_scene_multimesh
+  ок     test_eco_fish_floor.test_no_bounce_uphill_or_dive_downhill
+  ок     test_eco_fish_floor.test_real_floor_alarm_run_home
+  ок     test_eco_fringe.test_strands_hang_from_ice_in_three_groups
+  ок     test_eco_fringe.test_sway_grows_to_tip
+  ок     test_eco_fringe.test_envelope_rise_hold_fade
+  ок     test_eco_fringe.test_touch_glows_then_fades
+  ок     test_eco_fringe.test_new_touch_refreshes_without_blink
+  ок     test_eco_fringe.test_push_eases_away_from_hull
+  ок     test_eco_fringe.test_far_ship_does_not_touch_and_world_skips
+  ок     test_eco_fringe.test_in_eco_view
+  ок     test_eco_fringe.test_hull_box_holds_every_touching_point
+  ок     test_eco_fringe.test_box_cut_keeps_touches
+  ок     test_eco_fringe.test_well_step_checks_few_parts
+  ок     test_eco_fringe.test_view_matches_world_strands
+  ок     test_eco_fringe.test_view_budget_and_lite
+  ок     test_eco_fringe.test_view_in_eco_view
+  ок     test_eco_fringe.test_view_uses_art083_maps
+  ок     test_eco_gate.test_place_from_layer_map
+  ок     test_eco_gate.test_frame_off_lanes_and_pocket
+  роща (-172.0, -284.0): до пути купольника 125.0 м
+  роща (-30.0, -260.0): до пути купольника 13.0 м
+  ок     test_eco_gate.test_frame_clear_of_dome
+  ок     test_eco_gate.test_scene_frame_in_world
+  ок     test_eco_glow.test_gain_moves_shader_and_standard
+  ок     test_eco_glow.test_shader_code_routes_emission
+  ок     test_eco_glow.test_scene_glow_is_one_knob
+  ок     test_eco_hull.test_zero_gap_matches_hull_plan
+  ок     test_eco_hull.test_gap_grows_hull
+  ок     test_eco_hull.test_push_out_every_inside_point
+  ок     test_eco_hull.test_push_goes_to_near_side
+  ок     test_eco_hull.test_agent_loses_velocity_into_hull
+  ок     test_eco_hull.test_fish_never_inside_hull
+  ок     test_eco_hull.test_pred_bites_stern_not_through
+  ок     test_eco_hull.test_push_out_checks_few_parts
+  ок     test_eco_hull.test_shape_matches_part
+  ок     test_eco_hull.test_touches_box_cut_same_answer
+  ок     test_eco_hull.test_whole_covers_every_part
+  ок     test_eco_iris.test_film_changes_with_angle
+  ок     test_eco_iris.test_weight_grows_to_edge
+  ок     test_eco_iris.test_glsl_twin_numbers
+  ок     test_eco_iris.test_fish_and_pestr_share_shader
+  ок     test_eco_iris.test_lite_keeps_shader
+  ок     test_eco_iris.test_scene_lite_switch
+  ок     test_eco_jerk_tool.test_quiet_line_names_nearest_first
+  ок     test_eco_jerk_tool.test_quiet_line_without_anyone
+  ок     test_eco_leech.test_first_pred_infected_at_start
+  ок     test_eco_leech.test_infests_after_timer
+  ок     test_eco_leech.test_no_infest_at_station
+  ок     test_eco_leech.test_infected_sees_light_from_48
+  ок     test_eco_leech.test_angry_once_a_minute
+  ок     test_eco_leech.test_infected_attacks_hungry_from_0_1
+  ок     test_eco_leech.test_infected_slower_and_hungrier
+  ок     test_eco_leech.test_fed_infected_cleaned_at_station
+  ок     test_eco_leech.test_hungry_infected_does_not_go_clean
+  ок     test_eco_leech.test_gives_up_cleaning
+  ок     test_eco_leech.test_station_work_decays_when_left
+  ок     test_eco_leech.test_no_hunt_or_attack_at_station
+  ок     test_eco_leech.test_stations_on_coral_tops
+  ок     test_eco_leech.test_scanner_sees_leech_on_infected
+  ок     test_eco_leech.test_view_ribbon_on_infected
+  ок     test_eco_leech.test_view_ribbon_grows_and_shrinks
+  ок     test_eco_leech.test_view_writhes_while_cleaned
+  ок     test_eco_leech.test_view_lite_coarser_same_material
+  ок     test_eco_leech.test_lite_kept_from_start
+  ок     test_eco_lines_01_tool.test_short_run_reports
+  ок     test_eco_lines_01_tool.test_flee_label_splits_crown_and_reef
+  ок     test_eco_link.test_ship_state_and_events
+  ок     test_eco_link.test_observe_to_journal
+  ок     test_eco_link.test_urgent_alert_line
+  ок     test_eco_link.test_keep_lost_line
+  ок     test_eco_link.test_live_world_observation_reaches_journal
+  ок     test_eco_link.test_eel_drain_reaches_battery
+  ок     test_eco_link.test_remora_drag_event
+  ок     test_eco_link.test_remora_drag_slows_ship
+  ок     test_eco_link.test_hit_clamped
+  ок     test_eco_link.test_near_on_sonar_ping
+  ок     test_eco_link.test_near_short_range_and_scanned_name
+  ок     test_eco_link.test_near_sonar_hidden_and_scanner
+  ок     test_eco_link.test_scanner_gets_nearest_per_species
+  ок     test_eco_link.test_species_info_shared
+  ок     test_eco_link.test_near_reaches_sonar_table
+  ок     test_eco_link.test_dive_sharpens_predators
+  ок     test_eco_link.test_claw_steal_and_drop
+  ок     test_eco_link.test_skalnik_steals_from_real_winch
+  ок     test_eco_link.test_pack_near_for_guest
+  ок     test_eco_link.test_moss_rides_to_guest
+  ок     test_eco_link.test_shoals_ride_to_guest
+  ок     test_eco_link.test_shoal_section_without_moss
+  ок     test_eco_link.test_guest_shoal_follows_host
+  ок     test_eco_link.test_coins_ride_to_guest
+  ок     test_eco_link.test_guest_coins_follow_host
+  ок     test_eco_link.test_kelp_rides_to_guest
+  ок     test_eco_link.test_guest_urchins_follow_host
+  ок     test_eco_link.test_flashes_ride_to_guest
+  ок     test_eco_link.test_synced_time
+  ок     test_eco_link.test_guest_flashes_follow_host
+  ок     test_eco_link.test_voice_reaches_comms
+  ок     test_eco_link.test_echo_fake_reaches_comms
+  ок     test_eco_link.test_world_packet_parsed_once
+  ок     test_eco_link.test_world_packet_has_no_empty_parts
+  ок     test_eco_link.test_field_rhythm_learns_08
+  ок     test_eco_link.test_shell_inspected_learns_03
+  ок     test_eco_link.test_petal_opened_learns_07
+  ок     test_eco_link.test_petal_line_does_not_say_gone
+  ок     test_eco_link.test_petal_lift_follows_dome
+  ок     test_eco_link.test_shielded_ship_no_bite_text
+  ок     test_eco_link.test_ship_shielded_after_summary
+  ок     test_eco_link.test_solid_grot_blocks_ship
+  ок     test_eco_lit.test_krab_spine_lit
+  ок     test_eco_lit.test_urchin_one_surface_lit
+  ок     test_eco_lit.test_scene_bodies_lit
+  ок     test_eco_lod.test_wait_by_distance
+  ок     test_eco_lod.test_far_grazer_steps_less_often_same_path
+  ок     test_eco_lod.test_far_grazer_catches_up_when_ship_comes
+  ок     test_eco_lod.test_far_school_steps_less_often
+  ок     test_eco_lod.test_far_school_still_grazes_and_glazun_hunts
+  ок     test_eco_lod.test_far_urchins_step_less_often
+  ок     test_eco_lod.test_eel_far_waits_but_at_ship_steps_every_time
+  ок     test_eco_pass_box.test_numbers_follow_level_decision
+  ок     test_eco_pass_box.test_foot_covers_nose_and_stern
+  ок     test_eco_pass_box.test_station_levels_from_h
+  ок     test_eco_pass_box.test_smooth_is_above_and_gentle
+  ок     test_eco_pred_pass.test_pass_dims_bush_and_hides_row
+  ок     test_eco_pred_pass.test_pass_is_calm_and_checks_index
+  ок     test_eco_pred_pass.test_qa_step_parsed
+  ок     test_eco_pred_pass.test_qa_away_moves_every_pred
+  ок     test_eco_raduzh_dust.test_flash_puffs_at_members
+  ок     test_eco_raduzh_dust.test_flash_members_vary
+  ок     test_eco_raduzh_dust.test_hull_bump_puffs
+  ок     test_eco_raduzh_dust.test_far_lite
+  ок     test_eco_raduzh_dust.test_time_back_no_burst
+  ок     test_eco_raduzh_dust.test_same_world_same_dust
+  ок     test_eco_raduzh_dust.test_view_dust_mesh
+  ок     test_eco_remora.test_three_on_each_ray
+  ок     test_eco_remora.test_spots_sit_on_ray_back
+  ок     test_eco_remora.test_hull_slots_outside_near_skin
+  ок     test_eco_remora.test_hop_to_hull_and_drag
+  ок     test_eco_remora.test_one_drag_event_per_step
+  ок     test_eco_remora.test_hops_one_at_a_time
+  ок     test_eco_remora.test_ship_far_no_hop
+  ок     test_eco_remora.test_ride_note_near_ray
+  ок     test_eco_remora.test_scanned_names_in_text
+  ок     test_eco_remora.test_zap_shakes_off_to_ray
+  ок     test_eco_remora.test_zap_without_remoras_is_quiet
+  ок     test_eco_remora.test_eel_does_not_latch_over_remoras
+  ок     test_eco_remora.test_eel_latches_without_remoras
+  ок     test_eco_remora.test_scanner_only
+  ок     test_eco_remora.test_same_seed_same_story
+  ок     test_eco_remora.test_no_rays_no_remoras
+  ок     test_eco_remora.test_view_one_multimesh
+  ок     test_eco_remora.test_mesh_faces_outward
+  ок     test_eco_remora.test_eco_view_has_remoras
+  ок     test_eco_remora.test_turn_is_rate_limited
+  ок     test_eco_remora.test_nose_turns_smoothly_hop_and_zap
+  ок     test_eco_remora.test_hull_rider_turns_with_ship
+  ок     test_eco_remora.test_view_lite_coarser_same_material
+  ок     test_eco_remora.test_lite_kept_after_world_reset
+  ок     test_eco_remora.test_swim_speeds_up_and_brakes_smoothly
+  ок     test_eco_remora.test_view_wags_round_head
+  ок     test_eco_remora.test_view_wag_fades_when_landed
+  ок     test_eco_remora.test_view_breathes_when_sitting
+  ок     test_eco_remora.test_view_breath_smooth_on_landing
+  ок     test_eco_shell.test_place_from_map
+  ок     test_eco_shell.test_size_from_concept
+  ок     test_eco_shell.test_spiral_grows_and_touches
+  ок     test_eco_shell.test_on_ground_sunk
+  ок     test_eco_shell.test_faces_start
+  ок     test_eco_shell.test_broken_lip_shows_plate
+  ок     test_eco_shell.test_nests_by_three_on_surface
+  ок     test_eco_shell.test_solid_tube_and_water_around
+  ок     test_eco_shell.test_matte_only_growth_glows
+  ок     test_eco_shell.test_view_one_mesh_faces_out
+  ок     test_eco_shell.test_view_lite_coarser_same_material
+  ок     test_eco_shell.test_lite_kept_after_world_reset
+  ок     test_eco_shell.test_in_eco_view
+  ок     test_eco_shell.test_scan_then_ping_confirms
+  ок     test_eco_shell.test_ping_then_scan_confirms
+  ок     test_eco_shell.test_far_or_high_no_observation
+  ок     test_eco_shell.test_scan_decays_when_left
+  ок     test_eco_shell.test_inspect_texts_short
+  ок     test_eco_shot_grot.test_route_parses_and_falls_back
+  ок     test_eco_shot_grot.test_pose_sides_and_nose
+  ок     test_eco_shot_grot.test_walk_reaches_slope_leg
+  ок     test_eco_shot_zamer.test_spot_sides_follow_ship_axes
+  ок     test_eco_shot_zamer.test_world_alerts_then_retreats
+  ок     test_eco_shot_zamer.test_strah_spot_behind_shoal
+  ок     test_eco_shot_zamer.test_strah_shoal_hides
+  ок     test_eco_shot_zamer.test_reef_flees_before_pred_in_beam
+  ок     test_eco_shot_zamer.test_kino_steps_keep_world_time
+  ок     test_eco_skalnik_dust.test_burst_when_rock_leaves_and_settles
+  ок     test_eco_skalnik_dust.test_trail_low_crawl_and_rush
+  ок     test_eco_skalnik_dust.test_dropped_sample_puffs
+  ок     test_eco_skalnik_dust.test_far_and_lite_make_no_dust
+  ок     test_eco_skalnik_dust.test_stalk_in_world_dusts_same_every_run
+  ок     test_eco_skalnik_dust.test_scene_multimesh
+  ок     test_eco_speed.test_fish_read_ground_rarely
+  ок     test_eco_speed.test_agent_ground_cache
+  ок     test_eco_speed.test_look_ahead_ground_cache
+  ок     test_eco_speed.test_urchin_ground_cache
+  ок     test_eco_speed.test_far_shoals_step_every_third_frame
+  ок     test_eco_speed.test_far_shoals_stay_apart_on_uneven_frames
+  ок     test_eco_speed.test_mixed_shoals_stay_apart_on_uneven_frames
+  ок     test_eco_speed.test_far_shoal_step_capped_on_slow_frames
+  ок     test_eco_speed.test_far_shoals_stay_apart_on_slow_frames
+  ок     test_eco_speed.test_near_shoal_steps_every_frame
+  ок     test_eco_speed.test_shoal_coming_near_catches_up_lag
+  ок     test_eco_speed.test_separation_by_pairs
+  ок     test_eco_speed.test_pack_same_as_look
+  ок     test_eco_speed.test_hull_bound_covers_hull
+  ок     test_eco_speed.test_cpu_clock
+  ок     test_eco_speed.test_slowness
+  ок     test_eco_speed.test_limit_covers_runners
+    шаг живого мира 6.48 мс, порог 8.04 (на ПК 3.39 из 4.20; мерка 0.777 мс, объекты 0.421 мс; часы: стенные)
+  ок     test_eco_speed.test_view_step_fits_frame
+  ок     test_eco_speed.test_far_hvaten_synced_every_third_frame
+  ок     test_eco_speed.test_view_skips_far_hvaten
+  ок     test_eco_speed.test_mid_raduzh_swarm_synced_every_second_frame
+  ок     test_eco_speed.test_fish_view_keeps_waiting_shoals
+  ок     test_eco_speed.test_mid_shoal_steps_every_second_frame
+  ок     test_eco_speed.test_quiet_clouds_skip_buffers
+  ок     test_eco_speed.test_far_raduzh_swarm_synced_every_third_frame
+  ок     test_eco_speed.test_grazing_grazer_skips_ground
+  ок     test_eco_speed.test_eating_urchin_skips_ground
+  ок     test_eco_speed.test_slow_frame_one_substep
+  ок     test_eco_speed.test_view_caps_long_frame
+  ок     test_eco_speed.test_view_slow_frame_one_substep
+  ок     test_eco_speed.test_world_steady_on_slow_step
+  ок     test_eco_urchin_dust.test_mode_by_what_urchin_does
+  ок     test_eco_urchin_dust.test_eating_puffs_at_stalk_small
+  ок     test_eco_urchin_dust.test_crawl_behind_and_rarer
+  ок     test_eco_urchin_dust.test_far_and_lite_make_no_dust
+  ок     test_eco_urchin_dust.test_world_run_bounded_and_same_every_run
+  ок     test_eco_urchin_dust.test_grazer_puff_size_unchanged
+  ок     test_eco_urchin_dust.test_scene_multimesh
+  ок     test_eco_vary.test_hash_stable_and_in_range
+  ок     test_eco_vary.test_fish_differ_in_size_shade_and_rhythm
+  ок     test_eco_vary.test_fish_buffer_carries_variation
+  ок     test_eco_vary.test_grazers_differ_and_stand_on_ground
+  ок     test_eco_vary.test_world_unchanged
+  ок     test_eco_vary.test_raduzh_differ_in_size_rhythm_and_shade
+  ок     test_eco_vary.test_coins_differ_and_carry_tint
+  ок     test_eco_vary.test_glazuns_differ_in_size_and_paint
+  ок     test_eco_vary.test_cushions_differ_in_size
+  ок     test_eco_vary.test_fans_differ_and_carry_tint
+  ок     test_eco_vary.test_remoras_differ
+  ок     test_eco_vary.test_leeches_differ
+  ок     test_eco_vary.test_ognevka_differ_and_carry_tint
+  ок     test_eco_vary.test_urchins_differ_in_size
+  ок     test_eco_vary.test_fern_leaves_differ_and_carry_tint
+  ок     test_eco_vary.test_moths_differ_in_size_and_shade
+  ок     test_eco_vary.test_krab_spines_differ
+  ок     test_eco_vary.test_bladder_bulbs_differ
+  ок     test_eco_vary.test_hvaten_and_pestr_differ
+  ок     test_eco_vary.test_veils_differ_in_glow_and_rate
+  ок     test_eco_vary.test_organ_tubes_differ
+  ок     test_eco_vary.test_fringe_strands_differ
+  ок     test_eco_vary.test_coral_bushes_differ_in_paint
+  ок     test_eco_vary.test_moss_patches_differ_in_paint
+  ок     test_eco_vary.test_skalnik_arms_differ
+  ок     test_eco_vary.test_plankton_cells_differ
+  ок     test_eco_vary.test_vent_bubbles_differ_in_size
+  ок     test_engine_room.test_valve_cools_while_held
+  ок     test_engine_room.test_scram_panel
+  ок     test_engine_room.test_auto_scram_restarts_at_50
+  ок     test_engine_room.test_valve_and_panel_on_walls
+  ок     test_engine_room.test_scene_vent_and_scram
+  ок     test_flyby.test_start_path_and_end
+  ок     test_flyby.test_surface_holds_then_ends
+  ок     test_flyby.test_scene_intro_skipped_by_touch
+  ок     test_flyby.test_scene_world_lines_wait_for_intro
+  ок     test_flyby.test_scene_intro_ends_and_surface_view
+  ок     test_flyby.test_shields_only_start
+  ок     test_flyby.test_scene_no_breach_during_intro
+  ок     test_flyby.test_scene_no_hit_after_summary
+  ок     test_flyby.test_scene_surface_skipped_by_action
+  ок     test_flyby.test_hold_at_stays
+  ок     test_gate_arch.test_size_and_top_under_ice
+  ок     test_gate_arch.test_passage_free
+  ок     test_gate_arch.test_boxes_follow_model
+  ок     test_gate_arch.test_hull_height_under_shoulder
+  ок     test_gate_arch.test_lod_ranges_no_gaps
+  ок     test_gate_arch.test_nests_outside_arch_and_dome_home_free
+  ок     test_gate_arch.test_ship_through_passage_not_through_pillar
+  ок     test_gate_arch.test_turn_does_not_swing_stern_into_pillar
+  ок     test_gate_arch.test_without_solid_no_change
+  ок     test_gate_arch.test_scene_has_arch_and_helm_solid
+  ок     test_gate_arch.test_arch_fog_uses_water_layers
+  ок     test_gate_arch.test_petals_stand_out_from_pier
+  ок     test_gate_arch.test_open_petal_shows_its_face
+  ок     test_gate_arch.test_petal_open_angle_is_view_number
+  ок     test_gate_pass.test_stern_hits_pillar
+  ок     test_gate_pass.test_points_cover_hull_length
+  ок     test_gate_pass.test_low_pass_and_back
+  ок     test_gate_pass.test_turn_to_field_and_back
+  ок     test_gate_pass.test_stand_37b_reached_by_helm
+  ок     test_gate_pass.test_outline_and_gaps
+  ок     test_gate_pass.test_sounding_matches_floor_and_gap
+  ок     test_git_attrs.test_changelog_merges_by_union
+  ок     test_graphics.test_world_graphics_on
+  ок     test_graphics_level.test_rows_follow_numbers
+  ок     test_graphics_level.test_layout_fits_phones
+  ок     test_graphics_level.test_settings_page
+  ок     test_graphics_level.test_file_roundtrip
+  ок     test_graphics_level.test_fps_counter
+  ок     test_graphics_level.test_start_applies_level_msaa
+  ок     test_graphics_level.test_scene_applies_level
+  ок     test_graphics_level.test_scene_tap_changes_by_frames
+  ок     test_graphics_level.test_scene_change_mid_way
+  ок     test_graphics_level.test_scene_lite_gpu_savings
+  ок     test_graphics_level.test_scene_page_by_taps
+  ок     test_graphics_level.test_auto_by_phone
+  ок     test_graphics_level.test_pick_first_once
+  ок     test_hold_shelves.test_cells_match_tryum_md
+  ок     test_hold_shelves.test_fill_nearest_to_winch_first
+  ок     test_hold_shelves.test_racks_block_walls_not_aisle
+  ок     test_hold_shelves.test_jars_in_scene_follow_cargo
+  ок     test_hull_plan.test_28_parts_by_artist_table
+  ок     test_hull_plan.test_rooms_entirely_inside_hull
+  ок     test_hull_plan.test_rotate_unrotate
+  ок     test_hull_plan.test_glass_in_front_of_bridge_window
+  ок     test_hull_plan.test_lab_windows_on_sides
+  ок     test_hull_plan.test_engines_behind_stern
+  ок     test_hull_plan.test_symmetric
+  ок     test_hull_plan.test_inside_world_follows_ship
+  ок     test_hull_plan.test_palette
+  ок     test_hull_rim.test_rim_row_by_depth
+  ок     test_hull_rim.test_rim_alive_and_k
+  ок     test_hull_rim.test_contacts
+  ок     test_hull_rim.test_occlusion
+  ок     test_hull_rim.test_rim_lut
+  ок     test_hull_rim.test_shader_has_rim
+  ок     test_hull_rim.test_scene_rim_follows_depth_silt_wreck
+  ок     test_hull_sound.test_files_imported
+  ок     test_hull_sound.test_hit_volume_grows_with_damage
+  ок     test_hull_sound.test_hits_alternate_scrape_separate
+  ок     test_hull_sound.test_side_of_hit
+  ок     test_hull_sound.test_ice_knock_volume
+  ок     test_hull_sound.test_helm_knock_on_ice
+  ок     test_hull_sound.test_scene_ping_and_hit_play_on_ship_bus
+  ок     test_hull_sound.test_snd003_files
+  ок     test_hull_sound.test_snd003_siren_owner_choice
+  ок     test_hull_sound.test_snd003_scene
+  ок     test_hull_sound.test_rub_volume
+  ок     test_hull_sound.test_helm_rub_on_floor
+  ок     test_hull_sound.test_scene_rub_loop
+  ок     test_hull_view.test_unit_forms_face_out
+  ок     test_hull_view.test_unit_sizes
+  ок     test_hull_view.test_paints_and_parts
+  ок     test_hull_view.test_body_mesh_matches_plan
+  ок     test_hull_view.test_motion
+  ок     test_hull_view.test_scene_hull
+  ок     test_hull_view.test_plating_numbers
+  ок     test_hull_view.test_scene_plating
+  ок     test_hull_view.test_damage_numbers
+  ок     test_hull_view.test_damage_maps
+  ок     test_hull_view.test_damage_not_tiled
+  ок     test_hull_view.test_scene_damage_follows_hull
+  ок     test_hull_view.test_relief_math
+  ок     test_hull_view.test_relief_maps
+  ок     test_hull_view.test_scene_relief
+  ок     test_ice_sheet.test_glow_by_depth
+  ок     test_ice_sheet.test_contrast_and_relief
+  ок     test_ice_sheet.test_gate_breaks_tiling
+  ок     test_ice_sheet.test_maps_imported
+  ок     test_ice_sheet.test_scene_ice_material
+  ок     test_ice_sheet.test_shafts_stand_on_cracks
+  ок     test_ice_sheet.test_caustics_under_cracks
+  ок     test_ice_sheet.test_caustics_visible_on_shallows_floor
+  ок     test_ice_sheet.test_reflect_row
+  ок     test_ice_sheet.test_snell_lut
+  ок     test_ice_sheet.test_mirror_share
+  ок     test_ice_sheet.test_scene_ice_reflection
+  ок     test_keys.test_keyed_inside_and_edges
+  ок     test_keys.test_same_numbers_as_before
+  ок     test_layer_lore.test_learn_once
+  ок     test_layer_lore.test_scene_field_learned_by_sonar_at_08
+  ок     test_layer_lore.test_diagnostics_separate_and_not_required
+  ок     test_layer_lore.test_snapshot_round_trip
+  ок     test_layer_lore.test_pack_for_net
+  ок     test_layer_lore.test_save_file_and_reset
+  ок     test_layer_lore.test_old_file_without_lore
+  ок     test_layer_lore.test_scene_wreck_keeps_lore_and_saves
+  ок     test_layer_relief.test_ridge_lifts_terrace_and_field
+  ок     test_layer_relief.test_trough_floor_under_gate
+  ок     test_layer_relief.test_trough_only_lowers_and_ends
+  ок     test_layer_relief.test_nest_pocket_opens_contact_group
+  ок     test_layer_relief.test_nest_pocket_slopes_and_frame
+  ок     test_layer_relief.test_trough_ship_dives_under_arch_top
+  ок     test_layer_relief.test_ship_fits_under_new_points
+  ок     test_layer_relief.test_lanes_60_wide_30_high
+  ок     test_layer_relief.test_turn_pockets
+  ок     test_layer_relief.test_plateau_30_to_60
+  ок     test_layer_relief.test_far_from_layer_unchanged
+  ок     test_layer_relief.test_cuts_only_lower_and_ridge_only_raises
+  ок     test_layer_relief.test_relief_smooth
+  ок     test_light_shafts.test_strength_by_depth_and_distance
+  ок     test_light_shafts.test_layout_groups_sizes
+  ок     test_light_shafts.test_instance_xform_points_down_axis
+  ок     test_light_shafts.test_cone_mesh_winding_outward
+  ок     test_light_shafts.test_no_light_inside_ship
+  ок     test_light_shafts.test_scene_one_multimesh
+  ок     test_light_shafts.test_shafts_lite_without_depth
+  ок     test_lobby.test_seats_and_names
+  ок     test_lobby.test_role_rules
+  ок     test_lobby.test_start_only_host_all_ready
+  ок     test_lobby.test_rows_show_state_not_only_color
+  ок     test_lobby.test_host_press_applies_and_refuses
+  ок     test_lobby.test_guest_sees_host_snapshot_and_refusal
+  ок     test_lobby.test_layout_fits_and_spacing
+  ок     test_lobby.test_hit_finds_buttons
+  ок     test_lobby.test_host_address_plate
+  ок     test_lobby.test_panel_draws
+  ок     test_lobby.test_search_list
+  ок     test_lobby.test_lost_card
+  ок     test_lobby.test_lost_card_layout
+  ок     test_main_menu.test_layout_fits_phones
+  ок     test_main_menu.test_continue_layout
+  ок     test_main_menu.test_buttons
+  ок     test_main_menu.test_scene_menu_then_dive
+  ок     test_main_menu.test_net_closes_menu
+  ок     test_main_menu.test_scene_menu_flow
+  ок     test_main_menu.test_dive_after_menu_no_scatter_rebuild
+  ок     test_maket085.test_dimensions
+  ок     test_maket085.test_ports
+  ок     test_maket085.test_stands
+  ок     test_maket085.test_walk
+  ок     test_maket085.test_floor
+  ок     test_maket085.test_arch
+  ок     test_marine_snow.test_shares_by_family
+  ок     test_marine_snow.test_cell_of_uniform_r
+  ок     test_marine_snow.test_card_sizes
+  ок     test_marine_snow.test_fade
+  ок     test_marine_snow.test_ocean_snow_node
+  ок     test_mate_ghost.test_alpha_holds_then_melts
+  ок     test_mate_ghost.test_step_and_forget
+  ок     test_mate_ghost.test_scene_ghost_stays_then_goes
+  ок     test_net_snap.test_frame_round_trip
+  ок     test_net_snap.test_old_frame_ignored
+  ок     test_net_snap.test_crew_shrinks
+  ок     test_net_snap.test_frame_fits_packet
+  ок     test_net_snap.test_sonar_round_trip
+  ок     test_net_snap.test_pad_round_trip
+  ок     test_net_snap.test_pad_vert_and_light
+  ок     test_net_snap.test_events_round_trip
+  ок     test_net_snap.test_events_bad_data_ignored
+  ок     test_net_snap.test_run_round_trip
+  ок     test_net_snap.test_run_bad_data_ignored
+  ок     test_net_snap.test_scorch_marks_reach_guest
+  ок     test_net_snap.test_hold_round_trip
+  ок     test_net_snap.test_hold_empty_or_bad_ignored
+  ок     test_new_run.test_new_run_resets_reactor_and_airlock
+  ок     test_new_run.test_destroyed_resets_reactor
+  ок     test_new_run.test_summary_hull_matches_status
+  ок     test_noclip.test_fly_ignores_walls_and_flies_3d
+  ок     test_noclip.test_forward3_unit
+  ок     test_noclip.test_eye_follows_noclip
+  ок     test_noclip.test_scene_noclip_button
+  ок     test_ocean_gate.test_water_written_only_on_change
+  ок     test_ocean_gate.test_ship_matrix_written_only_on_move
+  ок     test_overlay_flow.test_scene_overlay_flow
+  ок     test_pause_flow.test_scene_pause_flow
+  ок     test_pause_flow.test_hint_map_back_to_game
+  ок     test_qa.test_parse_skips_bad_steps
+  ок     test_qa.test_order_and_timing
+  ок     test_qa.test_shot_after_goto_waits_frame
+  ок     test_qa.test_level_switch_has_own_shot
+  ок     test_qa.test_descent_decision_not_right_after_shot
+  ок     test_qa.test_no_action_right_after_shot
+  ок     test_qa.test_swipe_moves_full_distance
+  ок     test_qa.test_total_time
+QA Сценарий: 998 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA скриншот 00a-menu: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA главное меню ART-037 после заставки: «Погружение», «Погрузиться» голубая, «Экипаж» и «Настройки», внизу «Версия 0.1»; нижние углы пусты; читаемость на 6" — оценить | t 1.0 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.2, -30.0, 95.3) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 24 мс (шаг 1 wait, код 20 мс, отрисовка 0 мс)
+QA скриншот 00-flyby: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA облёт корабля с борта в начале забега | t 3.2 с · на ногах · свет вкл · глубина 29.6 м · ход 0.00 м/с · курс 0° · корабль (0.6, -29.6, 95.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 101 кадр/с · худший кадр 24 мс (шаг 1 wait, код 20 мс, отрисовка 0 мс)
+QA ободок ART-076 на облёте: край корпуса отделяется от воды мягкой синей кромкой (на мели слабо, без неоновой полосы), стыки двигателей, рулей и стабилизаторов чуть темнее; кромка не мерцает — оценить | t 3.2 с · на ногах · свет вкл · глубина 29.6 м · ход 0.00 м/с · курс 0° · корабль (0.6, -29.6, 95.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 101 кадр/с · худший кадр 24 мс (шаг 1 wait, код 20 мс, отрисовка 0 мс)
+QA скриншот 01-start: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Стайка круглых рыбок пасётся на светящемся мху»
+QA старт — место 00 на 30 м (#827): строка приборов в первые секунды без строк живого мира, у окна видны веер и огнецвет, стая гребневиков не вспыхивает сразу | t 7.7 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.5, -29.5, 96.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 29 мс (шаг 10 wait, код 20 мс, отрисовка 0 мс)
+QA взвесь ART-058 за окнами: хлопья, нити и пылинки разной формы, пузырьки всплывают; не белые квадраты и не «звёзды», у стекла не видна; заметность и мерцание мелких — оценить | t 7.7 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.5, -29.5, 96.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 29 мс (шаг 10 wait, код 20 мс, отрисовка 0 мс)
+QA цвет воды ART-059 на 30 м (старт — место 00, #827): синяя, не бирюзовая и не серая; при спуске темнеет плавно, без скачков; на глубине тёмные полутона не «плывут» в чёрное пятно | t 7.7 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.5, -29.5, 96.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 29 мс (шаг 10 wait, код 20 мс, отрисовка 0 мс)
+QA виньетка ART-065 (01-start): углы кадра чуть темнее и холоднее, центр окна открыт; крестовина, кнопки и строки приборов не тускнеют, экраны пультов и пятно прожектора — тоже; на 8 м — ледяной голубой, на 45 м — тёмно-синий; сила эффекта на телефоне (OLED/IPS) — оценить | t 7.7 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.5, -29.5, 96.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 29 мс (шаг 10 wait, код 20 мс, отрисовка 0 мс)
+QA стекло окон ART-057: лёгкая муть и капли только у рам, центр чистый, существа читаются; блики плафонов не слепят; при мигании света грязь остаётся | t 7.7 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.5, -29.5, 96.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 29 мс (шаг 10 wait, код 20 мс, отрисовка 0 мс)
+QA скриншот 01b-luchi: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Морской ёж объедает ленточник до стеблей»
+QA лучи сквозь трещины льда ART-052 в верхней части носового окна: мягкие, окно не выбелено; лёд ART-056 — плиты и сеть трещин, не ровная светящаяся крыша | t 8.6 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.7, -29.5, 97.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA блики воды ART-067 (01b-luchi, 30 м): на потолке мостика слабая сеть светлых нитей, медленно течёт, без мерцания и рывков; на полу слабее, на стенах и экранах нет; к 45 м пропадают, в иле и при пробоине гаснут; заметность на телефоне — оценить (в облачном снимке почти не видно) | t 8.6 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.7, -29.5, 97.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA лёд снизу ART-075 (01b-luchi, 30 м): прямо над кораблём светлое окно с трещинами, к горизонту лёд темнее и холоднее — как гладь воды снизу; граница окна мягкая, не дрожит при повороте; на 45 м эффект почти незаметен, в иле пропадает; читается ли «зеркало» на телефоне — оценить | t 8.6 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.7, -29.5, 97.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 02-swipe-right: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Из песка что-то схватило круглую рыбку»
+QA брифинг вкл · строка 3: «Стайка круглых рыбок пасётся на светящемся мху»
+QA скриншот 02r-brif-1: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто · ждёт конца брифинга: «Стайка круглых рыбок пасётся на светящемся мху»
+QA брифинг прибытия TXT-001 (#827, 02r): плашка по центру сверху под строкой приборов, «Бортовой брифинг», «Талассия-IV.» / «Подо льдом — чужой океан.», внизу «1 / 8 · Коснитесь экрана — дальше»; не налезает на строки приборов, крестовину и кнопки; читается за 2–3 с на 6" — оценить; в логе у шага brief — строка 3 до плашки, у этой заметки — «строка 3: пусто», строка мира — «ждёт конца брифинга» (#1429) | t 11.5 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (2.2, -29.4, 97.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · строка 3: пусто · ждёт конца брифинга: «Стайка круглых рыбок пасётся на светящемся мху»
+QA скриншот 02s-brif-8: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто · ждёт конца брифинга: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA последний экран брифинга (02s): «Проверьте посты.» / «Идём малым ходом.», внизу «8 / 8 · Коснитесь экрана — к постам»; касание ниже закрывает брифинг — дальше подсказки первого забега | t 16.9 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (3.3, -29.4, 98.9) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · строка 3: пусто · ждёт конца брифинга: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA отложенное сообщение выведено: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA брифинг пролистан касаниями (#827): плашки нет, подсказки первого забега начинаются следом | t 17.6 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (3.4, -29.4, 99.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 02t-podskazka: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA подсказки первого забега ART-038: плашка сверху «Первый забег · 1 / 7 — Подойдите к штурвалу — кнопка справа», не на строке приборов; у штурвала кнопка действия обведена голубым; читается за 1 с на 6" — оценить | t 18.1 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (3.5, -29.4, 99.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA указатель ART-038 (02t): голубое кольцо с шевроном над креслом пилота, покачивается ±4 px; символ не меньше ~1,5 см на 6" — оценить | t 18.1 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (3.5, -29.4, 99.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 02u-podskazka-shema: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA кнопка «Схема» ART-042 на плашке подсказки (02u): справа на плашке, пока игрок не у поста-цели; у штурвала (02t) её нет; текст подсказки не под кнопкой | t 18.6 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (3.6, -29.4, 99.3) · игрок (2.00, 1.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 02v-shema-s-podskazki: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA скриншот 02w-snova-podskazka: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA «Схема» с подсказки (02v → 02w): схема открылась поверх затемнённой сцены, «Назад» вернул прямо к подсказке «1 / 7» — без паузы, управление на месте | t 19.7 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (3.7, -29.4, 99.4) · игрок (2.00, 1.00) · реактор [30, 20, 25, 15, 10] 0° · 107 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 03-at-helm: нет картинки (headless) · строка 2: «до дна 12 м · курс 0° · прожектор вкл · реактор 100/100» · строка 3: «Вы за штурвалом»
+QA подсказка 2 / 7 «За штурвалом: крестовина вверх — ход», обведена стрелка вверх крестовины (перед ней 0,5 с «Выполнено» с галочкой) | t 21.1 с · за штурвалом · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (4.0, -29.4, 99.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA сел за штурвал | t 21.1 с · за штурвалом · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (4.0, -29.4, 99.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 04-full-ahead: нет картинки (headless) · строка 2: «до дна 7 м · курс 0° · прожектор вкл · реактор 100/100» · строка 3: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA подсказка 3 / 7 «За штурвалом нажмите «Свет»», обведена кнопка «Свет» | t 27.1 с · за штурвалом · свет вкл · глубина 29.1 м · ход 6.18 м/с · курс 0° · корабль (5.2, -29.1, 76.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA полный ход 6 с; за кормой — пузыри от роторов (ART-063, с мостика не видны — смотреть на облёте и при всплытии) | t 27.1 с · за штурвалом · свет вкл · глубина 29.1 м · ход 6.18 м/с · курс 0° · корабль (5.2, -29.1, 76.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 05-turn-and-dive: нет картинки (headless) · строка 2: «до дна 5 м · курс 95° · прожектор вкл · реактор 100/100» · строка 3: «Крупный хищник потерял корабль и отворачивает»
+QA поворот вправо и вниз | t 35.1 с · за штурвалом · свет вкл · глубина 37.9 м · ход 1.07 м/с · курс 95° · корабль (33.5, -37.9, 61.4) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 98 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA слои воды ART-069 (01-start, 05): под льдом до 6 м — чуть бирюзовая муть вверху окна; на 28–32 м у горизонта светлая полоса термоклина (не линия, не стекло), сверху с 45 м — светлый «потолок»; у дна вдали лёгкая муть, камни в пятне прожектора чёткие; без мерцания и полос при повороте — оценить (в облачном снимке Compatibility видно слабее) | t 35.1 с · за штурвалом · свет вкл · глубина 37.9 м · ход 1.07 м/с · курс 95° · корабль (33.5, -37.9, 61.4) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 98 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 05b-light-off: нет картинки (headless) · строка 2: «до дна 4 м · курс 95° · прожектор выкл · реактор 100/100» · строка 3: «Прожектор погашен»
+QA прожектор погашен | t 35.8 с · за штурвалом · свет выкл · глубина 38.9 м · ход 0.79 м/с · курс 95° · корабль (34.3, -38.9, 61.6) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 98 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 05c-zadniy-hod: нет картинки (headless) · строка 2: «до дна 3 м · курс 95° · прожектор вкл · реактор 100/100» · строка 3: «Гигантский скат поёт где-то справа — низкий голос слышен сквозь корпус»
+QA задний ход 3 с (#1568): ход в строке приборов ≈ −2,5 м/с; левый экран пульта ART-061 — «ХОД» с минусом, то же число, что в строке | t 39.4 с · за штурвалом · свет вкл · глубина 39.4 м · ход -2.49 м/с · курс 95° · корабль (31.5, -39.4, 62.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 98 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 06-stood-up: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Пёстрая рыбка доедает остатки добычи донного анемона»
+QA подсказка 4 / 7 «Пульт энергии: крестовиной меняйте доли» (сидя было «Нажмите «Встать» — идите к энергии»); дальше прогон без подсказок | t 40.6 с · на ногах · свет вкл · глубина 39.4 м · ход -1.47 м/с · курс 95° · корабль (29.5, -39.4, 62.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA указатель ART-038 (06): пульт энергии вне кадра — голубая стрелка у левого края экрана, не в нижнем углу и не на строке приборов | t 40.6 с · на ногах · свет вкл · глубина 39.4 м · ход -1.47 м/с · курс 95° · корабль (29.5, -39.4, 62.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 06u-ukazatel-energiya: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Пёстрая рыбка доедает остатки добычи донного анемона»
+QA указатель ART-038: кольцо с шевроном над пультом энергии, остриё у верха пульта; стрелки у края нет | t 40.9 с · на ногах · свет вкл · глубина 39.4 м · ход -1.28 м/с · курс 95° · корабль (29.2, -39.4, 62.2) · игрок (1.50, -0.50) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA встал | t 40.9 с · на ногах · свет вкл · глубина 39.4 м · ход -1.28 м/с · курс 95° · корабль (29.2, -39.4, 62.2) · игрок (1.50, -0.50) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 06b-own-legs: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Пёстрая рыбка доедает остатки добычи донного анемона»
+QA взгляд вниз: свои ноги и руки | t 41.2 с · на ногах · свет вкл · глубина 39.4 м · ход -1.12 м/с · курс 95° · корабль (28.9, -39.4, 62.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 06c-trevoga-strelka: нет картинки (headless) · строка 2: «Пёстрая рыбка доедает остатки добычи донного анемона» · строка 3: «ПРОБОИНА · машинное · вода 1 см · в корму, 3 люка»
+QA тревога в соло (#1361 B): пробоина в машинном, игрок на мостике носом к окну — янтарная стрелка у левого края и слово «Пробоина»; строка 3 «… в корму, 3 люка»; стрелку видно боковым зрением на 6" — оценить | t 41.7 с · на ногах · свет вкл · глубина 39.4 м · ход -0.89 м/с · курс 95° · корабль (28.5, -39.4, 62.3) · игрок (0.00, 0.00) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МАШИННОЕ ОТДЕЛЕНИЕ · вода 1 см
+QA скриншот 06d-trevoga-lyuk: нет картинки (headless) · строка 2: «Пёстрая рыбка доедает остатки добычи донного анемона» · строка 3: «ПРОБОИНА · машинное · вода 2 см · в корму, 3 люка»
+QA лицом к корме: янтарное кольцо с шевроном над люком мостика, подпись «Пробоина · машинное» над кольцом, не на строке приборов | t 42.2 с · на ногах · свет вкл · глубина 39.4 м · ход -0.71 м/с · курс 95° · корабль (28.2, -39.4, 62.4) · игрок (0.00, 0.00) · реактор [30, 20, 25, 15, 10] 0° · 96 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МАШИННОЕ ОТДЕЛЕНИЕ · вода 2 см
+QA скриншот 06e-trevoga-u-proboiny: нет картинки (headless) · строка 2: «Пёстрая рыбка доедает остатки добычи донного анемона» · строка 3: «ПРОБОИНА · вода 2 см · держите «Сварка»»
+QA у пробоины указатель погас, ведёт янтарная рамка; строка 3 «держите «Сварка»» | t 42.5 с · на ногах · свет вкл · глубина 39.4 м · ход -0.62 м/с · курс 95° · корабль (28.0, -39.4, 62.4) · игрок (-2.10, 18.60) · реактор [30, 20, 25, 15, 10] 0° · 96 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МАШИННОЕ ОТДЕЛЕНИЕ · вода 2 см
+QA скриншот 06c-crew-model: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Шов заварен: машинное отделение. Насосы откачивают воду»
+QA член экипажа — модель MOD-012, инженер в фартуке и с поднятым щитком (MOD-016) | t 47.0 с · на ногах · свет вкл · глубина 39.4 м · ход -0.08 м/с · курс 95° · корабль (27.7, -39.4, 63.3) · игрок (-1.60, -2.20) · реактор [30, 20, 25, 15, 10] 0° · 96 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 06d-crew-gear: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Шов заварен: машинное отделение. Насосы откачивают воду»
+QA снаряжение ролей: биолог в тунике с пробами на поясе | t 47.3 с · на ногах · свет вкл · глубина 39.4 м · ход -0.07 м/с · курс 95° · корабль (27.8, -39.4, 63.4) · игрок (-1.60, -2.20) · реактор [30, 20, 25, 15, 10] 0° · 96 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 06d2-tag-press: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Крупный хищник услышал сонар и плывёт на звук» · в очереди: «Стайка круглых рыбок рассыпается от песка рядом — там кто-то прячется»
+QA биолог нажал кнопку: у его таблички контур ярче и три штриха справа (ART-033), через полсекунды гаснут плавно, без мигания | t 47.4 с · на ногах · свет вкл · глубина 39.4 м · ход -0.07 м/с · курс 95° · корабль (27.8, -39.4, 63.4) · игрок (-1.60, -2.20) · реактор [30, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 06e-mate-walks: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Крупный хищник услышал сонар и плывёт на звук» · в очереди: «Стайка круглых рыбок рассыпается от песка рядом — там кто-то прячется»
+QA сонарщик идёт своим вводом к носу, свой игрок стоит: у каждого свой ходок | t 48.0 с · на ногах · свет вкл · глубина 39.4 м · ход -0.05 м/с · курс 95° · корабль (27.8, -39.4, 63.6) · игрок (-1.60, -2.20) · реактор [30, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA над товарищами таблички ART-033: кружок с буквой роли и имя, у своего нет | t 48.0 с · на ногах · свет вкл · глубина 39.4 м · ход -0.05 м/с · курс 95° · корабль (27.8, -39.4, 63.6) · игрок (-1.60, -2.20) · реактор [30, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 07-walk-back: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Стайка круглых рыбок рассыпается от песка рядом — там кто-то прячется»
+QA прошёл назад | t 50.0 с · на ногах · свет вкл · глубина 39.4 м · ход -0.02 м/с · курс 95° · корабль (28.2, -39.4, 64.0) · игрок (-0.50, -2.20) · реактор [30, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 08-power: нет картинки (headless) · строка 2: « · реактор 95/100» · строка 3: пусто
+QA пульт энергии | t 53.0 с · у пульта энергии · свет вкл · глубина 39.3 м · ход -0.01 м/с · курс 95° · корабль (28.7, -39.3, 64.7) · игрок (-4.05, -2.00) · реактор [25, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA экран ART-050: таблица справа 700×478 при 1080, выбор — рамка, полоса слева и жирное имя, шкалы 0…60 с делениями 20/40, «Резерв 0 / 100»; читаемость с 40 см | t 53.0 с · у пульта энергии · свет вкл · глубина 39.3 м · ход -0.01 м/с · курс 95° · корабль (28.7, -39.3, 64.7) · игрок (-4.05, -2.00) · реактор [25, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 08a-power-hot: нет картинки (headless) · строка 2: «Перегрев реактора» · строка 3: «ПЕРЕГРЕВ 90° · вентиль в машинном, в корму»
+QA перегрев на открытом пульте: рамка и выбор янтарём, «ПЕРЕГРЕВ 90°» в шапке, внизу «Нагрузка 100 / безопасно 60» и «Сбросьте долю или откройте вентиль»; красного нет | t 53.0 с · у пульта энергии · свет вкл · глубина 39.3 м · ход -0.01 м/с · курс 95° · корабль (28.7, -39.3, 64.7) · игрок (-4.05, -2.00) · реактор [25, 20, 25, 15, 10] 90° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09-sonar: нет картинки (headless) · строка 2: « · реактор 95/100» · строка 3: «Крупный хищник услышал сонар и плывёт на звук»
+QA сонар: голостол в кадре | t 56.0 с · на ногах · свет вкл · глубина 39.2 м · ход -0.00 м/с · курс 95° · корабль (29.3, -39.2, 65.4) · игрок (0.90, 0.00) · реактор [25, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09b-silt: нет картинки (headless) · строка 2: «Крупный хищник услышал сонар и плывёт на звук» · строка 3: «ИЛ — СОНАР СЛЕП · выход: вверх 15 м»
+QA сонарная тьма (ART-048): кольцо импульса встало у трети радиуса и рвётся на 3–4 дуги, по столу плавные полосы ряби без мельтешения, старые отметки не прыгают; табло — ИЛ — СОНАР СЛЕП | t 59.9 с · на ногах · свет вкл · глубина 38.8 м · ход -0.00 м/с · курс 95° · корабль (30.0, -38.8, 66.3) · игрок (0.90, 0.00) · реактор [25, 20, 25, 15, 10] 0° · 94 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09b2-silt-okno: нет картинки (headless) · строка 2: «Крупный хищник услышал сонар и плывёт на звук» · строка 3: «ИЛ — СОНАР СЛЕП · выход: вверх 15 м»
+QA ил за окнами: серо-зелёные рваные хлопья разного размера, не белый снег, внутри корабля хлопьев нет; кадр/с в иле | t 60.2 с · на ногах · свет вкл · глубина 38.7 м · ход -0.00 м/с · курс 95° · корабль (30.1, -38.7, 66.3) · игрок (0.00, -3.00) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA в иле ART-065: кадр уходит в серо-зелёный, края темнее; без красного, огни пультов не гаснут | t 60.2 с · на ногах · свет вкл · глубина 38.7 м · ход -0.00 м/с · курс 95° · корабль (30.1, -38.7, 66.3) · игрок (0.00, -3.00) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09e-eel-alarm: нет картинки (headless) · строка 2: «Крупный хищник услышал сонар и плывёт на звук» · строка 3: «УТЕЧКА ЭНЕРГИИ · рычаг у левого борта»
+QA стеклоуст на корпусе: тревога, подсказка про рычаг разряда, свет мигает, шипение раз в 1,6 с; на табло над окном горит ПРИСОСКА НА КОРПУСЕ (имя вида — только после скана, #1787), углы мигают; экраны пульта пилота и сканера гаснут на миг вразнобой, табло и строка состояния ровные | t 61.2 с · на ногах · свет вкл · глубина 38.6 м · ход -0.00 м/с · курс 95° · корабль (30.3, -38.6, 66.6) · игрок (0.90, 0.00) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09g-tablo: нет картинки (headless) · строка 2: «Крупный хищник услышал сонар и плывёт на звук» · строка 3: «УТЕЧКА ЭНЕРГИИ · рычаг у левого борта»
+QA табло тревог над носовым окном видно от входа: пять полей, ПРИСОСКА НА КОРПУСЕ горит янтарным, остальные серые; надписи читаются | t 61.2 с · на ногах · свет вкл · глубина 38.6 м · ход -0.00 м/с · курс 95° · корабль (30.3, -38.6, 66.6) · игрок (0.00, 1.50) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09h-hint: нет картинки (headless) · строка 2: «Мелкая рыба: стая уходит в кораллы — рядом хищник» · строка 3: «УТЕЧКА ЭНЕРГИИ · рычаг у левого борта»
+QA подсказка к посту главной тревоги: янтарная рамка вокруг щитка разряда на левом борту, мигает с углами поля СТЕКЛОУСТ (ярко/тускло раз в секунду) | t 61.7 с · на ногах · свет вкл · глубина 38.5 м · ход -0.00 м/с · курс 95° · корабль (30.4, -38.5, 66.7) · игрок (0.50, 0.50) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09c0-route-celi: нет картинки (headless) · строка 2: « · реактор 95/100» · строка 3: «Мелкая рыба: стая уходит в кораллы — рядом хищник»
+QA подсказка 6 / 7 у поста «Маршрут» (#1346): «Нажмите «Маршрут» — выберите путь», обведена кнопка действия «Маршрут»; указатель — кольцо с точкой на кромке голостола справа, не в воздухе у стены; плашка не закрывает карточку «Цели слоя» | t 62.2 с · на ногах · свет вкл · глубина 38.4 м · ход -0.00 м/с · курс 95° · корабль (30.5, -38.4, 66.8) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA маршрут не выбран: справа от карты карточка «Цели слоя» — «Путь: 0 – 1 – 7 – 3 – 6 – 10», «Спуск к лесу — у места 10», «Маршруты у стола — варианты», риск янтарным; не закрывает номера мест (#824) | t 62.2 с · на ногах · свет вкл · глубина 38.4 м · ход -0.00 м/с · курс 95° · корабль (30.5, -38.4, 66.8) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 09c-route: нет картинки (headless) · строка 2: «Рифовый сад 0/3: Каменный цветок 117 м · реактор 95/100» · строка 3: «Маршрут «Рифовый сад»: 3 места; много крупных хищников»
+QA маршрут: у голостола карта брифинга — места 0–10 (10 «Спуск к лесу» — на полосе склона за ближним к посту краем карты, мельче масштабом, с изолиниями; #822, #829), линии шести маршрутов, выбранный ярче, следующая точка мигает; справа от карты карточка маршрута — название, места, риск янтарным; под чертой страница «Связь» — «Кодовое слово забега», слово крупно бирюзой, подсказка в две строки; карточка не закрывает номера и иконки мест (#913); всё читается | t 63.3 с · на ногах · свет вкл · глубина 38.2 м · ход -0.00 м/с · курс 95° · корабль (30.7, -38.2, 67.1) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 1 · Рифовый сад 0/3: Каменный цветок 117 м
+QA скриншот 09c2-route-sloj: нет картинки (headless) · строка 2: «Путь к спуску 0/5: Каменный цветок 118 м · реактор 95/100» · строка 3: «Маршрут «Путь к спуску»: 5 мест; за краем — склон до 290 м»
+QA маршруты слоя 1 (#829): ещё три нажатия у голостола — «Путь к спуску» 1 → 7 → 3 → 6 → 10, выбранная линия ярче и ведёт к «10» на полосе склона у ближнего края карты (#829); на приборах «Путь к спуску 0/5: Каменный цветок … м» и одной строкой «Маршрут «Путь к спуску»: 5 мест; за краем — склон до 290 м» — номера мест под ней читаются (#938); карточка из пяти мест не закрывает номера и иконки (7 и 8 у её края видны); дальше — «Петля к террасе» и «Поле у врат», ещё три нажатия возвращают «Рифовый сад» | t 65.4 с · на ногах · свет вкл · глубина 37.8 м · ход -0.00 м/с · курс 95° · корабль (31.1, -37.8, 67.5) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 1 · Путь к спуску 0/5: Каменный цветок 118 м
+QA скриншот 09c3-cel-shturval: нет картинки (headless) · строка 2: «до дна 4 м · курс 95° · прожектор вкл · реактор 95/100» · строка 3: «Крупный хищник обходит колонию медуз стороной» · в очереди: «Стайка круглых рыбок пасётся на светящемся мху»
+QA подсказка 7 / 7 за штурвалом (#1346): «За штурвалом ведите к цели — стрелка вверху», плашка цели обведена голубой рамкой, плашка подсказки под ней и не закрывает её; 2 с ходом стрелкой ▲ на цель — «Выполнено», подсказки кончились | t 66.8 с · за штурвалом · свет вкл · глубина 37.5 м · ход -0.00 м/с · курс 95° · корабль (31.4, -37.5, 67.9) · игрок (0.00, -3.00) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 1 · Путь к спуску 0/5: Каменный цветок 118 м
+QA плашка цели за штурвалом (#1344): вверху между строкой приборов и noclip — стрелка (▲, ◀ или ▶ с углом, ↻ «Развернитесь») и «Каменный цветок · N м»; рамка голубая, текст читается боковым зрением на 6" и не мешает окну; в строке приборов строки маршрута «Путь к спуску 0/5…» нет — она в плашке | t 66.8 с · за штурвалом · свет вкл · глубина 37.5 м · ход -0.00 м/с · курс 95° · корабль (31.4, -37.5, 67.9) · игрок (0.00, -3.00) · реактор [25, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 1 · Путь к спуску 0/5: Каменный цветок 118 м
+QA скриншот 09d-vote: нет картинки (headless) · строка 2: «маршрут «Рифовый сад» пройден · реактор 95/100» · строка 3: «Донный панцирник объедает светящийся мох» · в очереди: «Крупный хищник поймал мелкую рыбу»
+QA маршрут пройден, голосование открыто (в слое его откроет переход у 10, #828; само по себе после маршрута не открывается, #824): взгляд поднялся с карты, над голостолом два поля — ГЛУБЖЕ (стрелка вниз) и НАВЕРХ (стрелка вверх), под ними кружки ролей с буквами и счёт, рельеф сонара погас; справа панель с доводами ролей | t 69.6 с · на ногах · свет вкл · глубина 36.8 м · ход -0.00 м/с · курс 95° · корабль (31.9, -36.8, 68.5) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 1 · маршрут «Рифовый сад» пройден · решение у голостола
+QA скриншот 09i-coop-vote: нет картинки (headless) · строка 2: «маршрут «Рифовый сад» пройден · реактор 95/100» · строка 3: «Крупный хищник поймал мелкую рыбу»
+QA двое у голостола: под полем ГЛУБЖЕ — кружок своей роли (П), на панели справа «голосов 1 из 2 · 15 с» и таймер убывает; между полями кольцо таймера с секундами, дуга убывает; решение ждёт биолога | t 70.2 с · на ногах · свет вкл · глубина 36.7 м · ход -0.00 м/с · курс 95° · корабль (32.0, -36.7, 68.6) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 1 · маршрут «Рифовый сад» пройден · решение у голостола
+QA скриншот 09f-deeper: нет картинки (headless) · строка 2: « · реактор 95/100» · строка 3: «Глубже: 2-й спуск, хищники чутче на 15 %. Маршрут — у голостола»
+QA решили глубже: второй спуск, хищники чутче на 15 %, маршрут заново | t 70.5 с · на ногах · свет вкл · глубина 36.6 м · ход -0.00 м/с · курс 95° · корабль (32.1, -36.6, 68.7) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 10-zap: нет картинки (headless) · строка 2: « · реактор 95/100» · строка 3: «Огнецвет гаснет от разряда» · в очереди: «Стайка круглых рыбок пасётся на светящемся мху»
+QA разряд | t 70.9 с · на ногах · свет вкл · глубина 36.5 м · ход -0.00 м/с · курс 95° · корабль (32.2, -36.5, 68.8) · игрок (-4.05, -0.50) · реактор [25, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 10a-zap-okno: нет картинки (headless) · строка 2: « · реактор 95/100» · строка 3: «Огнецвет гаснет от разряда» · в очереди: «Разряд отпугнул крупного хищника»
+QA второй разряд и сразу к носовому окну: у нижней рамы снаружи бирюзовая ломаная дуга бежит вправо и гаснет к 0,22 с (ART-068) — на снимке может быть бледной; полосы по стеклу и вспышки всего окна нет | t 73.1 с · на ногах · свет вкл · глубина 35.9 м · ход -0.00 м/с · курс 95° · корабль (32.6, -35.9, 69.3) · игрок (-1.20, -3.60) · реактор [25, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 11-valve-steam: нет картинки (headless) · строка 2: «Разряд отпугнул крупного хищника» · строка 3: «ПЕРЕГРЕВ 74° · держите «Вентиль»»
+QA вентиль: пар ART-071 — узкая струя у сопла рвётся в клубы и тающие клочья (не круглые пятна), на перегреве тёплый, без красного; реактор остывает | t 75.4 с · на ногах · свет вкл · глубина 35.2 м · ход -0.00 м/с · курс 95° · корабль (33.0, -35.2, 69.8) · игрок (-2.20, 17.20) · реактор [25, 20, 25, 15, 10] 74° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 12-scram: нет картинки (headless) · строка 2: «Аварийный сброс реактора» · строка 3: «АВАРИЙНЫЙ СБРОС · 6 с»
+QA аварийный сброс щитком | t 76.4 с · на ногах · свет вкл · глубина 34.8 м · ход -0.00 м/с · курс 95° · корабль (33.2, -34.8, 70.1) · игрок (2.35, 17.00) · реактор [25, 20, 25, 15, 10] 75° сброс · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 13a-lock-water: нет картинки (headless) · строка 2: «Аварийный сброс реактора» · строка 3: «АВАРИЙНЫЙ СБРОС · 5 с»
+QA шлюз: в проёме тёмная вода ART-073 с рябью и бликом плафона, не провал и не дно | t 76.7 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (35.3, -26.4, 78.6) · игрок (1.50, 22.00) · реактор [25, 20, 25, 15, 10] 75° сброс · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 13-winch-grab: нет картинки (headless) · строка 2: «Аварийный сброс реактора» · строка 3: «АВАРИЙНЫЙ СБРОС · 4 с»
+QA лебёдка: захват тянется к образцу | t 77.9 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (35.5, -26.4, 78.9) · игрок (-1.35, 22.60) · реактор [25, 20, 25, 15, 10] 75° сброс · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 14-winch-cargo: нет картинки (headless) · строка 2: «Ряд трубчатых червей прячет венчики — рядом проходит кто-то крупный» · строка 3: «АВАРИЙНЫЙ СБРОС · 2 с»
+QA лебёдка: образец в трюме | t 80.1 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (35.9, -26.4, 79.4) · игрок (-1.35, 22.60) · реактор [25, 20, 25, 15, 10] 75° сброс · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 14b-hold-shelves: нет картинки (headless) · строка 2: «Ряд трубчатых червей прячет венчики — рядом проходит кто-то крупный» · строка 3: «АВАРИЙНЫЙ СБРОС · 2 с»
+QA полки трюма: банка с образцом на среднем ярусе стеллажа левого борта | t 80.4 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (36.0, -26.4, 79.5) · игрок (1.30, 22.20) · реактор [25, 20, 25, 15, 10] 75° сброс · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 15-breach: нет картинки (headless) · строка 2: «В луче прожектора блеснули два глаза в песке» · строка 3: «ПРОБОИНА · вода 5 см · держите «Сварка»»
+QA пробоина на мостике: струя, вода, янтарная тревога; на слух — сирена и шум струи | t 83.4 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (36.6, -26.4, 80.1) · игрок (-4.00, -3.40) · реактор [25, 20, 25, 15, 10] 27° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МОСТИК · вода 5 см · спуск 2
+QA скриншот 15a-breach-light: нет картинки (headless) · строка 2: «В луче прожектора блеснули два глаза в песке» · строка 3: «ПРОБОИНА · вода 6 см · держите «Сварка»»
+QA авария ART-064: правая лампа мостика пульсирует янтарём (1,2 с), левая — ровная холодная опора; красного нет | t 84.0 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (36.7, -26.4, 80.3) · игрок (0.50, 1.20) · реактор [25, 20, 25, 15, 10] 30° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МОСТИК · вода 6 см · спуск 2
+QA скриншот 16-breach-weld: нет картинки (headless) · строка 2: «Мелкая рыба: стая спряталась в рифе на спине ходячего рифа, крупный хищник её потерял» · строка 3: «ПРОБОИНА · вода 9 см · держите «Сварка»»
+QA сварка: заплатка наполовину, искры, резак в руке, щиток затемняет экран | t 86.0 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (37.1, -26.4, 80.7) · игрок (-4.00, -3.40) · реактор [25, 20, 25, 15, 10] 38° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МОСТИК · вода 9 см · спуск 2
+QA скриншот 17-breach-sealed: нет картинки (headless) · строка 2: «Крупный хищник замер и смотрит на корабль — его манит свет» · строка 3: «Вода: мостик 10 см»
+QA шов заварен и остывает, насосы откачивают воду; сирена смолкла | t 88.5 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (37.6, -26.4, 81.3) · игрок (-4.00, -3.40) · реактор [25, 20, 25, 15, 10] 49° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · Вода: мостик 10 см · спуск 2
+QA скриншот 18-lab-flasks: нет картинки (headless) · строка 2: «Крупный хищник замер и смотрит на корабль — его манит свет» · строка 3: «Вода: мостик 10 см»
+QA скриншот 18a-lab-ring: нет картинки (headless) · строка 2: «Крупный хищник замер и смотрит на корабль — его манит свет» · строка 3: «Вода: мостик 9 см»
+QA кольцо-светильник MOD-020 на потолке лаборатории: голубая вставка, металлическая панель внутри | t 89.1 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (37.7, -26.4, 81.5) · игрок (0.00, 8.60) · реактор [25, 20, 25, 15, 10] 51° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · Вода: мостик 9 см · спуск 2
+QA лаборатория: образец из трюма в колбе 1, кнопка «Колба» | t 89.8 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (37.8, -26.4, 81.6) · игрок (-2.90, 12.40) · реактор [25, 20, 25, 15, 10] 54° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · Вода: мостик 8 см · спуск 2
+QA скриншот 19-lab-journal: нет картинки (headless) · строка 2: «Архив: передача «Ковчега-2», полученная Землёй» · строка 3: «Вода: мостик 7 см»
+QA журнал: нажатие со сводки — бортовой архив, «АРХИВ · ПЕРЕДАЧА К-2 · 1 / 2», подпись «Передача К-2. Получено на Земле» и три строки передачи (#825) | t 90.4 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (37.9, -26.4, 81.8) · игрок (2.00, 12.75) · реактор [25, 20, 25, 15, 10] 57° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · Вода: мостик 7 см · спуск 2
+QA скриншот 20-scanner: нет картинки (headless) · строка 2: «Крупный хищник разворачивается к кораблю — его привлёк свет» · строка 3: «Вода: мостик 1 см»
+QA сканер: держать — вид изучен (если рядом есть существа) | t 93.0 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (38.4, -26.4, 82.3) · игрок (3.50, -2.00) · реактор [25, 20, 25, 15, 10] 68° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · Вода: мостик 1 см · спуск 2
+QA скриншот 21-journal-card: нет картинки (headless) · строка 2: «Архив: передача «Ковчега-2», полученная Землёй. Конец доступного фрагмента» · строка 3: «ПЕРЕГРЕВ 70° · вентиль в машинном, в корму»
+QA журнал: архив 2 / 2 — три строки передачи и «Конец доступного фрагмента», ни одна строка не обрезана | t 93.7 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (38.6, -26.4, 82.5) · игрок (2.00, 12.75) · реактор [25, 20, 25, 15, 10] 70° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 21a-journal-card: нет картинки (headless) · строка 2: «Светляк-полосник: Мелкая рыба с полосами живого света. Держится стаями у кораллов и светится ярче, когда стая напугана.» · строка 3: «ПЕРЕГРЕВ 73° · вентиль в машинном, в корму»
+QA журнал: дальше — карточка изученного вида (имя, наблюдения), без видов — сводка | t 94.3 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (38.7, -26.4, 82.6) · игрок (2.00, 12.75) · реактор [25, 20, 25, 15, 10] 73° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 21-wear: нет картинки (headless) · строка 2: «Крупный хищник укусил корпус» · строка 3: «ПЕРЕГРЕВ 75° · вентиль в машинном, в корму»
+QA корпус 30 % (ART-074): сверху по левой стене мостика тёмные потёки, у борта на полу мокрая полоса; у пульта энергии и рамки окна сухо; не похоже на пробоину, без красного | t 94.8 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (38.8, -26.4, 82.8) · игрок (-1.00, -1.00) · реактор [25, 20, 25, 15, 10] 75° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 21-wear-drops: нет картинки (headless) · строка 2: «Крупный хищник укусил корпус» · строка 3: «ПЕРЕГРЕВ 82° · держите «Вентиль»»
+QA корпус 15 % (ART-074, частицы): в машинном у бортов редкие тонкие капли с потолка, над маховиком вентиля тонкий бледный шлейф пара (не струя ART-071); на мостике раз в 9 с короткий пакет янтарных искр у пульта энергии; без огней, кадр/с как на 21-wear | t 96.3 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (39.1, -26.4, 83.1) · игрок (0.60, 18.60) · реактор [25, 20, 25, 15, 10] 82° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA конденсат ART-077 (корпус 15 %): у рамы носовых окон мелкие капли и тонкие дорожки, глубже 20 м больше, к 45 м иглы инея в углах; центр окон чистый, без белой плёнки; нагрев реактора выше 35° их медленно сушит — оценить | t 96.3 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (39.1, -26.4, 83.1) · игрок (0.60, 18.60) · реактор [25, 20, 25, 15, 10] 82° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2
+QA скриншот 21a-vent: нет картинки (headless) · строка 2: «Экипаж поднялся наверх: очки 83» · строка 3: «ПЕРЕГРЕВ 90° · вентиль в машинном, в корму»
+QA продувка при всплытии (ART-063): над сервисными крышками на спине корпуса поднимаются короткие серии пузырей, гаснут у льда; без свечения | t 98.3 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (39.5, -26.4, 83.5) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 90° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2 · маршрут «Рифовый сад» пройден · итог забега
+QA скриншот 21b-surface-damage: нет картинки (headless) · строка 2: «На светящиеся споры слетаются рыбы» · строка 3: «ПЕРЕГРЕВ 97° · вентиль в машинном, в корму»
+QA вид с борта при всплытии, корпус 30 %: на обшивке сколы, царапины, вмятины, кольца присосок, заплатки (ART-049); силуэт и окна читаются | t 100.1 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (39.8, -26.4, 84.0) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 97° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2 · маршрут «Рифовый сад» пройден · итог забега
+QA скриншот 22-itog: нет картинки (headless) · строка 2: «Крупный хищник обходит колонию медуз стороной» · строка 3: «АВАРИЙНЫЙ СБРОС · 6 с»
+QA наверх: после вида с борта над голостолом подложка «ЗАБЕГ ЗАВЕРШЁН» и четыре строки — Образцы / Виды / Места / Пробоины, рельеф погас; справа панель — время, спуски, маршруты, корпус, очки | t 107.1 с · на ногах · свет вкл · глубина 26.4 м · ход 0.00 м/с · курс 95° · корабль (41.2, -26.4, 85.6) · игрок (1.60, -1.20) · реактор [25, 20, 25, 15, 10] 100° сброс · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · спуск 2 · маршрут «Рифовый сад» пройден · итог забега
+QA скриншот 23-helm-busy: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «На светящиеся споры слетаются рыбы»
+QA за штурвалом сидит сонарщик: на кнопке «Занято», нажатие — «Штурвал занят: Сонарщик», свой игрок не сел; над колесом — метка «Занято» с замком и табличкой «С Сонарщик», над его головой таблички нет | t 108.2 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.2, -30.0, 95.2) · игрок (0.60, -3.30) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 24-mate-stands: нет картинки (headless) · строка 2: «до дна 12 м · курс 0° · прожектор вкл · реактор 100/100» · строка 3: «Вы за штурвалом»
+QA сонарщик встал своей кнопкой (стоит за креслом), штурвал свободен — свой игрок сел | t 109.1 с · за штурвалом · свет вкл · глубина 29.9 м · ход 0.00 м/с · курс 0° · корабль (0.4, -29.9, 95.4) · игрок (0.60, -3.30) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 25-power-busy: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Пульт энергии занят: Инженер»
+QA инженер своей кнопкой встал к пульту энергии: на кнопке «Занято», нажатие — «Пульт энергии занят: Инженер»; над пультом — метка «Занято» с замком и табличкой «И Инженер» | t 110.3 с · на ногах · свет вкл · глубина 29.7 м · ход 0.00 м/с · курс 0° · корабль (0.6, -29.7, 95.7) · игрок (-3.30, -1.30) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 26-mate-gone: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Папоротник-спираль разворачивает листья к свету прожектора» · в очереди: «Крупный хищник обходит колонию медуз стороной»
+QA инженер у пульта отключился, как гость сети: в экипаже его нет, метки «Занято» над пультом нет; на последнем месте — полупрозрачная фигура (0,35) с табличкой «Нет связи»; сверху по центру плашка «Инженер отключился» и «Роль свободна · пост освобождён» (4 с) | t 111.3 с · на ногах · свет вкл · глубина 29.6 м · ход 0.00 м/с · курс 0° · корабль (0.8, -29.6, 95.9) · игрок (-3.30, -1.30) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 26a-mate-ping: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Стайка круглых рыбок рассыпается от песка рядом — там кто-то прячется»
+QA сонарщик нажал свою кнопку у голостола (как гость сети): импульс хоста — по голограмме идёт волна, «Сонар: контактов N» на приборах; у гостя в коопе — та же волна и отметки, шаг подсказок «Сонар» засчитан (на двух телефонах) | t 112.5 с · на ногах · свет вкл · глубина 29.6 м · ход 0.00 м/с · курс 0° · корабль (1.0, -29.6, 96.2) · игрок (0.00, 0.90) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс)
+QA скриншот 26b-mate-weld: нет картинки (headless) · строка 2: «Крупный хищник замер и смотрит на корабль — его манит свет» · строка 3: «ПРОБОИНА · вода 4 см · держите «Сварка»»
+QA товарищ-инженер держит кнопку у пробоины мостика (как гость сети), камера сбоку, не в голове товарища (#602), плашка «отключился» уже погасла: резак у шва, искры, заплатка растёт; свой экран не затемнён щитком — варит не он | t 115.0 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.5, -29.5, 96.8) · игрок (-1.30, -2.40) · реактор [30, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МОСТИК · вода 4 см
+QA кампания (#824): место у Каменного цветка 01 сохранено, как автосохранение — сюда вернёт гибель | t 115.0 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.0, -30.0, -30.0) · игрок (-1.30, -2.40) · реактор [30, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · ПРОБОИНА · МОСТИК · вода 4 см
+QA скриншот 27-wreck: нет картинки (headless) · строка 2: «Крупный хищник замер и смотрит на корабль — его манит свет» · строка 3: «ПРОБОИНА · вода 6 см · держите «Сварка»»
+QA корпус разрушен (ART-036): трещины по верхним углам, затемнение к краям, янтарное «Корпус разрушен» и «Ковчег вернётся к последнему сохранению» по центру (#824); плафоны мостика погасли, крестовины и кнопки нет | t 116.2 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (-1.30, -2.40) · реактор [30, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс · ПРОБОИНА · МОСТИК · вода 6 см
+QA скриншот 28-after-wreck: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA после шторки: загрузка последнего сохранения (#824) — без облёта, Ковчег у Каменного цветка 01, корпус и заряд как при сохранении; на приборах «Корпус разрушен. Ковчег у последнего сохранения»; крестовина и кнопка снова на экране | t 119.0 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.1, -30.0, -29.9) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 28a-ekonomno: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA предложение «Экономно» (ART-044), как после нескольких секунд низких кадр/с: затемнённая сцена, окно «Телефон не справляется» / «Включить «Экономно»?» / «Меньше деталей — плавнее игра», голубая «Да» и «Нет»; само в прогоне не открывается | t 119.3 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA «Нет»: окно закрылось, уровень остался прежним; в этом сеансе и после перезапуска больше не предлагается | t 119.8 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 92 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29-pause: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA пауза (ART-037, системная «Назад»): затемнённая сцена, «Пауза», голубая «Продолжить», «Схема корабля», «Сохранить» (в прогоне погашена), «Новый забег», «Настройки», «Выйти в меню»; игра стоит | t 120.1 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29-shema: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA схема корабля (ART-042) из паузы: вид сверху, нос влево — мостик, коридор, лаборатория, машинное, трюм; люки — разрыв с голубыми торцами (закрытый — светлая створка и «Люк закрыт»), значки постов, своя голубая отметка «Вы здесь» там, где стоит игрок, легенда и линейка 5 м; читаются ли значки 48 px и подписи на 6" | t 120.5 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29-nastrojki: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA настройки (ART-037): громкость 70 %, свайп 1,0×, «Камера с борта» Вкл, «Графика» и «Сбросить сохранение» рядом, «Назад»; ползунки ведёт палец — проверить громкость и поворот взгляда | t 121.4 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 93 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29-grafika: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Настройки · Графика» (ART-044): «Обычно» выделено, строки «Средняя / Умеренно / Простые / Полное», «Показывать кадры/с» Вкл. | t 122.3 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 94 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA графика «Экономно»: MSAA 2×, масштаб 1,00, тени выкл · видеокарта —
+QA графика «Экономно»: MSAA выкл, масштаб 0,75, тени выкл · видеокарта —
+QA скриншот 29-grafika-ekonomno: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Экономно»: «Ближе / Меньше / Выключены / Снижено»; сравнить кадр/с с «Обычно» в строке лога | t 123.5 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 95 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA графика «Красиво»: MSAA выкл, масштаб 0,75, тени 4 · видеокарта —
+QA графика «Красиво»: MSAA 4×, масштаб 1,00, тени 4 · видеокарта —
+QA скриншот 29-grafika-krasivo: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Красиво»: 4× MSAA, 4 каскада тени, «Подробные» | t 124.6 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 96 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA графика «Обычно»: MSAA 4×, масштаб 1,00, тени 2 · видеокарта —
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA скриншот 29-grafika-obychno: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA снова «Обычно»: кадр смены уровня (MSAA 4×→2×, тени, капли на стекле) — его худший кадр теперь в этой строке, а не в «29-golos» | t 125.8 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 96 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29-golos: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Настройки · Голос» (ART-041): громкость товарищей 70 %, микрофон «Разрешён» на телефоне (на эмуляторе без разрешения — «Нет доступа», #876), «Нажать и держать» выделено, подпись режима, «Звук товарищей: вкл.», «Микрофон: вкл.» | t 126.7 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29-golos-po-golosu: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «По голосу» выделено, подпись «По голосу: передача при вашей речи», «Звук товарищей: выкл.»; читаемость на 6" | t 127.3 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 97 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29-zvuk: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Настройки · Звук»: шесть ползунков шин в две колонки, «Музыка» 50 % после касания середины, остальные 100 %; подпись про общую громкость; на 6" не налезает | t 128.8 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 99 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29a-pause-new: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA подтверждение «Начать новый забег?» / «Текущий забег будет потерян.», «Да» и выделенная «Нет» | t 129.8 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -30.0, -29.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 99 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29b-pause-exit: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA скриншот 29c-menu-again: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Выйти в меню» → «Да»: снова главное меню на фоне заставки | t 131.1 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 100 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29g-zhurnal: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Журнал экспедиции» (ART-047): карта «Подлёдный сад» с 11 местами (посещённые за прогон — голубой контур и галочка), сводка — видов изучено N из каталога, образцы, забеги, рекорд глубины; под картой «Посещено n из 11» и «Дальше: …». Читается ли на 6" с вытянутой руки | t 131.5 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 100 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29h-zhurnal-vid: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA Журнал: касание первой ячейки сетки видов — изученный за прогон светляк открывает карточку (имя, «Наблюдений n из 3», последнее наблюдение, «Закрыть»), неизученный — «Изучите вид сканером» в ячейке. «Новое» у изученного снимается открытием карточки | t 132.0 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 101 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29i-zhurnal-dalee: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA Журнал: «Далее» — вторая страница видов «Виды · 7–12 из N», «2 / N», «Ранее» стала активной; «Закрыть» убрала карточку, журнал остался | t 132.9 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 101 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29i2-zhurnal-uznano: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA Журнал: вкладка «Узнано · n / 8» (#825) — на месте сетки видов строки узнанного в слое (значок места и строка, новое сверху, по 3 на страницу) или «Пока ничего не узнано»; «1 / n» и «Ранее»/«Далее» — по этой вкладке. Строки читаются ли на 6" | t 133.3 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29j-sbor-vhod: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Экипаж» → поиск забегов (ART-028): «СБОР ЭКИПАЖА», «Одна сеть Wi-Fi · ищем забеги…», «Ищем забеги…», две строки про Wi-Fi, внизу голубая «Создать забег», «По адресу», «Обновить список»; «Подключиться» вверху голубая | t 134.5 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29l-sbor-nikogo: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA через 3 с: «Никого нет», «поиск завершён» (если в Wi-Fi есть чужой забег Погружения — строка «Забег «…»» с «Подключиться»: так тоже верно, отметить в отчёте) | t 137.7 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA «Обновить список» — снова «Ищем забеги…» | t 138.2 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29d-adres: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Экипаж» → «Войти по адресу» (ART-039): поле с 127.0.0.1 и курсором, «В одной сети с хостом», голубая «Войти», клавиатура 3×4 справа, «Назад» вверху; цифры читаются с вытянутой руки | t 140.3 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 107 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29e-adres-connecting: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Войти»: «Подключаемся…», кнопка — «Отмена», клавиши погашены | t 140.7 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 107 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29f-adres-no-answer: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA хоста нет: «Нет ответа» под полем, адрес остался, «Войти» снова голубая | t 146.2 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 111 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA «Назад» с экрана адреса — снова вход сбора экипажа | t 146.5 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 111 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 29k-sbor-host: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Корпус разрушен. Ковчег у последнего сохранения»
+QA «Создать забег»: комната хоста — «Ваш адрес» с адресом телефона в Wi-Fi (или «Нет адреса сети»), Игрок 1 · вы · хост без роли, «Выбрать роль» у всех четырёх, «Назад» вверху | t 147.2 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 111 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA «Назад» из комнаты — вход (забег закрыт), ещё «Назад» — главное меню | t 147.8 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -30.0, 95.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 112 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA «Погрузиться» после выхода в меню: новый забег с облёта | t 148.9 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.2, -30.0, 95.3) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 112 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA у сонара: тревоги нового забега сняты, карточки с нуля — тревога по дороге не свернула карточку в «?» (#1018) | t 149.1 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.2, -30.0, 95.3) · игрок (0.00, 0.30) · реактор [30, 20, 25, 15, 10] 0° · 112 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 30-kartochka-sonar: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA карточка роли ART-045 (30, новый забег после меню; пробоину от случайного укуса закрыли — под тревогой карточка прячется, #882): за голостолом, товарищей вплотную к камере нет; слева сверху карточка «Сонар» — значок, буква С в круге, три строки, голубая кнопка «Понятно»; не на строке приборов и не на крестовине; читается за 2 с на 6" — оценить | t 149.4 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.3, -30.0, 95.4) · игрок (0.00, 0.30) · реактор [30, 20, 25, 15, 10] 0° · 111 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 31-svyaz: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA связь ART-040 (31): внизу по центру плашка — кружок И, «Инженер · экипаж», «Сбросьте ход, перегрев», «Код: <слово>», кнопка «Спросить код»; крестовина, «Действие», «Вверх/Вниз» не перекрыты; штрихи справа шевелятся, пока идёт речь — оценить | t 150.0 с · на ногах · свет вкл · глубина 29.8 м · ход 0.00 м/с · курс 0° · корабль (0.4, -29.8, 95.5) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 111 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 31a-kod-sovpal: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Живой камень отступает: панцирь донного краба весь в иглах»
+QA скриншот 31b-kod-net: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Крупный хищник замер и смотрит на корабль — его манит свет»
+QA подделка (31b): та же плашка, «Пилот», «Дайте импульс сонара», нижняя строка «Код: …» вместо слова | t 158.4 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (2.1, -29.5, 97.4) · игрок (0.00, 0.82) · реактор [30, 20, 25, 15, 10] 0° · 111 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 31c-chuzhoj-kod: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Крупный хищник замер и смотрит на корабль — его манит свет» · в очереди: «Стайка круглых рыбок пасётся на светящемся мху»
+QA скриншот 31d-ne-nash: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Крупный хищник замер и смотрит на корабль — его манит свет» · в очереди: «Стайка круглых рыбок пасётся на светящемся мху»
+QA проверка подделки (31c→31d): «Код: <чужое>» и «Код не совпал», затем «Связь · Это был не наш» и голубая «Понятно»; ничего красного | t 161.4 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (2.6, -29.4, 98.1) · игрок (0.00, 1.14) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA «Понятно» закрыла плашку связи | t 162.1 с · на ногах · свет вкл · глубина 29.4 м · ход 0.00 м/с · курс 0° · корабль (2.8, -29.4, 98.3) · игрок (0.00, 1.54) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 32-kaustiki: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «noclip вкл — крестовина ведёт по взгляду, можно выйти с корабля»
+QA каустики под трещинами льда (32, по issue #445): корабль стоит на 20 м под открытыми трещинами, взгляд из-под днища на дно справа от корабля; на светлом дне сеть светлых нитей, она медленно колышется; тёмный прямоугольник — тень корабля; дно не выбелено — оценить | t 162.4 с · на ногах · свет вкл · глубина 20.0 м · ход 0.00 м/с · курс 0° · корабль (38.1, -20.0, -24.9) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 32-kamni: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Стайка круглых рыбок пасётся на светящемся мху»
+QA камни на дне (эпик #639): корабль у дна под стартом, взгляд из-под днища вперёд-вниз; на дне россыпь неровных камней 0,25…1 м — в луче прожектора серые со светом, вне луча тёмные; гуще на гальке, на песке редко; не светятся (светятся только образцы) — оценить, видно ли и не мешают ли | t 163.4 с · на ногах · свет вкл · глубина 34.0 м · ход 0.00 м/с · курс 0° · корабль (-8.8, -34.0, 62.2) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 32-rakushki: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Ходячий риф неспешно бредёт по отмели, на спине у него риф»
+QA ракушки на дне (эпик #639): корабль в 5 м над песком у (40, 22), взгляд из-под днища вперёд-вниз; среди камней — светлые ребристые створки 0,15…0,4 м пятнами-наносами; в луче прожектора бледно-кремовые, не светятся сами (светятся только образцы) — оценить, видно ли и не рябит ли | t 164.4 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 0° · корабль (40.2, -38.0, 22.2) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 126 мс
+QA скриншот 32-kochki: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Ходячий риф неспешно бредёт по отмели, на спине у него риф»
+QA кочки водорослей на дне (эпик #639, «MultiMesh для мелочи»): корабль в 6 м над илом у (60, −120), взгляд из-под днища вперёд-вниз; среди камней и створок — низкие бурые пучки жёстких лопастей 0,3…0,75 м лужайками, гуще на тёмном иле; не светятся, не мигают, не висят над дном — оценить, видно ли и не слишком ли темно | t 165.4 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (60.2, -30.0, -119.8) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 128 мс
+QA скриншот 32b-organ: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Морской ёж объедает ленточник до стеблей» · в очереди: «Новое наблюдение: светляк-полосник»
+QA скриншот 32c-organ-vydoh: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Новое наблюдение: светляк-полосник»
+QA выдох трубного органа (32b→32c, по PR #729): корабль стоит над губкой у (52, 30), взгляд из-под днища вперёд-вниз на семь труб; над устьями в такт гулу (≈ 3,7 с) встают маленькие бледные облачка мути, растут, поднимаются и тают по течению; труба дышит не все сразу; облачка не квадратные, не мерцают, не чёрные пятна; заметность на телефоне — оценить | t 167.6 с · на ногах · свет вкл · глубина 25.0 м · ход 0.00 м/с · курс 0° · корабль (52.4, -25.0, 37.5) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 128 мс
+QA скриншот 32d-zavod: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Новое наблюдение: светляк-полосник»
+QA Тихая заводь 09 (#831): корабль в кармане разворота носом на юг (+Z), взгляд из-под днища; по краю кармана — роща ленточника с ежами слева, куст огнецвета с веерником посередине, трубы органа справа вдали; середина кармана — пустой песок, ничто не стоит на пути корабля | t 168.6 с · на ногах · свет вкл · глубина 40.0 м · ход 0.00 м/с · курс 180° · корабль (-81.8, -40.0, 150.2) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 128 мс
+QA скриншот 32e-pole-08: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Новое наблюдение: светляк-полосник»
+QA Наблюдение поля 08 (#831, часть 2): корабль у гребня к северу от площадки носом на юг (−Z); впереди-внизу — одинокий кружевной веерник поперёк течения; строка приборов здесь не проверяется — сообщение прошлого места держится 4,2 с; жизни мало — ни стай, ни рощ, ни кустов, песок гребня открыт | t 169.6 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 0° · корабль (-237.8, -38.0, -149.8) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 146 мс
+QA скриншот 32e2-pole-ritm: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Сонар: на западе ровный ритм — удар каждые 2,4 с. Мелкие проходят, крупные у пояса разворачиваются»
+QA Ритм поля 08 (#833, часть 2): корабль на площадке 08 носом на запад, импульс сонара — на приборах «Сонар: на западе ровный ритм — удар каждые 2,4 с. Мелкие проходят, крупные у пояса разворачиваются»; само поле в окне не светится | t 170.1 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 270° · корабль (-249.9, -38.0, -204.9) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 146 мс
+QA скриншот 32f-vrata-07: нет картинки (headless) · строка 2: «Терраса врат: сканер 0 / 3 · реактор 100/100» · строка 3: «Терраса врат — на месте. Сканер: прочитайте 3 гнезда арки»
+QA Терраса врат 07 (#831, часть 3): корабль на террасе носом к −Z, туда, где встанет арка; по краям окна вдали — две рощи ленточника с ежами (рама позади арки), середина открыта — дно уходит вниз жёлобом (пол 66 м, #1757), ни стай, ни кустов на месте арки | t 171.1 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 0° · корабль (-99.8, -38.0, -214.8) · игрок (0.00, 0.50) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32g-kosti-skan: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Сканер: кость почти целиком заместил минерал, риф на ней тонкий и молодой. Лежит здесь очень давно.»
+QA Кости 04 (#840, по issue #967): корабль в 20 м от клетки, 13 м над дном, биолог стоит у сканера 3,6 с, кнопку не держит (иначе через 3 с «Новый вид» второй цели перебивает строку) — на приборах «Сканер: кость почти целиком заместил минерал, риф на ней тонкий и молодой. Лежит здесь очень давно.» (один раз за забег) | t 174.7 с · на ногах · свет вкл · глубина 32.0 м · ход 0.00 м/с · курс 270° · корабль (-9.3, -32.0, -147.2) · игрок (3.50, -2.00) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32h-rakovina-osmotr: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Раковина древних — постройка: гнёзда и рельеф сходятся.»
+QA Раковина 03 (#835): корабль в 22 м западнее Раковины, импульс сонара и сканер биолога 3,5 с — на приборах «Раковина древних — постройка: гнёзда и рельеф сходятся.», знание «осмотр 03» | t 178.8 с · на ногах · свет вкл · глубина 33.9 м · ход 0.00 м/с · курс 90° · корабль (140.8, -33.9, -35.1) · игрок (3.50, -2.00) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA к 32h2 (по issue #1052): глаз над пультом пилота (полёт, 2,3 м над полом мостика) — Раковина в среднем окне целиком, пульт и штурвал ниже неё | t 178.8 с · на ногах · свет вкл · глубина 33.9 м · ход 0.00 м/с · курс 90° · корабль (140.8, -33.9, -35.1) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 110 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32h2-rakovina-okno: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «noclip вкл — крестовина ведёт по взгляду, можно выйти с корабля»
+QA Раковина 03 в носовом окне (#1047, отчёт 2026-10-31-0330): корабль носом к Раковине в 22 м, глаз над пультом, взгляд в окно вниз — каменная раковина в середине окна; по камню сверху ползут светлые сетчатые блики каустик (как на песке под трещинами), снизу и в тени их нет; блики не мерцают пятнами, не квадратные | t 179.8 с · на ногах · свет вкл · глубина 33.8 м · ход 0.00 м/с · курс 90° · корабль (141.0, -33.8, -34.8) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA к 32i–32m (по issue #967): от сканера — к носовому окну, корабль дальше ставится носом к месту, снимки — видом в окно | t 179.8 с · на ногах · свет вкл · глубина 33.8 м · ход 0.00 м/с · курс 90° · корабль (141.0, -33.8, -34.8) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32i-kurilshchik-znak: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Вода теплеет: впереди шлейф Чёрного курильщика. Обходите сбоку — у жерл перегреется реактор.»
+QA Тени мест (Б1, поток Б): на телефоне (Forward Mobile) порода курильщика 02 на 32i/32j и Каменный цветок 01 на 32l/32m отбрасывают тень света сквозь лёд на дно у подножия; пузыри и марево — без тени. В облаке/Compatibility теней нет. Отметить, видна ли тень и не просел ли кадр/с | t 180.3 с · на ногах · свет вкл · глубина 31.1 м · ход 0.00 м/с · курс 180° · корабль (-125.9, -31.1, -24.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA Курильщик 02 (#835): корабль в 70 м севернее жерла, носом к нему — столб пузырей виден впереди, на приборах «Вода теплеет: впереди шлейф Чёрного курильщика. Обходите сбоку — у жерл перегреется реактор.»; перегрева ещё нет (он ближе 45 м). Если строку сразу сменила другая строка мира (скат, веерник) — отметить в отчёте | t 180.3 с · на ногах · свет вкл · глубина 31.1 м · ход 0.00 м/с · курс 180° · корабль (-125.9, -31.1, -24.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32j-kurilshchik-veerniki: нет картинки (headless) · строка 2: «Кружевной веер у курильщика повёрнут к жерлу — у дна вода тянется к трубам. Обходите сбоку» · строка 3: «ПЕРЕГРЕВ 51° · вентиль в машинном, в корму»
+QA Курильщик 02 (#835, часть 2б): корабль в 36 м восточнее жерла, носом к нему — кружевные веера у труб стоят плоскостью к жерлу, а не поперёк течения (как у огнецвета); на приборах «Кружевной веер у курильщика повёрнут к жерлу — у дна вода тянется к трубам. Обходите сбоку» (по issue #954: строка приходит через 5 с у вееров, после «Перегрев реактора»; свой отсчёт, строка у старта её не гасит; по issue #982: снимок через 6,4 с — строка мира перед ней (монетники) держит её до 1 с в очереди). Видны ли веера на фоне труб — оценить | t 186.7 с · на ногах · свет вкл · глубина 32.0 м · ход 0.00 м/с · курс 270° · корабль (-88.8, -32.0, 52.5) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 51° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32k-stekloust-glaz: нет картинки (headless) · строка 2: «В расщелине у трещины — красный глаз. Обходите стороной: ближе 28 м существо бросится к стеклу.» · строка 3: «ПЕРЕГРЕВ 53° · вентиль в машинном, в корму»
+QA Стеклоуст у трещины 02↔01 (#834): корабль на 40 м (с 32 м логово в ложбине закрывает гребень дюны) в 45 м от логова, носом к нему — в расщелине впереди за светлыми камнями видно красное пятно глаза (#970), на приборах «В расщелине у трещины — красный глаз. Обходите стороной: ближе 28 м существо бросится к стеклу.» (стеклоуст не изучен — без имени, #1784); к стеклу он не плывёт. Других логов у пути 00→01 и у Каменного цветка больше нет. Виден ли глаз с 45 м — оценить | t 187.2 с · на ногах · свет вкл · глубина 35.8 м · ход 0.00 м/с · курс 248° · корабль (-19.9, -35.8, -24.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 53° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32l-cvetok-gasnet: нет картинки (headless) · строка 2: «Каменный цветок гасит огни после импульса сонара — в тишине разгорится снова» · строка 3: «ПЕРЕГРЕВ 60° · вентиль в машинном, в корму»
+QA Каменный цветок 01 (#834, часть 2а): корабль в 36 м южнее цветка, носом к нему, импульс сонара — розовые кончики гаснут, на приборах «Каменный цветок гасит огни после импульса сонара — в тишине разгорится снова» (строку может сразу сменить «… услышал сонар и кружит у внешнего края рифа — в риф он не заходит») | t 188.7 с · на ногах · свет вкл · глубина 32.0 м · ход 0.00 м/с · курс 0° · корабль (40.3, -32.0, -13.7) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 60° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32m-cvetok-rif: нет картинки (headless) · строка 2: «» · строка 3: «ПЕРЕГРЕВ 89° · вентиль в машинном, в корму»
+QA Риф у Каменного цветка (#834, часть 2б): корабль в рифе, в 18 м южнее цветка. Серпохвост после импульса подходит к краю рифа (42 м от цветка) со своей стороны и в риф не заходит, на корабль в рифе не бросается; стаи у кроны, если он ближе 50 м, прячутся в чашу — «…стая у Каменного цветка прячется в крону — где-то рядом хищник». Укусов за 6 с нет | t 194.7 с · на ногах · свет вкл · глубина 32.0 м · ход 0.00 м/с · курс 0° · корабль (41.2, -32.0, -30.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 89° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA к 33 (по issue #967): перегрев с курильщика 02 (32j) держится до конца — на пульте никто не режет нагрузку 100/60; остужаем, чтобы конденсат снимался на холодном реакторе (ART-077: нагрев выше 35° сушит капли) | t 194.7 с · на ногах · свет вкл · глубина 32.0 м · ход 0.00 м/с · курс 0° · корабль (41.2, -32.0, -30.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32n-mol-kolodec: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Гигантский скат поёт где-то справа — низкий голос слышен сквозь корпус»
+QA Ледяная моль у Светового колодца 05 (#836, часть 2): корабль в 20 м восточнее колодца, носом к нему, прожектор включён. Под льдом впереди — россыпь бледных бликов (три облака рачков), в луче их больше и они ярче; без света почти не видны. Запомнить кадр/с у колодца (240 карточек одним вызовом, «Экономно» — 80); по issue #994: левое окно не залито белым — столб вблизи тает, в окне мягкий луч | t 198.7 с · на ногах · свет вкл · глубина 14.0 м · ход 0.00 м/с · курс 270° · корабль (-149.2, -14.0, -71.1) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA Инеевая бахрома у колодца 05 (#836, часть 6): в среднем и правом окне со льда свисают тонкие бледно-голубые нити 8–20 м (48 нитей тремя группами, середина трещины открыта), концы медленно качаются; незадетые почти не светятся. Отметить, читаются ли нити как мягкие живые пряди, а не сосульки, и кадр/с (один вызов, «Экономно» — 24 нити) | t 198.7 с · на ногах · свет вкл · глубина 14.0 м · ход 0.00 м/с · курс 270° · корабль (-149.2, -14.0, -71.1) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 32o-mol-steklo: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «На спине гигантского ската катаются рыбы-прилипалы»
+QA Моль на стекле (#836, часть 4): за 25 с у колодца рачки из луча садятся на наружное стекло — бледные точки снаружи окна, гуще у боковых стоек, середина почти чистая (до 60, «Экономно» — 16); на интерфейс и табло не ложатся. Свет выключить — за несколько секунд слетают | t 223.7 с · на ногах · свет вкл · глубина 14.0 м · ход 0.00 м/с · курс 270° · корабль (-143.1, -14.0, -68.2) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA к 33: встал у самых окон, товарищи позади — стекло не заслонено (отчёт 2026-10-26-1233, замечание 4); ждём 4,5 с — сообщение «noclip выкл» (4,2 с) сходит до снимка (отчёт 2026-10-26-1440, замечание 3) | t 223.7 с · на ногах · свет вкл · глубина 45.0 м · ход 0.00 м/с · курс 270° · корабль (220.0, -45.0, -80.0) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 33-kondensat-obychno: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA конденсат ART-077 на «Обычно» (45 м, корпус 30 %): капли у рамы плёнкой, иней в углах; запомнить кадр/с | t 228.2 с · на ногах · свет вкл · глубина 45.0 м · ход 0.00 м/с · курс 270° · корабль (221.2, -45.0, -80.5) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 150 мс
+QA скриншот 34-spusk-10: нет картинки (headless) · строка 2: «Спуск к лесу · реактор 100/100» · строка 3: «Впереди более глубокий слой. Решение — у голостола»
+QA переход у 10 (#828, часть 1): корабль у «Спуска к лесу» — на приборах «Впереди более глубокий слой. Решение — у голостола», у голостола кнопка «Спуск» (#1362) | t 228.7 с · на ногах · свет вкл · глубина 290.0 м · ход 0.00 м/с · курс 270° · корабль (560.1, -290.0, 199.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс
+QA скриншот 34o-korma-10: нет картинки (headless) · строка 2: «Спуск к лесу · реактор 100/100» · строка 3: «Впереди более глубокий слой. Решение — у голостола»
+QA днище у 10 снаружи (#1481): корабль опущен на нижний предел хода над котловиной, камера с борта над кормой слева. У камеры — свет тестера (только в прогоне, #1481): корпус и грунт под ним освещены, корма, рули и нижние стабилизаторы над грунтом, силуэт не врезается в линию дна. Глубина в строке лога — нижний предел хода здесь (в облаке 301 м) | t 229.2 с · на ногах · свет вкл · глубина 301.4 м · ход 0.00 м/с · курс 270° · корабль (560.3, -301.4, 199.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс
+QA ушли от спуска, не решив: «Спуск позади: голосование закрыто», у голостола снова «Маршрут» | t 229.5 с · на ногах · свет вкл · глубина 45.0 м · ход 0.00 м/с · курс 270° · корабль (220.1, -45.0, -80.0) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс
+QA скриншот 34a-spusk-panel: нет картинки (headless) · строка 2: «Спуск к лесу · реактор 100/100» · строка 3: «Впереди более глубокий слой. Решение — у голостола»
+QA панель спуска у 10 (#1362): справа «Спуск к Кристальному лесу», «глубже 300 м · вернуться сюда можно», блок «Слой 1 — не узнано» (янтарь — врата 07 и Раковина 03, приглушённо — поле 08), две строки мнений (корпус 30 % — пилот «против» янтарём первым), подвал «вниз — спуститься» (#1970: кегль не мельче 10 sp, строки в рамке); низ панели не касается кнопки «Позже»; над столом одно поле «ВНИЗ» без «НАВЕРХ». Перед снимком нажали «вверх» — ничего не случилось. Читается ли блок «не узнано» на 6" | t 230.8 с · на ногах · свет вкл · глубина 290.0 м · ход 0.00 м/с · курс 270° · корабль (560.3, -290.0, 199.8) · игрок (1.60, -1.20) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс
+QA скриншот 34b-les-ekran: нет картинки (headless) · строка 2: «Спуск к лесу · реактор 100/100» · строка 3: «Спуск к Кристальному лесу»
+QA у 10 решили «глубже» (#828, часть 2б): экран темнеет за 2 с, на тёмном по центру «Кристальный лес» бирюзой и под ним «Слой в разработке. «Ковчег» возвращается к спуску» — обе строки читаются | t 234.4 с · на ногах · свет вкл · глубина 290.0 м · ход 0.00 м/с · курс 270° · корабль (561.2, -290.0, 199.2) · игрок (1.60, -1.20) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34c-les-vozvrat: нет картинки (headless) · строка 2: «Спуск к лесу · реактор 100/100» · строка 3: ««Ковчег» у спуска 10. Путь к террасе 07 — на запад»
+QA шторка ушла: корабль снова у «Спуска к лесу» (~277 м), носом на запад; на приборах «Сохранено…»/«Ковчег» у спуска 10. Путь к террасе 07 — на запад»; голосование само не открылось | t 238.9 с · на ногах · свет вкл · глубина 276.6 м · ход 0.00 м/с · курс 270° · корабль (530.9, -276.6, 199.3) · игрок (1.60, -1.20) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34d-korka-10: нет картинки (headless) · строка 2: «Спуск к лесу · реактор 100/100» · строка 3: ««Ковчег» у спуска 10. Путь к террасе 07 — на запад»
+QA граница у Спуска 10 (#832, часть 3): корабль на 288 м у границы корки, носом на восток к 10. В окне впереди на дне — пятна бледных друз кварца, кончики светятся холодным голубым, к востоку гуще и ярче; ближе к кораблю (западнее) — голая порода. Само дно в луче за границей — серая порода с бледными пятнами, а не синий песок (#832). Существ Кристального леса нет. Запомнить кадр/с у 10 | t 239.9 с · на ногах · свет вкл · глубина 268.1 м · ход 0.00 м/с · курс 90° · корабль (520.2, -268.1, 199.8) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34d2-korka-luch: нет картинки (headless) · строка 2: «Спуск к лесу · реактор 100/100» · строка 3: «noclip вкл — крестовина ведёт по взгляду, можно выйти с корабля»
+QA дно у 10 в луче (#1045, отчёт 2026-10-31-0330): корабль в центре 10 носом на север вдоль склона (по issue #1052: носом на восток склон уходил вниз из-под луча — пятно было тусклым краем), глаз под днищем в нескольких метрах от дна, взгляд вперёд-вниз, крупное яркое пятно прожектора на дне по центру кадра — за границей корки дно серое с бледными пятнами (порода), а не синий песок; друзы кварца светятся по краям пятна | t 240.4 с · на ногах · свет вкл · глубина 298.0 м · ход 0.00 м/с · курс 0° · корабль (560.1, -298.0, 199.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34e-kraj-06: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «noclip вкл — крестовина ведёт по взгляду, можно выйти с корабля»
+QA Край отмели 06 (#832): корабль на плато западнее бровки, носом на восток, глаз под днищем. В луче впереди — светлое пятно песка, за ним бровка обрывается, по бокам из песка торчат тёмные скальные клинья; дальше — тёмная вода, дна за бровкой не видно. Запомнить кадр/с | t 240.9 с · на ногах · свет вкл · глубина 38.6 м · ход 0.00 м/с · курс 90° · корабль (130.1, -38.6, 89.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34f-sklon: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «noclip вкл — крестовина ведёт по взгляду, можно выйти с корабля»
+QA склон 06→10 на 160 м (#832, #822): корабль в проходе склона, носом на север вдоль склона (на восток склон уходил бы из-под луча, #1052). Почти всё темно — только пятно прожектора на крупной скальной массе с ребром; существ и стай мало (жизнь редеет с глубиной). Запомнить кадр/с на склоне | t 241.4 с · на ногах · свет вкл · глубина 160.0 м · ход 0.00 м/с · курс 0° · корабль (380.1, -160.0, 199.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34g-kormlenie-06: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA группа кормления у Края отмели 06 (#840): корабль над бровкой носом на запад (мох сдвинут на 10 м к востоку, #840 10.11); внизу кадра — тёмные скальные клинья бровки. В луче за кромкой — два пятна светящегося мха (зеленоватое свечение по песку) и на них два-три скребуна; объеденное пятно тусклее. Это единственная жизнь у 06 — видна без увеличения | t 244.4 с · на ногах · свет вкл · глубина 40.0 м · ход 0.00 м/с · курс 270° · корабль (170.7, -40.0, 73.4) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34h-kormlenie-10: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA скребуны у Спуска 10 (#840): корабль на входе в круг спуска, носом на восток-юго-восток, взгляд круто вниз. Внизу по центру, под носом и чуть впереди, — два пятна светящегося зелёного мха на тёмной породе и на них два-три скребуна; выше в кадре, дальше — кварцевая корка с голубыми кончиками. Видна ли группа без увеличения — оценить; это последняя жизнь перед коркой | t 247.4 с · на ногах · свет вкл · глубина 253.3 м · ход 0.00 м/с · курс 115° · корабль (498.7, -253.3, 204.4) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 34g-korma-sklon: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «noclip выкл»
+QA склон 03 → 06 снаружи (#1481, #1374): корабль на середине склона носом на юг к 06 (вниз по склону), опущен на нижний предел хода; камера с борта над кормой слева, у камеры свет тестера (#1481). Корма выше по склону — она и должна быть ближе всего к грунту: рули и стабилизаторы над дном, в грунт не входят; нос над склоном | t 247.9 с · на ногах · свет вкл · глубина 65.2 м · ход 0.00 м/с · курс 180° · корабль (188.1, -65.2, 26.9) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 35-zadacha-07: нет картинки (headless) · строка 2: «до дна 31 м · курс 0° · прожектор вкл · реактор 100/100» · строка 3: «Терраса врат — на месте. Сканер: прочитайте 3 гнезда арки»
+QA задача места 07 (#1635): корабль над террасой врат, свой игрок сел за штурвал до прыжка к 07 — строка 3 приборов «Терраса врат — на месте. Сканер: прочитайте 3 гнезда арки», а не «Вы за штурвалом» (#1635); плашка цели вверху: голубой значок сканера (как на схеме корабля) вместо стрелки и «Терраса врат · сканер 0 / 3» (или «… — ближе N м», если гнёзда дальше 45 м); рамка голубая, текст целиком, значок различим на 6"; не следующая цель маршрута | t 249.8 с · за штурвалом · свет вкл · глубина 35.0 м · ход 0.00 м/с · курс 0° · корабль (-99.7, -35.0, -240.3) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 35-diag-07: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Обратный ход врат неисправен.»
+QA Диагностика 07 (#826, часть 1): корабль над террасой врат на 35 м, биолог держит «Сканер» 3,5 с — на экране сканера «ДИАГНОСТИКА 07 · Гнездо N из 3» и строка перевода, на приборах перевод TXT-001 («Обратный ход врат неисправен.» / «Ретранслятор: нет питания.» / «Изменение настроек требует авторизации.»), на экране после перевода — «Перевод состояния узла» и строки фактов; кнопка «Сканер» читается, текст экрана не вылезает за рамку | t 253.9 с · на ногах · свет вкл · глубина 35.0 м · ход 0.00 м/с · курс 0° · корабль (-98.8, -35.0, -241.2) · игрок (3.50, -2.00) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 35a-arka-07: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Обратный ход врат неисправен.»
+QA Арка врат 07 — модель MOD-023 (#1757; #826, часть 2): корабль в 75 м перед террасой на 33 м, носом на север, над южным склоном жёлоба (пол под аркой 66 м, арка в полный рост 58 м). В окнах — выращенная минеральная арка, не блоки: две опоры по бокам, плечи выступают внутрь над широким проходом, перемычка и гребень сверху; в проходе видно воду насквозь, дно под аркой глубже, чем под кораблём, склоны жёлоба без ступенек. Корабль сквозь опоры и плечи не проходит — ни носом, ни кормой на развороте. Запомнить кадр/с | t 254.4 с · на ногах · свет вкл · глубина 33.0 м · ход 0.00 м/с · курс 0° · корабль (-99.9, -33.0, -165.1) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 106 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 36-ognecvet-do: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: пусто
+QA Куст огнецвета у (−57, 23) (#1401): корабль стоит в 24 м к северо-западу, носом к кусту (логово стеклоуста у (−62, −8) — дальше 28 м от носа: на стекло не бросается, заряд не тянет). Кончики горят оранжевым; перед кустом, на бугре в луче, — ряд каменщиков (светлые трубки по три) с розовыми венчиками наружу | t 267.4 с · на ногах · свет вкл · глубина 30.5 м · ход 0.00 м/с · курс 60° · корабль (-75.0, -30.5, 32.0) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 105 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 36a-ognecvet-prohod: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Донный панцирник объедает светящийся мох» · в очереди: «Ряд трубчатых червей прячет венчики — рядом проходит кто-то крупный»
+QA Серпохвост проходит у вершины куста поперёк взгляда (#1339, #1337): кончики огнецвета тускнеют, ближние к нему гнёзда каменщиков прячут венчики — с той стороны, откуда он пришёл; на приборах «Огнецвет гасит огни — рядом прошёл кто-то крупный» (не «хищник»), корабль стоит тихо | t 273.4 с · на ногах · свет вкл · глубина 30.5 м · ход 0.00 м/с · курс 60° · корабль (-73.8, -30.5, 30.7) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 36b-ognecvet-posle: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Донный краб расколол морского ежа» · в очереди: «Донный краб вплетает иглы морского ежа в панцирь»
+QA Через 28 с после прохода (#1401), корабль снова на месте кадра «до» (течение за 40 с снесло бы его к логову стеклоуста), серпохвост уведён от куста: венчики каменщиков снова снаружи, кончики огнецвета разгорелись | t 301.4 с · на ногах · свет вкл · глубина 30.5 м · ход 0.00 м/с · курс 60° · корабль (-72.6, -30.5, 29.3) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA купольник: OpenPetal 3.5 с · створка 07 была открыта раньше — забыта
+QA скриншот 37-kupolnik-stvorka: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Терраса 07: рабочий открыл створку гнезда»
+QA Купольник у гнезда 07 (#837, клипы ANIM-004): корабль в жёлобе на 58 м южнее правой опоры, носом на северо-восток к её лицу (#1757: гнёзда модели — на лице опоры над полом кармана, под створками), глаз впереди носа над днищем (полёт), взгляд вниз, до гнезда ≈ 26 м. В луче у подножия правой опоры — лиловый купол купольника перед первым гнездом: на лице опоры три створки (две внизу, одна над ними) и правее табличка диагностики, левая нижняя створка приподнята; клип OpenPetal на 3,8 с — верхняя точка подъёма (`EcoDome.LIFT.y`, #837): средний захват поднят над куполом выше всего, тело приподнято, правый держит обод; купол не дёргается, не висит над песком и не уходит в него. Створку сверять числом в строке снимка: «створка гнезда 1: поднята на 58–59° из 60°» или «открыта (60°)» (#1757). Тело арки в луче — без рваных чёрных треугольников (тени прожектора на себя она не бросает) | t 301.7 с · на ногах · свет вкл · глубина 58.0 м · ход 0.00 м/с · курс 63° · корабль (-87.9, -58.0, -210.1) · игрок (0.90, -14.00) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 37a-kupolnik-uhodit: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Терраса 07: рабочий открыл створку гнезда»
+QA Купольник уходит (#837): створка поднята, на приборах «Терраса 07: рабочий открыл створку гнезда» (шаг dome забывает знание — строка есть всегда, #837; в логе у шага — было ли оно); левая нижняя створка на лице опоры открыта (повёрнута вверх, гнездо под ней видно), две другие закрыты; купольник разворачивается от гнезда к востоку сифонами и уходит (клип Swim) вдоль лица опоры — в обход неё к нише (#1757), смена клипа без рывка позы. В строке снимка — «створка гнезда 1: открыта (60°)» | t 304.7 с · на ногах · свет вкл · глубина 58.0 м · ход 0.00 м/с · курс 63° · корабль (-87.3, -58.0, -210.7) · игрок (0.90, -14.00) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA купольник: OpenPetal 3.5 с · створка 07 была открыта раньше — забыта
+QA скриншот 37b-okno-gnezdo: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Терраса 07: рабочий открыл створку гнезда»
+QA Гнездо и купольник из носового окна, без полёта (#1757 — запрос уровней и ГД 13.11: вид из достижимого места): глаз игрока на палубе у носового окна (0,9; −2,9), взгляд вниз на 9°; корабль в жёлобе у правой опоры — центр (−76,9; −215,5), глубина 62 м (нижний предел хода здесь 63,2 м), курс 63°, нос на гнездо 1, от центра до гнезда 28 м (от носа ≈ 19 м); столкновения обычные — место законное: корпус по всей длине вне арки, днище выше предела (тест `test_gate_window_shot_is_reachable`). В среднем окне над пультом, в пятне прожектора — лицо правой опоры и лиловый купол купольника перед гнездом, целиком над нижней кромкой окна (с 22 м купол уже наполовину под кромкой — облачный снимок). В строке снимка — «створка гнезда 1: поднята на 58–59° из 60°» или «открыта (60°)». Смотреть: различима ли на телефоне приподнятая створка и движение купольника с места рулевого | t 305.0 с · на ногах · свет вкл · глубина 62.0 м · ход 0.00 м/с · курс 63° · корабль (-76.8, -62.0, -215.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA замер: хищник 0 nos, 26 м от корабля, замер 4.0 с, отход 20 с
+QA скриншот 38-zamer: нет картинки (headless) · строка 2: «до дна 7 м · курс 15° · прожектор вкл · реактор 100/100» · строка 3: «Крупный хищник замер и смотрит на корабль — его манит свет» · в очереди: «Светляк-полосник: стая у Каменного цветка прячется в крону — где-то рядом хищник»
+QA Фаза «замер» (#1498): корабль на пути 00 → 01 в 7 м над дном, носом к Каменному цветку, пилот за штурвалом, прожектор горит; серпохвост в 26 м перед носом (в логе у шага — «замер: хищник 0 nos…»). На приборах «Крупный хищник замер и смотрит на корабль — его манит свет» («Серпохвост…», если вид изучен); броска и удара нет, строка читается целиком на 6" | t 311.5 с · за штурвалом · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (21.3, -38.0, 21.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA рывки: хищник 0 за 3.0 с, скелет полный, 90 кадров, 24–26 м от корабля: кончик хвоста 99 % 8 (медиана 1, макс 8) м/с², центр тела 99 % 2 (медиана 1, макс 2) м/с² · хвост в норме (≤ 30), центр в норме (≤ 40), #1753
+QA скриншот 38a-zamer-poteryal: нет картинки (headless) · строка 2: «до дна 7 м · курс 15° · прожектор выкл · реактор 100/100» · строка 3: «Крупный хищник потерял корабль и отворачивает» · в очереди: «Гигантский скат поёт где-то слева — низкий голос слышен сквозь корпус»
+QA Ответ экипажа на «замер» (#1498): пилот погасил прожектор через 1,5 с — на приборах «… потерял корабль и отворачивает», держится 4,2 с (не перебита строками мира); удара нет, хищник уходит от корабля. Удар «Крупный хищник» между 38 и 38a — ошибка | t 313.1 с · за штурвалом · свет выкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (21.6, -38.0, 20.7) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA Рывки серпохвоста (#1753): в логе две строки «рывки: хищник 0 …» — за 38 → 38a (скелет по уровню графики) и следующие 3 с отхода со скелетом «Экономно»; в обеих «хвост в норме» и «центр в норме» — 99 % ускорения кончика хвоста ≤ 30 м/с² (облачный расчёт: ≈ 13), центра тела ≤ 40 (поворот в отходе — до ≈ 30). «РЫВОК» или число больше — баг потока Б, приложить строку и уровень графики | t 313.5 с · за штурвалом · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (21.7, -38.0, 20.6) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA прожектор снова горит, встали из-за штурвала | t 313.8 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (21.8, -38.0, 20.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 39-shturval-il: нет картинки (headless) · строка 2: «Вы за штурвалом» · строка 3: «ИЛ — СОНАР СЛЕП · выход: курс 225°, 16 м»
+QA За штурвалом в иле (#1708): вокруг корабля облако ила, свой игрок за штурвалом — окно чистое: поперёк окна нет янтарной полосы (рамка-подсказка у колеса скрыта пилоту), оранжевых линий по краю центрального экрана пульта нет; табло над окном — ИЛ — СОНАР СЛЕП, строка 3 приборов — «ИЛ — СОНАР СЛЕП · выход: …» (#1709) | t 315.0 с · за штурвалом · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (22.0, -38.0, 20.3) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA ил убран, встали из-за штурвала | t 315.7 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (22.2, -38.0, 20.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 49 мс (шаг 17 swipe, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA рывки: хищник 0 за 3.0 с, скелет «Экономно», 90 кадров, 22–24 м от корабля: кончик хвоста 99 % 5 (медиана 0, макс 5) м/с², центр тела 99 % 3 (медиана 1, макс 3) м/с² · хвост в норме (≤ 30), центр в норме (≤ 40), #1753
+QA товарищи отключились, их фигуры растаяли: указатель тревоги — только в соло (#1361) | t 326.5 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (24.3, -38.0, 17.8) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · ПРОБОИНА · МОСТИК · вода 11 см · спуск 2
+QA скриншот 40-koridor-steklout: нет картинки (headless) · строка 2: «Гигантский скат поёт где-то слева — низкий голос слышен сквозь корпус» · строка 3: «УТЕЧКА ЭНЕРГИИ · мостик, в нос, 1 люк»
+QA Коридор при тревоге на мостике (#1722): стеклоуст, игрок в коридоре на z 6 лицом к носу — люк мостика виден целиком, над ним янтарное кольцо с шевроном и подпись «Существо · мостик» (стеклоуст не сканирован, #1787), купол носа люк не закрывает; строка 3 — «СУЩЕСТВО ПЬЁТ ЗАРЯД · мостик, в нос, 1 люк» | t 327.5 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (24.5, -38.0, 17.5) · игрок (0.00, 6.00) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 40a-koridor-proboina: нет картинки (headless) · строка 2: «Гигантский скат поёт где-то слева — низкий голос слышен сквозь корпус» · строка 3: «ПРОБОИНА · мостик · вода 2 см · в нос, 1 люк»
+QA Пробоина на мостике (#1722), тот же ракурс: люк и указатель видны, подпись «Пробоина · мостик», строка 3 — «ПРОБОИНА · мостик · вода … · в нос, 1 люк» | t 328.5 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (24.8, -38.0, 17.3) · игрок (0.00, 6.00) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · ПРОБОИНА · МОСТИК · вода 2 см · спуск 2
+QA скриншот 40b-rychag-steklout: нет картинки (headless) · строка 2: «Гудящая губка гудит в течении, как орган» · строка 3: «УТЕЧКА ЭНЕРГИИ · жмите «Разряд»»
+QA Стеклоуст, игрок у рычага разряда (#1709): лицом к левому борту, рычаг в кадре; строка 3 — «СУЩЕСТВО ПЬЁТ ЗАРЯД · жмите «Разряд»» (стеклоуст не сканирован, #1787), на кнопке действия — «Разряд»; указателя над люком нет (игрок в отсеке цели), рычаг в янтарной рамке-подсказке | t 329.5 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (25.0, -38.0, 17.1) · игрок (-3.90, -0.50) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA тревоги сняты | t 330.5 с · на ногах · свет вкл · глубина 38.0 м · ход 0.00 м/с · курс 15° · корабль (25.2, -38.0, 16.9) · игрок (-3.90, -0.50) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA купольник: OpenPetal 0.0 с · створка 07 была открыта раньше — забыта
+QA скриншот 41-okno-zakryta: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Терраса врат — на месте. Сканер: прочитайте 3 гнезда арки»
+QA Створка гнезда из носового окна по порядку, 1 из 4 — закрыта (#1757, гейм-дизайнер 14.11: один кадр и угол в логе не доказывают, что действие купольника видно игроку). Стоянка и взгляд — как у `37b-okno-gnezdo`: центр (−76,9; −215,5), 62 м, курс 63°, игрок на палубе у носового окна, взгляд вниз на 9°, столкновения обычные, полёта нет; за 0,3 с до каждого кадра корабль возвращён на стоянку — течение не сдвигает ракурс. В среднем окне над пультом — лицо правой опоры и лиловый купол купольника перед гнездом 1, клип OpenPetal только начался: захваты у нижней кромки, все три створки закрыты. В строке снимка — «створка гнезда 1: закрыта» | t 331.0 с · на ногах · свет вкл · глубина 62.0 м · ход 0.00 м/с · курс 63° · корабль (-76.8, -62.0, -215.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 41a-okno-podem: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Терраса врат — на месте. Сканер: прочитайте 3 гнезда арки»
+QA 2 из 4 — купольник действует: середина подъёма (клип OpenPetal ≈ 2,5 с из 5), средний захват толкает кромку вверх, левая нижняя створка поднята примерно наполовину — в строке снимка «створка гнезда 1: поднята на 27–37° из 60°». Смотреть рядом с `41`: видно ли с места рулевого, что створка сдвинулась и что купол сменил позу | t 333.0 с · на ногах · свет вкл · глубина 62.0 м · ход 0.00 м/с · курс 63° · корабль (-76.8, -62.0, -215.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 41b-okno-otkryta: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Терраса 07: рабочий открыл створку гнезда»
+QA 3 из 4 — створка открыта, купольник ещё у гнезда (клип OpenPetal ≈ 4,3 с, после верхней точки 3,8 с): на приборах «Терраса 07: рабочий открыл створку гнезда», в строке снимка — «створка гнезда 1: открыта (60°)». Смотреть рядом с `41`: читается ли открытое гнездо под поднятой створкой — тёмная плита наклонена над устьем (60°, #1757 15.11), видна её площадь, а не ребро | t 334.8 с · на ногах · свет вкл · глубина 62.0 м · ход 0.00 м/с · курс 63° · корабль (-76.8, -62.0, -215.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 41c-okno-uhodit: нет картинки (headless) · строка 2: «Терраса врат: сканер 1 / 3 · реактор 100/100» · строка 3: «Терраса 07: рабочий открыл створку гнезда»
+QA 4 из 4 — купольник уходит (клип Swim): купол развернулся и отходит от гнезда вдоль лица опоры; створка гнезда 1 осталась открытой — «открыта (60°)». Итог серии `41`…`41c` тестеру: различимы ли с места рулевого три вещи — створка закрыта/открыта, движение захвата, уход купольника; что из них не читается — написать в отчёте (#1757) | t 337.8 с · на ногах · свет вкл · глубина 62.0 м · ход 0.00 м/с · курс 63° · корабль (-76.8, -62.0, -215.6) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 102 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA гнёзда 07: забыто фактов 1, реакции экипажа с нуля
+QA скриншот 35d-reakciya-bio-07: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Биолог: Настройки закрыты. Нужно разрешение системы.»
+QA Реакция биолога у 07 (#1866, спецификация UX): гнёзда 07 забыты шагом nests, корабль над террасой на 35 м, биолог трижды держит «Сканер» по 3,2 с (корабль перед каждым возвращён на место — течение не уносит от гнёзд) — прочитаны все три гнезда (на приборах по очереди три перевода TXT-001). Через 4,6 с после последнего, игрок стоит у «Сканера»: в строке 3 приборов целиком, одной строкой, не обрезано — «Биолог: Настройки закрыты. Нужно разрешение системы.»; плашки связи и таблички над товарищем с этими словами нет, голоса нет | t 352.9 с · на ногах · свет вкл · глубина 35.0 м · ход 0.00 м/с · курс 0° · корабль (-99.1, -35.0, -241.0) · игрок (3.50, -2.00) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA скриншот 35e-reakciya-sonar-07: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Сонарщик: Состояние прочитали. Обратный ход пока не работает.»
+QA Реакция сонарщика у 07 (#1866): игрок подошёл к голостолу (пост «Сонар»), корабль всё ещё в круге 07 — в строке 3 приборов целиком, одной строкой — «Сонарщик: Состояние прочитали. Обратный ход пока не работает.» (сменила реплику биолога, держится 6 с). Обе реплики — один раз за сеанс | t 353.4 с · на ногах · свет вкл · глубина 35.0 м · ход 0.00 м/с · курс 0° · корабль (-99.9, -35.0, -240.1) · игрок (0.00, -1.90) · реактор [30, 20, 25, 15, 10] 0° · 103 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA графика «Красиво»: MSAA 2×, масштаб 1,00, тени 4 · видеокарта —
+QA графика «Красиво»: MSAA 4×, масштаб 1,00, тени 4 · видеокарта —
+QA скриншот 33a-kondensat-krasivo: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Сонарщик: Состояние прочитали. Обратный ход пока не работает.»
+QA «Красиво» — полный конденсат ART-077 (копия экрана каждый кадр): у рамы капли с бликом плафона, мир за каплей чуть сдвинут, без тёмных точек; центр окна чистый. Сравнить кадр/с и видеокарту с 33-kondensat-obychno — по разнице решаем, включать ли капли на «Обычно» | t 358.0 с · на ногах · свет вкл · глубина 45.0 м · ход 0.00 м/с · курс 15° · корабль (220.7, -45.0, -80.7) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA графика «Обычно»: MSAA 4×, масштаб 1,00, тени 2 · видеокарта —
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA уровень вернулся на «Обычно» | t 359.7 с · на ногах · свет вкл · глубина 45.0 м · ход 0.00 м/с · курс 15° · корабль (220.7, -45.0, -80.8) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+QA Готово | t 359.7 с · на ногах · свет вкл · глубина 45.0 м · ход 0.00 м/с · курс 15° · корабль (220.7, -45.0, -80.8) · игрок (0.90, -2.90) · реактор [30, 20, 25, 15, 10] 0° · 104 кадр/с · худший кадр 110 мс (шаг 903 wait, код 20 мс, отрисовка 0 мс) · после прыжка 174 мс · спуск 2
+  ок     test_qa.test_scene_runs_scenario
+  ок     test_qa.test_sample_step
+  ок     test_qa.test_goto_and_hot_steps
+  ок     test_qa.test_mate_step
+  ок     test_qa.test_act_step
+QA Сценарий: 4 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA Готово | t 0.3 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.1, -30.0, 95.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 31 кадр/с · худший кадр 167 мс (шаг 4 wait, код 22 мс (корабль 147, мир 17 [второй вариант мешей 9, EcoFish 2, ещё 46: 6], виды 1), отрисовка 0 мс)
+  ок     test_qa.test_mate_same_role_replaces
+QA Сценарий: 5 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA Готово | t 0.6 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.1, -30.0, 95.2) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 73 кадр/с · худший кадр 30 мс (шаг 3 wait, код 21 мс (мир 17 [второй вариант мешей 9, EcoFish 2, вид: рыбы, хищники 1, ещё 45: 5], корабль 12, виды 1), отрисовка 0 мс)
+  ок     test_qa.test_gone_step
+QA Сценарий: 3 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA Готово | t 0.5 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.1, -30.0, 95.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 76 кадр/с · худший кадр 26 мс (шаг 1 wait, код 21 мс (мир 17 [второй вариант мешей 9, EcoFish 2, ещё 46: 6], корабль 7), отрисовка 0 мс)
+  ок     test_qa.test_wreck_step_not_a_hit
+QA Сценарий: 6 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA Готово | t 0.4 с · на ногах · свет вкл · глубина 20.0 м · ход 0.00 м/с · курс 0° · корабль (0.0, -20.0, 60.0) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 4 кадр/с · после прыжка 106 мс
+QA Сценарий: 2 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+  ок     test_qa.test_save_then_wreck_loads_place
+QA Сценарий: 1 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+  ок     test_qa.test_menu_press_with_continue
+QA Сценарий: 18 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA брифинг вкл · строка 3: пусто
+QA отложенное сообщение выведено: «Папоротник-спираль разворачивает листья к свету прожектора»
+QA Готово | t 8.4 с · на ногах · свет вкл · глубина 29.5 м · ход 0.00 м/с · курс 0° · корабль (1.6, -29.5, 96.9) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 82 кадр/с · худший кадр 34 мс (шаг 2 wait, код 23 мс (мир 19 [второй вариант мешей 9, EcoFish 2, вид: рыбы, хищники 1, ещё 45: 6], корабль 13, виды 1), отрисовка 0 мс)
+  ок     test_qa.test_brief_step_pages_to_end
+  ок     test_qa.test_row3_line
+  ок     test_qa.test_row2_line
+QA Сценарий: 7 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA скриншот a: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Знак у логова»
+QA zametka | t 0.2 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.1, -30.0, 95.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 61 кадр/с · худший кадр 26 мс (шаг 1 wait, код 21 мс (мир 18 [второй вариант мешей 9, EcoFish 2, вид: рыбы, хищники 1, ещё 45: 5], корабль 7), отрисовка 0 мс)
+QA скриншот b: нет картинки (headless) · строка 2: « · реактор 100/100» · строка 3: «Знак у логова» · приборы скрыты
+  ок     test_qa.test_shot_logs_rows
+  ок     test_qa.test_petal_note
+QA Сценарий: 1 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+  ок     test_qa.test_shot_logs_petal_at_gate
+QA Сценарий: 4 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA брифинг вкл · строка 3: «Из песка что-то схватило круглую рыбку»
+QA 02r | t 0.5 с · на ногах · свет вкл · глубина 30.0 м · ход 0.00 м/с · курс 0° · корабль (0.1, -30.0, 95.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 83 кадр/с · худший кадр 32 мс (шаг 2 wait, код 20 мс, отрисовка 0 мс) · строка 3: пусто · ждёт конца брифинга: «Из песка что-то схватило круглую рыбку»
+  ок     test_qa.test_brief_logs_world_line
+  ок     test_qa.test_silt_step
+  ок     test_qa.test_breach_off_step
+  ок     test_qa.test_close_breach_clears_state
+  ок     test_qa.test_caustics_shot_starts_clean
+  ок     test_qa.test_sonar_card_shot_calm_and_clear
+  ок     test_qa.test_drain_step
+  ок     test_qa.test_hull_step
+  ок     test_qa.test_shelves_shot_sees_first_jar
+  ок     test_qa.test_fps_skips_shot_frame
+  ок     test_qa.test_fps_settles_after_shot
+  ок     test_qa.test_worst_frame_skips_ship_jump
+  ок     test_qa.test_worst_frame_skips_dark_trip
+  ок     test_qa.test_worst_frame_names_step
+  ок     test_qa.test_worst_note_pipelines
+  ок     test_qa.test_worst_note_code_and_gpu
+  ок     test_qa.test_worst_rest_parts
+  ок     test_qa.test_worst_rest_splits_canvas_draw
+  ок     test_qa.test_tail_mark_processes_last
+  ок     test_qa.test_worst_rest_marks
+  ок     test_qa.test_worst_frame_own_draw
+  ок     test_qa.test_fps_few_frames_without_shot
+  ок     test_qa.test_ship_and_fly_steps
+  ок     test_qa.test_caustics_shot_under_cracks
+  ок     test_qa.test_ship_step_yaw
+  ок     test_qa.test_organ_shot_at_organ
+  ок     test_qa.test_park_at_and_toggle_noclip
+  ок     test_qa.test_graphics_line
+QA Сценарий: 1 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA графика «Красиво»: MSAA 4×, масштаб 1,00, тени 4 · видеокарта —
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+  ок     test_qa.test_graphics_logged_on_change
+  ок     test_qa.test_layer_shots_look_out_window
+  ок     test_qa.test_shell_shot_through_window
+  ок     test_qa.test_crust_shot_beam_on_floor
+  ок     test_qa.test_count_note
+  ок     test_qa.test_draw_note
+  ок     test_qa.test_gate_window_shot_is_reachable
+  ок     test_qa.test_gate_window_sequence_keeps_the_stand
+  ок     test_qa.test_slope_shots_edge_and_rocks
+QA Сценарий: 4 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA Сценарий: 2 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+  ок     test_qa.test_floor_and_outside_steps
+QA Сценарий: 3 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA Сценарий: 2 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA Готово | t 0.3 с · на ногах · свет вкл · глубина 300.0 м · ход 0.00 м/с · курс 0° · корабль (50.1, -300.0, 20.1) · игрок (0.00, -3.00) · реактор [30, 20, 25, 15, 10] 0° · 109 кадр/с · худший кадр 13 мс (шаг 2 wait, код 20 мс, отрисовка 0 мс)
+  ок     test_qa.test_outside_lamp
+QA Сценарий: 2 шагов, версия v0.1 · dev, MS-7D07
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+QA графика «Экономно»: MSAA выкл, масштаб 0,75, тени выкл · видеокарта —
+  ок     test_qa.test_luch_ten_step
+  ок     test_reactor.test_defaults_and_k
+  ок     test_reactor.test_set_rounds_and_limits
+  ок     test_reactor.test_overheat_scram_and_cool
+  ок     test_reactor.test_vent_starts_overheat
+  ок     test_reactor.test_console_nav_and_repeat
+  ок     test_reactor.test_scene_power_panel_drives_engines
+  ок     test_role_card.test_table_by_concept
+  ок     test_role_card.test_own_role
+  ок     test_role_card.test_first_visit_ok_then_ask
+  ок     test_role_card.test_leaving_counts_as_shown
+  ок     test_role_card.test_hidden_and_quiet
+  ок     test_role_card.test_foreign_role_three_seconds
+  ок     test_role_card.test_place
+  ок     test_role_card.test_avoids_pad_and_buttons
+  ок     test_role_card.test_router_blocks_look
+  ок     test_role_card.test_settings_remember
+  ок     test_role_card.test_scene_card_at_sonar
+  ок     test_role_card.test_scene_card_hidden_at_power
+  ок     test_role_card.test_scene_off_in_tests
+  ок     test_role_card.test_ask_below_status
+  ок     test_run_beacon.test_info_of_room
+  ок     test_run_beacon.test_lines
+  ок     test_run_beacon.test_finder_list_and_forget
+  ок     test_run_beacon.test_beacon_over_udp
+  ок     test_say.test_said_when_on
+  ок     test_say.test_silent_by_default
+  ок     test_say.test_runner_reads_flag
+  ок     test_seabed.test_noise_as_browser
+  ок     test_seabed.test_fbm_as_browser
+  ок     test_seabed.test_fast_hash_same_bits
+  ок     test_seabed.test_height_fast_enough
+  ок     test_seabed.test_height_as_browser
+  ок     test_seabed.test_bottom_never_reaches_ice
+  ок     test_seabed.test_grid_faces_up_and_colors
+  ок     test_seabed.test_water_darker_with_depth
+  ок     test_seabed.test_seabed_uses_detail_shader
+  ок     test_seabed.test_water_keys_from_art059
+  ок     test_seabed.test_water_smooth_and_clamped
+  ок     test_seabed.test_water_below_120
+  ок     test_seabed.test_apply_water_final_values
+  ок     test_seabed.test_crust_color_at_brink
+  ок     test_seabed.test_mesh_height_vertex_cache
+  ок     test_seabed.test_mesh_height_same_on_first_and_next_read
+  ок     test_seabed_stones.test_same_cells_same_stones
+  ок     test_seabed_stones.test_density_by_ground
+  ок     test_seabed_stones.test_stones_sit_on_mesh
+  ок     test_seabed_stones.test_not_near_samples
+  ок     test_seabed_stones.test_jump_fills_at_once
+  ок     test_seabed_stones.test_cells_spread_over_steps
+  камни: худший шаг на ходу 1.89 мс
+  ок     test_seabed_stones.test_step_time_bounded
+  ок     test_seabed_stones.test_follow_ship_and_forget_far
+  ок     test_seabed_stones.test_edge_shrinks
+  ок     test_seabed_stones.test_lite_closer
+  ок     test_seabed_stones.test_rock_mesh_faces_out
+  ок     test_seabed_stones.test_view_writes_on_change
+  ок     test_seabed_stones.test_prefetch_before_jump
+  ок     test_seabed_stones.test_ocean_one_scatter_works_per_step
+  ок     test_seabed_tufts.test_density_by_ground
+  ок     test_seabed_tufts.test_meadow_patches
+  ок     test_seabed_tufts.test_fade_with_depth
+  ок     test_seabed_tufts.test_tufts_sit_on_mesh_and_olive
+  ок     test_seabed_tufts.test_not_where_stones_or_shells
+  ок     test_seabed_tufts.test_same_cells_same_tufts
+  ок     test_seabed_tufts.test_not_near_samples
+  ок     test_seabed_tufts.test_lite_closer
+  ок     test_seabed_tufts.test_tuft_mesh_faces_out
+  ок     test_seabed_tufts.test_view_in_ocean
+  ок     test_seabed_tufts.test_ocean_has_third_scatter
+  ок     test_searchlight.test_numbers_as_browser
+  ок     test_searchlight.test_beam_reaches_bottom_from_start
+  ок     test_searchlight.test_beam_mesh_points_forward
+  ок     test_searchlight.test_light_button_toggles
+  ок     test_searchlight.test_spot_seen_over_console
+  ок     test_searchlight.test_density_and_uv
+  ок     test_searchlight.test_maps_imported
+  ок     test_searchlight.test_scene_projector_and_beam
+  ок     test_searchlight.test_spot_shadow_without_acne
+  ок     test_searchlight.test_range_written_only_on_change
+  ок     test_shader_key.test_same_flags_same_key
+  шейдеров корабля: 39
+  ок     test_shader_key.test_scene_ship_shares_shaders
+  ок     test_ship_state.test_host_full_guest_common
+  ок     test_shot_keys.test_table_has_no_duplicates
+  ок     test_shot_keys.test_every_code_key_in_table
+  ок     test_shot_keys.test_parsers
+  ок     test_shot_keys.test_parse_args_flags_after_dashes
+  ок     test_slope.test_passage_60_wide_in_wall
+  ок     test_slope.test_bottom_at_least_293
+  ок     test_slope.test_axis_descends_without_touching
+  ок     test_slope.test_no_gap_or_step
+  ок     test_slope.test_only_lowers_and_old_map_west_untouched
+  ок     test_slope.test_east_mesh_seams_with_map
+  ок     test_slope.test_ship_goes_down_to_10
+  ок     test_slope.test_wall_beside_passage_holds
+  ок     test_slope.test_save_keeps_ship_on_slope
+  ок     test_splash.test_crop
+  ок     test_splash.test_texts
+  ок     test_splash.test_scene_splash
+  ок     test_splash.test_hit_ids
+  ок     test_sun_shadow.test_sun_skips_ship_inside
+  ок     test_sun_shadow.test_scene_bridge_casts_no_sun_shadow
+  ок     test_synth.test_siren_two_tones_and_pulse
+  ок     test_synth.test_jet_noise_loop
+  ок     test_synth.test_loop_stream
+  ок     test_synth.test_latch_hiss
+  ок     test_touch.test_dpad_eight_ways
+  ок     test_touch.test_layout_inside_screen_without_overlaps
+  ок     test_touch.test_fingers_work_together
+  ок     test_touch.test_pad_finger_can_leave_pad
+  ок     test_touch.test_pilot_buttons_only_at_helm
+  ок     test_touch.test_pilot_labels_not_smaller_than_12sp
+  ок     test_touch.test_light_label_is_one_word
+  ок     test_tutorial.test_steps_in_order
+  ок     test_tutorial.test_hidden_keeps_step_and_fades
+  ок     test_tutorial.test_box_scale_and_status
+  ок     test_tutorial.test_rings
+  ок     test_tutorial.test_settings_remember
+  ок     test_tutorial.test_route_text_by_place
+  ок     test_tutorial.test_course_step
+  ок     test_tutorial.test_course_holds_events_max_90s
+  ок     test_tutorial.test_guest_six_steps
+  ок     test_tutorial.test_box_under_goal_plate
+  ок     test_tutorial.test_scene_route_hint_beside_card
+  ок     test_tutorial.test_scene_six_steps
+  ок     test_tutorial.test_scene_light_by_mate_not_counted
+  ок     test_tutorial.test_scene_off_in_tests_and_done
+  ок     test_tutorial.test_guest_has_sonar_step
+  ок     test_tutorial.test_guest_events_by_host_frame
+  ок     test_tutorial.test_map_button_wanted_and_place
+  ок     test_tutorial.test_scene_map_from_hint_and_back
+  ок     test_tutorial.test_holds_events_while_active
+  ок     test_tutorial.test_scene_no_events_during_hints
+  ок     test_tutorial.test_scene_finish_learns_intro
+  ок     test_tutorial.test_scene_loaded_campaign_no_hints
+  ок     test_ui_style.test_box_border_only_with_width
+  ок     test_ui_style.test_menu_button
+  ок     test_ui_style.test_palette_shared
+  ок     test_ui_style.test_screen_frame
+  ок     test_ui_style.test_panels_on_frame
+  ок     test_ui_style.test_text_shared
+  ок     test_ui_style.test_button_label
+  ок     test_ui_style.test_world_plates_opaque
+  ок     test_vitals.test_energy_budget
+  ок     test_vitals.test_drain_from_creatures
+  ок     test_vitals.test_drain_alarm
+  ок     test_vitals.test_lamp_flicker
+  ок     test_vitals.test_hits_repair_and_destroy
+  ок     test_vitals.test_scrape_on_bottom
+  ок     test_vitals.test_warning
+  ок     test_vitals.test_scene_eco_hits_and_drain
+  ок     test_vitals.test_scene_scrape_into_slope
+  ок     test_vitals.test_diving_onto_flat_bottom_is_not_a_hit
+  ок     test_vitals.test_hiss_every_period
+  ок     test_vitals.test_screen_jam
+  ок     test_vitals.test_scene_screen_jam
+  ок     test_voice_page.test_layout_fits_phones
+  ок     test_voice_page.test_texts
+  ок     test_voice_page.test_press_and_back
+  ок     test_voice_page.test_file_roundtrip
+  ок     test_voice_page.test_scene_applies_to_radio
+  ок     test_vote_holo.test_votes_follow_opinions
+  ок     test_vote_holo.test_layout
+  ок     test_vote_holo.test_result_layout
+  ок     test_vote_holo.test_arrow_and_ring
+  ок     test_vote_holo.test_scene_vote_on_table
+  ок     test_vote_holo.test_scene_result_on_table
+  ок     test_vote_holo.test_summary_icons
+  ок     test_vote_holo.test_look_up_to_fields
+  ок     test_vote_holo.test_scene_vote_in_frame
+  ок     test_vote_holo.test_timer_ring_layout
+  ок     test_vote_holo.test_scene_timer_ring
+  ок     test_warmup.test_views_cover_circle
+  ок     test_warmup.test_post_views
+  ок     test_warmup.test_warm_line
+  ок     test_warmup.test_warm_line_matches_header
+  ок     test_warmup.test_flash_energy
+  ок     test_warmup.test_sweep_order
+  ок     test_warmup.test_outside_surface
+  ок     test_warmup.test_panels_warm_glyphs
+  ок     test_warmup.test_warm_px
+QA Сценарий: 2 шагов, версия v0.1 · dev, MS-7D07
+QA прогрев шейдеров: 18 кадров, 316 мс
+QA прогрев по кадрам, мс: до первого кадра 11; кадры: 44, 22, 21, 20, 17, 15, 15, 12, 14, 14, 13, 13, 13, 13, 14, 12, 12, 13; худший — кадр 1 из 18
+QA графика «Обычно»: MSAA 2×, масштаб 1,00, тени 2 · видеокарта —
+  ок     test_warmup.test_scene_warmup
+  ок     test_warmup.test_scene_warmup_own_material
+  ок     test_warmup.test_scene_warmup_draws_every_mesh
+  ок     test_warmup.test_stage_order
+  ок     test_warmup.test_scene_warm_layers
+  ок     test_warmup.test_scene_warm_runner
+  ок     test_warmup.test_scene_flyby_waits
+  ок     test_warmup.test_scene_warmup_all_gear
+  ок     test_water_glints.test_strength_by_depth
+  ок     test_water_glints.test_tint_is_water_without_red
+  ок     test_water_glints.test_silt_alarm_lamps_lite
+  ок     test_water_glints.test_zone_and_facing
+  ок     test_water_glints.test_mask_tiles_and_flows
+  ок     test_water_glints.test_scene_bridge_glints
+  ок     test_water_layers.test_soft_integral_matches_smoothstep
+  ок     test_water_layers.test_band_length_matches_numeric
+  ок     test_water_layers.test_up_and_down_differ
+  ок     test_water_layers.test_base_unchanged_without_layers
+  ок     test_water_layers.test_caps_and_silt
+  ок     test_water_layers.test_soft_cap_smooth
+  ок     test_water_layers.test_dust_protected_near_camera
+  ок     test_water_layers.test_shader_numbers_match
+  ок     test_water_layers.test_ocean_materials_get_layers
+  ок     test_water_layers.test_far_wall_no_line_at_horizon
+  ок     test_water_layers.test_edge_widens_only_far
+  ок     test_window_fog.test_targets_from_acceptance
+  ок     test_window_fog.test_smoothing
+  ок     test_window_fog.test_mask_twins
+  ок     test_window_fog.test_mask_center_clean
+  ок     test_window_fog.test_shader
+  ок     test_window_fog.test_scene_fog_follows_depth
+  ок     test_window_fog.test_wet_twins
+  ок     test_wreck.test_timeline
+  ок     test_wreck.test_shift_once
+  ок     test_wreck.test_lamps
+  ок     test_wreck.test_vignette_formula
+  ок     test_wreck.test_update_restarts_once
+  ок     test_wreck.test_scene_curtain_then_restart
+  ок     test_wreck.test_scene_curtain_hides_plates
+
+Тестов: 914, прошло: 914, упало: 0 (476.4 с)

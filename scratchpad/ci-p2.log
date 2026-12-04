@@ -1,0 +1,2174 @@
+﻿2026-11-27T19:34:15.1497571Z Current runner version: '2.338.2'
+2026-11-27T19:34:15.1533379Z ##[group]Runner Image Provisioner
+2026-11-27T19:34:15.1534735Z Hosted Compute Agent
+2026-11-27T19:34:15.1535731Z Version: 20261111.635
+2026-11-27T19:34:15.1536983Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-27T19:34:15.1538195Z Build Date: 2026-11-11T01:49:01Z
+2026-11-27T19:34:15.1539750Z Worker ID: {bc9b0bd1-3d6f-4ed5-b056-6f910d301bcf}
+2026-11-27T19:34:15.1541023Z Region: eastus
+2026-11-27T19:34:15.1542024Z Cloud: Azure
+2026-11-27T19:34:15.1542955Z ##[endgroup]
+2026-11-27T19:34:15.1545347Z ##[group]Operating System
+2026-11-27T19:34:15.1546483Z Ubuntu
+2026-11-27T19:34:15.1547389Z 26.04.1
+2026-11-27T19:34:15.1548884Z LTS
+2026-11-27T19:34:15.1550119Z ##[endgroup]
+2026-11-27T19:34:15.1551214Z ##[group]Runner Image
+2026-11-27T19:34:15.1552254Z Image: ubuntu-26.04
+2026-11-27T19:34:15.1553285Z Version: 20261122.9.1
+2026-11-27T19:34:15.1555520Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-27T19:34:15.1558399Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-27T19:34:15.1560340Z ##[endgroup]
+2026-11-27T19:34:15.1562538Z ##[group]GITHUB_TOKEN Permissions
+2026-11-27T19:34:15.1565478Z Contents: read
+2026-11-27T19:34:15.1566583Z Metadata: read
+2026-11-27T19:34:15.1567647Z Packages: read
+2026-11-27T19:34:15.1568687Z ##[endgroup]
+2026-11-27T19:34:15.1571922Z Secret source: Actions
+2026-11-27T19:34:15.1573616Z Cache mode: write
+2026-11-27T19:34:15.1575101Z Prepare workflow directory
+2026-11-27T19:34:15.2173738Z Prepare all required actions
+2026-11-27T19:34:15.2248254Z Getting action download info
+2026-11-27T19:34:15.3692591Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-11-27T19:34:15.4619074Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-27T19:34:15.6301010Z Complete job name: Тесты (часть 2 из 3)
+2026-11-27T19:34:15.7246446Z ##[group]Run actions/checkout@v5
+2026-11-27T19:34:15.7247333Z with:
+2026-11-27T19:34:15.7247788Z   repository: garrimajo5/DeepDive
+2026-11-27T19:34:15.7251625Z   token: ***
+2026-11-27T19:34:15.7252074Z   ssh-strict: true
+2026-11-27T19:34:15.7252521Z   ssh-user: git
+2026-11-27T19:34:15.7252967Z   persist-credentials: true
+2026-11-27T19:34:15.7253458Z   clean: true
+2026-11-27T19:34:15.7253901Z   sparse-checkout-cone-mode: true
+2026-11-27T19:34:15.7254426Z   fetch-depth: 1
+2026-11-27T19:34:15.7254862Z   fetch-tags: false
+2026-11-27T19:34:15.7255315Z   show-progress: true
+2026-11-27T19:34:15.7255764Z   lfs: false
+2026-11-27T19:34:15.7256171Z   submodules: false
+2026-11-27T19:34:15.7256611Z   set-safe-directory: true
+2026-11-27T19:34:15.7257120Z   allow-unsafe-pr-checkout: false
+2026-11-27T19:34:15.7257875Z env:
+2026-11-27T19:34:15.7258291Z   GODOT_VERSION: 4.7.2
+2026-11-27T19:34:15.7258977Z   GODOT_URL: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+2026-11-27T19:34:15.7259933Z ##[endgroup]
+2026-11-27T19:34:15.9849854Z Syncing repository: garrimajo5/DeepDive
+2026-11-27T19:34:15.9852916Z ##[group]Getting Git version info
+2026-11-27T19:34:15.9854292Z Working directory is '/home/runner/work/DeepDive/DeepDive'
+2026-11-27T19:34:15.9856203Z [command]/usr/bin/git version
+2026-11-27T19:34:15.9868644Z git version 2.56.1
+2026-11-27T19:34:15.9894751Z ##[endgroup]
+2026-11-27T19:34:15.9913893Z Temporarily overriding HOME='/home/runner/work/_temp/81203492-8503-43ff-b3ad-e418757fb39a' before making global git config changes
+2026-11-27T19:34:15.9916274Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-27T19:34:15.9918812Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DeepDive/DeepDive
+2026-11-27T19:34:15.9986959Z Deleting the contents of '/home/runner/work/DeepDive/DeepDive'
+2026-11-27T19:34:15.9991266Z ##[group]Initializing the repository
+2026-11-27T19:34:15.9995118Z [command]/usr/bin/git init /home/runner/work/DeepDive/DeepDive
+2026-11-27T19:34:16.0117130Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-27T19:34:16.0118768Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-27T19:34:16.0120796Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-27T19:34:16.0122121Z hint: call:
+2026-11-27T19:34:16.0122920Z hint:
+2026-11-27T19:34:16.0123591Z hint: 	git config --global init.defaultBranch <name>
+2026-11-27T19:34:16.0124883Z hint:
+2026-11-27T19:34:16.0126102Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-27T19:34:16.0128014Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-27T19:34:16.0129553Z hint:
+2026-11-27T19:34:16.0130069Z hint: 	git branch -m <name>
+2026-11-27T19:34:16.0130619Z hint:
+2026-11-27T19:34:16.0131728Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-27T19:34:16.0133903Z Initialized empty Git repository in /home/runner/work/DeepDive/DeepDive/.git/
+2026-11-27T19:34:16.0141501Z [command]/usr/bin/git remote add origin https://github.com/garrimajo5/DeepDive
+2026-11-27T19:34:16.0205753Z ##[endgroup]
+2026-11-27T19:34:16.0207500Z ##[group]Disabling automatic garbage collection
+2026-11-27T19:34:16.0209667Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-27T19:34:16.0247909Z ##[endgroup]
+2026-11-27T19:34:16.0249595Z ##[group]Setting up auth
+2026-11-27T19:34:16.0255986Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-27T19:34:16.0295932Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-27T19:34:16.0773081Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-27T19:34:16.0819753Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-27T19:34:16.1110440Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-27T19:34:16.1151751Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-27T19:34:16.1441338Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-27T19:34:16.1485846Z ##[endgroup]
+2026-11-27T19:34:16.1487618Z ##[group]Fetching the repository
+2026-11-27T19:34:16.1498601Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b06b11cc77872959655f9dc89ffe3c17ac4616b3:refs/remotes/origin/main
+2026-11-27T19:34:24.1022962Z From https://github.com/garrimajo5/DeepDive
+2026-11-27T19:34:24.1025909Z  * [new ref]         b06b11cc77872959655f9dc89ffe3c17ac4616b3 -> origin/main
+2026-11-27T19:34:24.1031676Z ##[endgroup]
+2026-11-27T19:34:24.1033824Z ##[group]Determining the checkout info
+2026-11-27T19:34:24.1036218Z ##[endgroup]
+2026-11-27T19:34:24.1039842Z [command]/usr/bin/git sparse-checkout disable
+2026-11-27T19:34:24.1096138Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-27T19:34:24.1128690Z ##[group]Checking out the ref
+2026-11-27T19:34:24.1132219Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-27T19:34:25.1224964Z Updating files:  50% (1746/3434)
+2026-11-27T19:34:25.1357143Z Updating files:  51% (1752/3434)
+2026-11-27T19:34:25.1459166Z Updating files:  52% (1786/3434)
+2026-11-27T19:34:25.1543094Z Updating files:  53% (1821/3434)
+2026-11-27T19:34:25.1621423Z Updating files:  54% (1855/3434)
+2026-11-27T19:34:25.1640563Z Updating files:  55% (1889/3434)
+2026-11-27T19:34:25.1661986Z Updating files:  56% (1924/3434)
+2026-11-27T19:34:25.1684173Z Updating files:  57% (1958/3434)
+2026-11-27T19:34:25.1709069Z Updating files:  58% (1992/3434)
+2026-11-27T19:34:25.1732183Z Updating files:  59% (2027/3434)
+2026-11-27T19:34:25.1755339Z Updating files:  60% (2061/3434)
+2026-11-27T19:34:25.1774678Z Updating files:  61% (2095/3434)
+2026-11-27T19:34:25.1794471Z Updating files:  62% (2130/3434)
+2026-11-27T19:34:25.1817608Z Updating files:  63% (2164/3434)
+2026-11-27T19:34:25.1842862Z Updating files:  64% (2198/3434)
+2026-11-27T19:34:25.1862363Z Updating files:  65% (2233/3434)
+2026-11-27T19:34:25.1880885Z Updating files:  66% (2267/3434)
+2026-11-27T19:34:25.1900919Z Updating files:  67% (2301/3434)
+2026-11-27T19:34:25.1923532Z Updating files:  68% (2336/3434)
+2026-11-27T19:34:25.1945300Z Updating files:  69% (2370/3434)
+2026-11-27T19:34:25.1969124Z Updating files:  70% (2404/3434)
+2026-11-27T19:34:25.1991813Z Updating files:  71% (2439/3434)
+2026-11-27T19:34:25.2009582Z Updating files:  72% (2473/3434)
+2026-11-27T19:34:25.2026341Z Updating files:  73% (2507/3434)
+2026-11-27T19:34:25.2042094Z Updating files:  74% (2542/3434)
+2026-11-27T19:34:25.2060146Z Updating files:  75% (2576/3434)
+2026-11-27T19:34:25.2078242Z Updating files:  76% (2610/3434)
+2026-11-27T19:34:25.2099194Z Updating files:  77% (2645/3434)
+2026-11-27T19:34:25.2122630Z Updating files:  78% (2679/3434)
+2026-11-27T19:34:25.2148743Z Updating files:  79% (2713/3434)
+2026-11-27T19:34:25.2173344Z Updating files:  80% (2748/3434)
+2026-11-27T19:34:25.2196429Z Updating files:  81% (2782/3434)
+2026-11-27T19:34:25.2225709Z Updating files:  82% (2816/3434)
+2026-11-27T19:34:25.2247708Z Updating files:  83% (2851/3434)
+2026-11-27T19:34:25.2269930Z Updating files:  84% (2885/3434)
+2026-11-27T19:34:25.2289166Z Updating files:  85% (2919/3434)
+2026-11-27T19:34:25.2309518Z Updating files:  86% (2954/3434)
+2026-11-27T19:34:25.2329422Z Updating files:  87% (2988/3434)
+2026-11-27T19:34:25.2354087Z Updating files:  88% (3022/3434)
+2026-11-27T19:34:25.2375502Z Updating files:  89% (3057/3434)
+2026-11-27T19:34:25.2396418Z Updating files:  90% (3091/3434)
+2026-11-27T19:34:25.2416876Z Updating files:  91% (3125/3434)
+2026-11-27T19:34:25.2444079Z Updating files:  92% (3160/3434)
+2026-11-27T19:34:25.2522244Z Updating files:  93% (3194/3434)
+2026-11-27T19:34:25.2641677Z Updating files:  94% (3228/3434)
+2026-11-27T19:34:25.2690400Z Updating files:  95% (3263/3434)
+2026-11-27T19:34:25.2731634Z Updating files:  96% (3297/3434)
+2026-11-27T19:34:25.2770857Z Updating files:  97% (3331/3434)
+2026-11-27T19:34:25.2795461Z Updating files:  98% (3366/3434)
+2026-11-27T19:34:25.2826525Z Updating files:  99% (3400/3434)
+2026-11-27T19:34:25.2827299Z Updating files: 100% (3434/3434)
+2026-11-27T19:34:25.2827876Z Updating files: 100% (3434/3434), done.
+2026-11-27T19:34:25.2873531Z Switched to a new branch 'main'
+2026-11-27T19:34:25.2880036Z branch 'main' set up to track 'origin/main'.
+2026-11-27T19:34:25.2947034Z ##[endgroup]
+2026-11-27T19:34:25.3001752Z [command]/usr/bin/git log -1 --format=%H
+2026-11-27T19:34:25.3031240Z b06b11cc77872959655f9dc89ffe3c17ac4616b3
+2026-11-27T19:34:25.3316107Z ##[group]Run actions/cache@v4
+2026-11-27T19:34:25.3316428Z with:
+2026-11-27T19:34:25.3316641Z   path: ~/godot
+2026-11-27T19:34:25.3316863Z   key: godot-4.7.2-linux
+2026-11-27T19:34:25.3317117Z   enableCrossOsArchive: false
+2026-11-27T19:34:25.3317377Z   fail-on-cache-miss: false
+2026-11-27T19:34:25.3392579Z   lookup-only: false
+2026-11-27T19:34:25.3393090Z   save-always: false
+2026-11-27T19:34:25.3393493Z env:
+2026-11-27T19:34:25.3393898Z   GODOT_VERSION: 4.7.2
+2026-11-27T19:34:25.3394752Z   GODOT_URL: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+2026-11-27T19:34:25.3395374Z ##[endgroup]
+2026-11-27T19:34:25.4506875Z (node:2375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-27T19:34:25.4508091Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-27T19:34:25.5173162Z Cache hit for: godot-4.7.2-linux
+2026-11-27T19:34:25.5353616Z (node:2375) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-27T19:34:26.0355666Z Received 75803811 of 75803811 (100.0%), 159.2 MBs/sec
+2026-11-27T19:34:26.0356636Z Cache Size: ~72 MB (75803811 B)
+2026-11-27T19:34:26.0383125Z [command]/usr/bin/tar -xf /home/runner/work/_temp/86352a16-0389-4eab-9e0b-96eeb0ef7d6d/cache.tzst -P -C /home/runner/work/DeepDive/DeepDive --use-compress-program unzstd
+2026-11-27T19:34:26.2869478Z Cache restored successfully
+2026-11-27T19:34:26.3065491Z Cache restored from key: godot-4.7.2-linux
+2026-11-27T19:34:27.0875047Z ##[group]Run actions/cache@v4
+2026-11-27T19:34:27.0875346Z with:
+2026-11-27T19:34:27.0875564Z   path: .godot
+2026-11-27T19:34:27.0876002Z   key: godot-import-4.7.2-053cfd3893975d75c5a255d966375cfd5616feb097929fef9443dcd820ec7fe9
+2026-11-27T19:34:27.0876540Z   restore-keys: godot-import-4.7.2-
+2026-11-27T19:34:27.0876851Z   enableCrossOsArchive: false
+2026-11-27T19:34:27.0877162Z   fail-on-cache-miss: false
+2026-11-27T19:34:27.0877427Z   lookup-only: false
+2026-11-27T19:34:27.0877669Z   save-always: false
+2026-11-27T19:34:27.0877902Z env:
+2026-11-27T19:34:27.0878116Z   GODOT_VERSION: 4.7.2
+2026-11-27T19:34:27.0878518Z   GODOT_URL: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+2026-11-27T19:34:27.0878968Z ##[endgroup]
+2026-11-27T19:34:27.2021392Z (node:2407) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-27T19:34:27.2022617Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-27T19:34:27.2655370Z Cache hit for: godot-import-4.7.2-053cfd3893975d75c5a255d966375cfd5616feb097929fef9443dcd820ec7fe9
+2026-11-27T19:34:27.2777340Z (node:2407) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-27T19:34:28.2078952Z Received 154645694 of 154645694 (100.0%), 166.6 MBs/sec
+2026-11-27T19:34:28.2082114Z Cache Size: ~147 MB (154645694 B)
+2026-11-27T19:34:28.2142820Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a8d58718-7775-41d5-aacc-039bc556e1ad/cache.tzst -P -C /home/runner/work/DeepDive/DeepDive --use-compress-program unzstd
+2026-11-27T19:34:28.5932565Z Cache restored successfully
+2026-11-27T19:34:28.6082075Z Cache restored from key: godot-import-4.7.2-053cfd3893975d75c5a255d966375cfd5616feb097929fef9443dcd820ec7fe9
+2026-11-27T19:34:28.6344039Z ##[group]Run ~/godot/godot --headless --path . --import
+2026-11-27T19:34:28.6344537Z [36;1m~/godot/godot --headless --path . --import[0m
+2026-11-27T19:34:28.6383633Z shell: /usr/bin/bash -e {0}
+2026-11-27T19:34:28.6383911Z env:
+2026-11-27T19:34:28.6384120Z   GODOT_VERSION: 4.7.2
+2026-11-27T19:34:28.6384511Z   GODOT_URL: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+2026-11-27T19:34:28.6384937Z ##[endgroup]
+2026-11-27T19:34:28.7487449Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-27T19:34:28.8025033Z 
+2026-11-27T19:34:32.3579938Z [   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+2026-11-27T19:34:32.3580847Z [   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+2026-11-27T19:34:32.3654145Z [  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+2026-11-27T19:34:32.4451348Z [  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+2026-11-27T19:34:32.4452831Z [  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+2026-11-27T19:34:32.4454182Z [  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+2026-11-27T19:34:32.4455427Z [  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+2026-11-27T19:34:32.4456342Z [92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+2026-11-27T19:34:32.4456960Z [0m
+2026-11-27T19:34:33.4767288Z [   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (646 steps)[39m[0m
+2026-11-27T19:34:33.4768838Z [   0% ] [90m[1mupdate_scripts_classes[22m | EcoBladder[39m[0m
+2026-11-27T19:34:33.4770243Z [   0% ] [90m[1mupdate_scripts_classes[22m | EcoBladderBubbles[39m[0m
+2026-11-27T19:34:33.4771269Z [   0% ] [90m[1mupdate_scripts_classes[22m | EcoBones[39m[0m
+2026-11-27T19:34:33.4772196Z [   0% ] [90m[1mupdate_scripts_classes[22m | EcoBrink[39m[0m
+2026-11-27T19:34:33.4773203Z [   0% ] [90m[1mupdate_scripts_classes[22m | EcoCoins[39m[0m
+2026-11-27T19:34:33.4774165Z [   0% ] [90m[1mupdate_scripts_classes[22m | EcoCoinsDust[39m[0m
+2026-11-27T19:34:33.4775162Z [   0% ] [90m[1mupdate_scripts_classes[22m | EcoCoral[39m[0m
+2026-11-27T19:34:33.4776132Z [   1% ] [90m[1mupdate_scripts_classes[22m | EcoCoralDust[39m[0m
+2026-11-27T19:34:33.4777157Z [   1% ] [90m[1mupdate_scripts_classes[22m | EcoCoralLook[39m[0m
+2026-11-27T19:34:33.4778152Z [   1% ] [90m[1mupdate_scripts_classes[22m | EcoCove[39m[0m
+2026-11-27T19:34:33.4790425Z [   1% ] [90m[1mupdate_scripts_classes[22m | EcoCurrent[39m[0m
+2026-11-27T19:34:33.4791249Z [   1% ] [90m[1mupdate_scripts_classes[22m | EcoCushion[39m[0m
+2026-11-27T19:34:33.4792097Z [   1% ] [90m[1mupdate_scripts_classes[22m | EcoCushionDust[39m[0m
+2026-11-27T19:34:33.4792878Z [   2% ] [90m[1mupdate_scripts_classes[22m | EcoDome[39m[0m
+2026-11-27T19:34:33.4793608Z [   2% ] [90m[1mupdate_scripts_classes[22m | EcoDrop[39m[0m
+2026-11-27T19:34:33.4794330Z [   2% ] [90m[1mupdate_scripts_classes[22m | EcoEcho[39m[0m
+2026-11-27T19:34:33.4795080Z [   2% ] [90m[1mupdate_scripts_classes[22m | EcoEchoDust[39m[0m
+2026-11-27T19:34:33.4795823Z [   2% ] [90m[1mupdate_scripts_classes[22m | EcoAgent[39m[0m
+2026-11-27T19:34:33.4796548Z [   2% ] [90m[1mupdate_scripts_classes[22m | EcoBus[39m[0m
+2026-11-27T19:34:33.4797260Z [   2% ] [90m[1mupdate_scripts_classes[22m | EcoHull[39m[0m
+2026-11-27T19:34:33.4797975Z [   3% ] [90m[1mupdate_scripts_classes[22m | EcoLink[39m[0m
+2026-11-27T19:34:33.4798692Z [   3% ] [90m[1mupdate_scripts_classes[22m | EcoLod[39m[0m
+2026-11-27T19:34:33.4799590Z [   3% ] [90m[1mupdate_scripts_classes[22m | EcoRandom[39m[0m
+2026-11-27T19:34:33.4800361Z [   3% ] [90m[1mupdate_scripts_classes[22m | EcoSystem[39m[0m
+2026-11-27T19:34:33.4801088Z [   3% ] [90m[1mupdate_scripts_classes[22m | EcoWorld[39m[0m
+2026-11-27T19:34:33.4802275Z [   3% ] [90m[1mupdate_scripts_classes[22m | EcoEel[39m[0m
+2026-11-27T19:34:33.4803047Z [   4% ] [90m[1mupdate_scripts_classes[22m | EcoEelDust[39m[0m
+2026-11-27T19:34:33.4803780Z [   4% ] [90m[1mupdate_scripts_classes[22m | EcoFan[39m[0m
+2026-11-27T19:34:33.4804534Z [   4% ] [90m[1mupdate_scripts_classes[22m | EcoFarLife[39m[0m
+2026-11-27T19:34:33.4805274Z [   4% ] [90m[1mupdate_scripts_classes[22m | EcoFern[39m[0m
+2026-11-27T19:34:33.4806022Z [   4% ] [90m[1mupdate_scripts_classes[22m | EcoFernDust[39m[0m
+2026-11-27T19:34:33.4806801Z [   4% ] [90m[1mupdate_scripts_classes[22m | EcoField[39m[0m
+2026-11-27T19:34:33.4807550Z [   4% ] [90m[1mupdate_scripts_classes[22m | EcoFish[39m[0m
+2026-11-27T19:34:33.4808301Z [   5% ] [90m[1mupdate_scripts_classes[22m | EcoFishDust[39m[0m
+2026-11-27T19:34:33.4809066Z [   5% ] [90m[1mupdate_scripts_classes[22m | EcoFishLook[39m[0m
+2026-11-27T19:34:33.4809990Z [   5% ] [90m[1mupdate_scripts_classes[22m | EcoFlower[39m[0m
+2026-11-27T19:34:33.4810746Z [   5% ] [90m[1mupdate_scripts_classes[22m | EcoFringe[39m[0m
+2026-11-27T19:34:33.4811471Z [   5% ] [90m[1mupdate_scripts_classes[22m | EcoGate[39m[0m
+2026-11-27T19:34:33.4812201Z [   5% ] [90m[1mupdate_scripts_classes[22m | EcoGrazer[39m[0m
+2026-11-27T19:34:33.4812963Z [   6% ] [90m[1mupdate_scripts_classes[22m | EcoGrazerDust[39m[0m
+2026-11-27T19:34:33.4813755Z [   6% ] [90m[1mupdate_scripts_classes[22m | EcoGrazerLook[39m[0m
+2026-11-27T19:34:33.4814571Z [   6% ] [90m[1mupdate_scripts_classes[22m | EcoGrazerModel[39m[0m
+2026-11-27T19:34:33.4815645Z [   6% ] [90m[1mupdate_scripts_classes[22m | EcoGrot[39m[0m
+2026-11-27T19:34:33.4816439Z [   6% ] [90m[1mupdate_scripts_classes[22m | EcoGrotDust[39m[0m
+2026-11-27T19:34:33.4817185Z [   6% ] [90m[1mupdate_scripts_classes[22m | EcoHvaten[39m[0m
+2026-11-27T19:34:33.4817946Z [   6% ] [90m[1mupdate_scripts_classes[22m | EcoHvatenDust[39m[0m
+2026-11-27T19:34:33.4818714Z [   7% ] [90m[1mupdate_scripts_classes[22m | EcoKamen[39m[0m
+2026-11-27T19:34:33.4819813Z [   7% ] [90m[1mupdate_scripts_classes[22m | EcoKelp[39m[0m
+2026-11-27T19:34:33.4820566Z [   7% ] [90m[1mupdate_scripts_classes[22m | EcoKrab[39m[0m
+2026-11-27T19:34:33.4821301Z [   7% ] [90m[1mupdate_scripts_classes[22m | EcoKrabDust[39m[0m
+2026-11-27T19:34:33.4822043Z [   7% ] [90m[1mupdate_scripts_classes[22m | EcoLeech[39m[0m
+2026-11-27T19:34:33.4822798Z [   7% ] [90m[1mupdate_scripts_classes[22m | EcoLeechDust[39m[0m
+2026-11-27T19:34:33.4823562Z [   8% ] [90m[1mupdate_scripts_classes[22m | EcoMeloch[39m[0m
+2026-11-27T19:34:33.4824281Z [   8% ] [90m[1mupdate_scripts_classes[22m | EcoMoss[39m[0m
+2026-11-27T19:34:33.4825017Z [   8% ] [90m[1mupdate_scripts_classes[22m | EcoMossLook[39m[0m
+2026-11-27T19:34:33.4825752Z [   8% ] [90m[1mupdate_scripts_classes[22m | EcoMoth[39m[0m
+2026-11-27T19:34:33.4826496Z [   8% ] [90m[1mupdate_scripts_classes[22m | EcoOgnevka[39m[0m
+2026-11-27T19:34:33.4827285Z [   8% ] [90m[1mupdate_scripts_classes[22m | EcoOgnevkaDust[39m[0m
+2026-11-27T19:34:33.4828065Z [   8% ] [90m[1mupdate_scripts_classes[22m | EcoOrgan[39m[0m
+2026-11-27T19:34:33.4828815Z [   9% ] [90m[1mupdate_scripts_classes[22m | EcoOrganDust[39m[0m
+2026-11-27T19:34:33.4829722Z [   9% ] [90m[1mupdate_scripts_classes[22m | EcoOsyp[39m[0m
+2026-11-27T19:34:33.4830477Z [   9% ] [90m[1mupdate_scripts_classes[22m | EcoPestrLook[39m[0m
+2026-11-27T19:34:33.4831243Z [   9% ] [90m[1mupdate_scripts_classes[22m | EcoPlankton[39m[0m
+2026-11-27T19:34:33.4831995Z [   9% ] [90m[1mupdate_scripts_classes[22m | EcoPred[39m[0m
+2026-11-27T19:34:33.4832733Z [   9% ] [90m[1mupdate_scripts_classes[22m | EcoPredDust[39m[0m
+2026-11-27T19:34:33.4833491Z [  10% ] [90m[1mupdate_scripts_classes[22m | EcoPredLook[39m[0m
+2026-11-27T19:34:33.4834267Z [  10% ] [90m[1mupdate_scripts_classes[22m | EcoPredSound[39m[0m
+2026-11-27T19:34:33.4835227Z [  10% ] [90m[1mupdate_scripts_classes[22m | EcoRaduzh[39m[0m
+2026-11-27T19:34:33.4836017Z [  10% ] [90m[1mupdate_scripts_classes[22m | EcoRaduzhDust[39m[0m
+2026-11-27T19:34:33.4836769Z [  10% ] [90m[1mupdate_scripts_classes[22m | EcoRay[39m[0m
+2026-11-27T19:34:33.4837529Z [  10% ] [90m[1mupdate_scripts_classes[22m | EcoRayDust[39m[0m
+2026-11-27T19:34:33.4838284Z [  10% ] [90m[1mupdate_scripts_classes[22m | EcoRemora[39m[0m
+2026-11-27T19:34:33.4839045Z [  11% ] [90m[1mupdate_scripts_classes[22m | EcoRemoraDust[39m[0m
+2026-11-27T19:34:33.4839987Z [  11% ] [90m[1mupdate_scripts_classes[22m | EcoShell[39m[0m
+2026-11-27T19:34:33.4840723Z [  11% ] [90m[1mupdate_scripts_classes[22m | EcoSkalnik[39m[0m
+2026-11-27T19:34:33.4841496Z [  11% ] [90m[1mupdate_scripts_classes[22m | EcoSkalnikDust[39m[0m
+2026-11-27T19:34:33.4842270Z [  11% ] [90m[1mupdate_scripts_classes[22m | Species[39m[0m
+2026-11-27T19:34:33.4843025Z [  11% ] [90m[1mupdate_scripts_classes[22m | EcoUrchinDust[39m[0m
+2026-11-27T19:34:33.4843792Z [  12% ] [90m[1mupdate_scripts_classes[22m | EcoVary[39m[0m
+2026-11-27T19:34:33.4844512Z [  12% ] [90m[1mupdate_scripts_classes[22m | EcoVeil[39m[0m
+2026-11-27T19:34:33.4845255Z [  12% ] [90m[1mupdate_scripts_classes[22m | EcoVeilDust[39m[0m
+2026-11-27T19:34:33.4845998Z [  12% ] [90m[1mupdate_scripts_classes[22m | EcoVent[39m[0m
+2026-11-27T19:34:33.4846708Z [  12% ] [90m[1mupdate_scripts_classes[22m | EcoWell[39m[0m
+2026-11-27T19:34:33.4847436Z [  12% ] [90m[1mupdate_scripts_classes[22m | AddressPad[39m[0m
+2026-11-27T19:34:33.4848405Z [  12% ] [90m[1mupdate_scripts_classes[22m | AddressScreen[39m[0m
+2026-11-27T19:34:33.4849156Z [  13% ] [90m[1mupdate_scripts_classes[22m | Airlock[39m[0m
+2026-11-27T19:34:33.4850044Z [  13% ] [90m[1mupdate_scripts_classes[22m | AlarmBoard[39m[0m
+2026-11-27T19:34:33.4850778Z [  13% ] [90m[1mupdate_scripts_classes[22m | AlarmWay[39m[0m
+2026-11-27T19:34:33.4851530Z [  13% ] [90m[1mupdate_scripts_classes[22m | ArrivalBrief[39m[0m
+2026-11-27T19:34:33.4852297Z [  13% ] [90m[1mupdate_scripts_classes[22m | Autosave[39m[0m
+2026-11-27T19:34:33.4853014Z [  13% ] [90m[1mupdate_scripts_classes[22m | Ballot[39m[0m
+2026-11-27T19:34:33.4853728Z [  14% ] [90m[1mupdate_scripts_classes[22m | Breach[39m[0m
+2026-11-27T19:34:33.4854463Z [  14% ] [90m[1mupdate_scripts_classes[22m | BreachSpray[39m[0m
+2026-11-27T19:34:33.4855214Z [  14% ] [90m[1mupdate_scripts_classes[22m | BridgePlan[39m[0m
+2026-11-27T19:34:33.4855973Z [  14% ] [90m[1mupdate_scripts_classes[22m | BridgeProps[39m[0m
+2026-11-27T19:34:33.4856721Z [  14% ] [90m[1mupdate_scripts_classes[22m | Briefing[39m[0m
+2026-11-27T19:34:33.4857455Z [  14% ] [90m[1mupdate_scripts_classes[22m | BusyMark[39m[0m
+2026-11-27T19:34:33.4858197Z [  14% ] [90m[1mupdate_scripts_classes[22m | CabinLight[39m[0m
+2026-11-27T19:34:33.4858945Z [  15% ] [90m[1mupdate_scripts_classes[22m | CabinWear[39m[0m
+2026-11-27T19:34:33.4859830Z [  15% ] [90m[1mupdate_scripts_classes[22m | Comms[39m[0m
+2026-11-27T19:34:33.4860581Z [  15% ] [90m[1mupdate_scripts_classes[22m | ConsoleScreen[39m[0m
+2026-11-27T19:34:33.4861332Z [  15% ] [90m[1mupdate_scripts_classes[22m | Crew[39m[0m
+2026-11-27T19:34:33.4862048Z [  15% ] [90m[1mupdate_scripts_classes[22m | CrewHands[39m[0m
+2026-11-27T19:34:33.4862775Z [  15% ] [90m[1mupdate_scripts_classes[22m | CrewRig[39m[0m
+2026-11-27T19:34:33.4863490Z [  16% ] [90m[1mupdate_scripts_classes[22m | Deck[39m[0m
+2026-11-27T19:34:33.4864248Z [  16% ] [90m[1mupdate_scripts_classes[22m | DescentTrip[39m[0m
+2026-11-27T19:34:33.4865019Z [  16% ] [90m[1mupdate_scripts_classes[22m | DescentVote[39m[0m
+2026-11-27T19:34:33.4865780Z [  16% ] [90m[1mupdate_scripts_classes[22m | EngineRoom[39m[0m
+2026-11-27T19:34:33.4866525Z [  16% ] [90m[1mupdate_scripts_classes[22m | Expedition[39m[0m
+2026-11-27T19:34:33.4867246Z [  16% ] [90m[1mupdate_scripts_classes[22m | Flyby[39m[0m
+2026-11-27T19:34:33.4868134Z [  17% ] [90m[1mupdate_scripts_classes[22m | GateArch[39m[0m
+2026-11-27T19:34:33.4868876Z [  17% ] [90m[1mupdate_scripts_classes[22m | GateDiag[39m[0m
+2026-11-27T19:34:33.4869770Z [  17% ] [90m[1mupdate_scripts_classes[22m | GateReaction[39m[0m
+2026-11-27T19:34:33.4870536Z [  17% ] [90m[1mupdate_scripts_classes[22m | GoalPlate[39m[0m
+2026-11-27T19:34:33.4871249Z [  17% ] [90m[1mupdate_scripts_classes[22m | Grade[39m[0m
+2026-11-27T19:34:33.4871975Z [  17% ] [90m[1mupdate_scripts_classes[22m | Graphics[39m[0m
+2026-11-27T19:34:33.4872718Z [  17% ] [90m[1mupdate_scripts_classes[22m | HandSound[39m[0m
+2026-11-27T19:34:33.4873451Z [  18% ] [90m[1mupdate_scripts_classes[22m | HashNoise[39m[0m
+2026-11-27T19:34:33.4874241Z [  18% ] [90m[1mupdate_scripts_classes[22m | Helm[39m[0m
+2026-11-27T19:34:33.4874970Z [  18% ] [90m[1mupdate_scripts_classes[22m | HintPointer[39m[0m
+2026-11-27T19:34:33.4875740Z [  18% ] [90m[1mupdate_scripts_classes[22m | HoldShelves[39m[0m
+2026-11-27T19:34:33.4876493Z [  18% ] [90m[1mupdate_scripts_classes[22m | HostNotice[39m[0m
+2026-11-27T19:34:33.4877236Z [  18% ] [90m[1mupdate_scripts_classes[22m | HullLights[39m[0m
+2026-11-27T19:34:33.4877981Z [  19% ] [90m[1mupdate_scripts_classes[22m | HullMesh[39m[0m
+2026-11-27T19:34:33.4878707Z [  19% ] [90m[1mupdate_scripts_classes[22m | HullPlan[39m[0m
+2026-11-27T19:34:33.4879583Z [  19% ] [90m[1mupdate_scripts_classes[22m | HullSound[39m[0m
+2026-11-27T19:34:33.4880315Z [  19% ] [90m[1mupdate_scripts_classes[22m | IceSheet[39m[0m
+2026-11-27T19:34:33.4881230Z [  19% ] [90m[1mupdate_scripts_classes[22m | Journal[39m[0m
+2026-11-27T19:34:33.4882123Z [  19% ] [90m[1mupdate_scripts_classes[22m | Lab[39m[0m
+2026-11-27T19:34:33.4882851Z [  19% ] [90m[1mupdate_scripts_classes[22m | LayerLore[39m[0m
+2026-11-27T19:34:33.4883583Z [  20% ] [90m[1mupdate_scripts_classes[22m | LayerMap[39m[0m
+2026-11-27T19:34:33.4884340Z [  20% ] [90m[1mupdate_scripts_classes[22m | LightShafts[39m[0m
+2026-11-27T19:34:33.4885095Z [  20% ] [90m[1mupdate_scripts_classes[22m | LiteOffer[39m[0m
+2026-11-27T19:34:33.4885815Z [  20% ] [90m[1mupdate_scripts_classes[22m | Lobby[39m[0m
+2026-11-27T19:34:33.4886536Z [  20% ] [90m[1mupdate_scripts_classes[22m | LobbyLink[39m[0m
+2026-11-27T19:34:33.4887293Z [  20% ] [90m[1mupdate_scripts_classes[22m | LockWater[39m[0m
+2026-11-27T19:34:33.4888056Z [  21% ] [90m[1mupdate_scripts_classes[22m | MachineSound[39m[0m
+2026-11-27T19:34:33.4888806Z [  21% ] [90m[1mupdate_scripts_classes[22m | MainMenu[39m[0m
+2026-11-27T19:34:33.4889686Z [  21% ] [90m[1mupdate_scripts_classes[22m | MarineSnow[39m[0m
+2026-11-27T19:34:33.4890439Z [  21% ] [90m[1mupdate_scripts_classes[22m | MateGhost[39m[0m
+2026-11-27T19:34:33.4891192Z [  21% ] [90m[1mupdate_scripts_classes[22m | MicPermit[39m[0m
+2026-11-27T19:34:33.4891930Z [  21% ] [90m[1mupdate_scripts_classes[22m | NameTag[39m[0m
+2026-11-27T19:34:33.4892660Z [  21% ] [90m[1mupdate_scripts_classes[22m | NetDrop[39m[0m
+2026-11-27T19:34:33.4893377Z [  22% ] [90m[1mupdate_scripts_classes[22m | NetLink[39m[0m
+2026-11-27T19:34:33.4894109Z [  22% ] [90m[1mupdate_scripts_classes[22m | NetSmooth[39m[0m
+2026-11-27T19:34:33.4894832Z [  22% ] [90m[1mupdate_scripts_classes[22m | NetSnap[39m[0m
+2026-11-27T19:34:33.4895564Z [  22% ] [90m[1mupdate_scripts_classes[22m | Pause[39m[0m
+2026-11-27T19:34:33.4896298Z [  22% ] [90m[1mupdate_scripts_classes[22m | PlaceTask[39m[0m
+2026-11-27T19:34:33.4897041Z [  22% ] [90m[1mupdate_scripts_classes[22m | PlayFrame[39m[0m
+2026-11-27T19:34:33.4897795Z [  23% ] [90m[1mupdate_scripts_classes[22m | PowerScreen[39m[0m
+2026-11-27T19:34:33.4898544Z [  23% ] [90m[1mupdate_scripts_classes[22m | QaScript[39m[0m
+2026-11-27T19:34:33.4899389Z [  23% ] [90m[1mupdate_scripts_classes[22m | Radio[39m[0m
+2026-11-27T19:34:33.4900108Z [  23% ] [90m[1mupdate_scripts_classes[22m | Reactor[39m[0m
+2026-11-27T19:34:33.4901001Z [  23% ] [90m[1mupdate_scripts_classes[22m | RoleCard[39m[0m
+2026-11-27T19:34:33.4901724Z [  23% ] [90m[1mupdate_scripts_classes[22m | Run[39m[0m
+2026-11-27T19:34:33.4902428Z [  23% ] [90m[1mupdate_scripts_classes[22m | RunBeacon[39m[0m
+2026-11-27T19:34:33.4903183Z [  24% ] [90m[1mupdate_scripts_classes[22m | RunTimeline[39m[0m
+2026-11-27T19:34:33.4903921Z [  24% ] [90m[1mupdate_scripts_classes[22m | Samples[39m[0m
+2026-11-27T19:34:33.4904646Z [  24% ] [90m[1mupdate_scripts_classes[22m | SaveGame[39m[0m
+2026-11-27T19:34:33.4905378Z [  24% ] [90m[1mupdate_scripts_classes[22m | Scanner[39m[0m
+2026-11-27T19:34:33.4906089Z [  24% ] [90m[1mupdate_scripts_classes[22m | Seabed[39m[0m
+2026-11-27T19:34:33.4906842Z [  24% ] [90m[1mupdate_scripts_classes[22m | SeabedShells[39m[0m
+2026-11-27T19:34:33.4907619Z [  25% ] [90m[1mupdate_scripts_classes[22m | SeabedStones[39m[0m
+2026-11-27T19:34:33.4908383Z [  25% ] [90m[1mupdate_scripts_classes[22m | SeabedTufts[39m[0m
+2026-11-27T19:34:33.4909163Z [  25% ] [90m[1mupdate_scripts_classes[22m | Searchlight[39m[0m
+2026-11-27T19:34:33.4910052Z [  25% ] [90m[1mupdate_scripts_classes[22m | Settings[39m[0m
+2026-11-27T19:34:33.4910786Z [  25% ] [90m[1mupdate_scripts_classes[22m | ShaderKey[39m[0m
+2026-11-27T19:34:33.4911531Z [  25% ] [90m[1mupdate_scripts_classes[22m | ShipLayout[39m[0m
+2026-11-27T19:34:33.4912263Z [  25% ] [90m[1mupdate_scripts_classes[22m | ShipMap[39m[0m
+2026-11-27T19:34:33.4912977Z [  26% ] [90m[1mupdate_scripts_classes[22m | Silt[39m[0m
+2026-11-27T19:34:33.4913930Z [  26% ] [90m[1mupdate_scripts_classes[22m | Sonar[39m[0m
+2026-11-27T19:34:33.4914650Z [  26% ] [90m[1mupdate_scripts_classes[22m | SoundMix[39m[0m
+2026-11-27T19:34:33.4915387Z [  26% ] [90m[1mupdate_scripts_classes[22m | SoundPage[39m[0m
+2026-11-27T19:34:33.4916108Z [  26% ] [90m[1mupdate_scripts_classes[22m | Splash[39m[0m
+2026-11-27T19:34:33.4916827Z [  26% ] [90m[1mupdate_scripts_classes[22m | Status[39m[0m
+2026-11-27T19:34:33.4917557Z [  27% ] [90m[1mupdate_scripts_classes[22m | StepClock[39m[0m
+2026-11-27T19:34:33.4918280Z [  27% ] [90m[1mupdate_scripts_classes[22m | Synth[39m[0m
+2026-11-27T19:34:33.4919009Z [  27% ] [90m[1mupdate_scripts_classes[22m | TextureGlow[39m[0m
+2026-11-27T19:34:33.4919884Z [  27% ] [90m[1mupdate_scripts_classes[22m | Touch[39m[0m
+2026-11-27T19:34:33.4920604Z [  27% ] [90m[1mupdate_scripts_classes[22m | Tutorial[39m[0m
+2026-11-27T19:34:33.4921326Z [  27% ] [90m[1mupdate_scripts_classes[22m | UiSound[39m[0m
+2026-11-27T19:34:33.4922074Z [  27% ] [90m[1mupdate_scripts_classes[22m | ValveSteam[39m[0m
+2026-11-27T19:34:33.4922804Z [  28% ] [90m[1mupdate_scripts_classes[22m | Vitals[39m[0m
+2026-11-27T19:34:33.4923509Z [  28% ] [90m[1mupdate_scripts_classes[22m | Voice[39m[0m
+2026-11-27T19:34:33.4924234Z [  28% ] [90m[1mupdate_scripts_classes[22m | VoiceFiles[39m[0m
+2026-11-27T19:34:33.4924975Z [  28% ] [90m[1mupdate_scripts_classes[22m | VoicePage[39m[0m
+2026-11-27T19:34:33.4925726Z [  28% ] [90m[1mupdate_scripts_classes[22m | VoteHolo[39m[0m
+2026-11-27T19:34:33.4926464Z [  28% ] [90m[1mupdate_scripts_classes[22m | VoteLayout[39m[0m
+2026-11-27T19:34:33.4927187Z [  29% ] [90m[1mupdate_scripts_classes[22m | Wake[39m[0m
+2026-11-27T19:34:33.4927892Z [  29% ] [90m[1mupdate_scripts_classes[22m | Warmup[39m[0m
+2026-11-27T19:34:33.4928635Z [  29% ] [90m[1mupdate_scripts_classes[22m | WaterGlints[39m[0m
+2026-11-27T19:34:33.4929552Z [  29% ] [90m[1mupdate_scripts_classes[22m | WaterLayers[39m[0m
+2026-11-27T19:34:33.4930306Z [  29% ] [90m[1mupdate_scripts_classes[22m | WeakLink[39m[0m
+2026-11-27T19:34:33.4931038Z [  29% ] [90m[1mupdate_scripts_classes[22m | WearDrops[39m[0m
+2026-11-27T19:34:33.4931788Z [  29% ] [90m[1mupdate_scripts_classes[22m | WindowFog[39m[0m
+2026-11-27T19:34:33.4932504Z [  30% ] [90m[1mupdate_scripts_classes[22m | Wreck[39m[0m
+2026-11-27T19:34:33.4933366Z [  30% ] [90m[1mupdate_scripts_classes[22m | Zap[39m[0m
+2026-11-27T19:34:33.4934102Z [  30% ] [90m[1mupdate_scripts_classes[22m | BladderView[39m[0m
+2026-11-27T19:34:33.4934851Z [  30% ] [90m[1mupdate_scripts_classes[22m | BonesView[39m[0m
+2026-11-27T19:34:33.4935590Z [  30% ] [90m[1mupdate_scripts_classes[22m | BrinkView[39m[0m
+2026-11-27T19:34:33.4936319Z [  30% ] [90m[1mupdate_scripts_classes[22m | CoinsView[39m[0m
+2026-11-27T19:34:33.4937094Z [  31% ] [90m[1mupdate_scripts_classes[22m | CoralView[39m[0m
+2026-11-27T19:34:33.4937847Z [  31% ] [90m[1mupdate_scripts_classes[22m | CushionView[39m[0m
+2026-11-27T19:34:33.4938589Z [  31% ] [90m[1mupdate_scripts_classes[22m | DomeView[39m[0m
+2026-11-27T19:34:33.4939499Z [  31% ] [90m[1mupdate_scripts_classes[22m | DropView[39m[0m
+2026-11-27T19:34:33.4940294Z [  31% ] [90m[1mupdate_scripts_classes[22m | EcoDustBuffer[39m[0m
+2026-11-27T19:34:33.4941092Z [  31% ] [90m[1mupdate_scripts_classes[22m | EcoDustLayer[39m[0m
+2026-11-27T19:34:33.4941854Z [  31% ] [90m[1mupdate_scripts_classes[22m | EchoView[39m[0m
+2026-11-27T19:34:33.4942579Z [  32% ] [90m[1mupdate_scripts_classes[22m | EcoBack[39m[0m
+2026-11-27T19:34:33.4943319Z [  32% ] [90m[1mupdate_scripts_classes[22m | EcoCaustic[39m[0m
+2026-11-27T19:34:33.4944056Z [  32% ] [90m[1mupdate_scripts_classes[22m | EcoGlow[39m[0m
+2026-11-27T19:34:33.4944774Z [  32% ] [90m[1mupdate_scripts_classes[22m | EcoIris[39m[0m
+2026-11-27T19:34:33.4945496Z [  32% ] [90m[1mupdate_scripts_classes[22m | EcoLite[39m[0m
+2026-11-27T19:34:33.4946384Z [  32% ] [90m[1mupdate_scripts_classes[22m | EcoMM[39m[0m
+2026-11-27T19:34:33.4947096Z [  33% ] [90m[1mupdate_scripts_classes[22m | EcoRim[39m[0m
+2026-11-27T19:34:33.4947824Z [  33% ] [90m[1mupdate_scripts_classes[22m | EcoShaders[39m[0m
+2026-11-27T19:34:33.4948579Z [  33% ] [90m[1mupdate_scripts_classes[22m | EcoShadows[39m[0m
+2026-11-27T19:34:33.4949503Z [  33% ] [90m[1mupdate_scripts_classes[22m | EcoSilhouette[39m[0m
+2026-11-27T19:34:33.4950281Z [  33% ] [90m[1mupdate_scripts_classes[22m | EcoSurface[39m[0m
+2026-11-27T19:34:33.4951022Z [  33% ] [90m[1mupdate_scripts_classes[22m | EcoView[39m[0m
+2026-11-27T19:34:33.4951737Z [  34% ] [90m[1mupdate_scripts_classes[22m | EelView[39m[0m
+2026-11-27T19:34:33.4952447Z [  34% ] [90m[1mupdate_scripts_classes[22m | FanView[39m[0m
+2026-11-27T19:34:33.4953192Z [  34% ] [90m[1mupdate_scripts_classes[22m | FarLifeView[39m[0m
+2026-11-27T19:34:33.4953945Z [  34% ] [90m[1mupdate_scripts_classes[22m | FernView[39m[0m
+2026-11-27T19:34:33.4954692Z [  34% ] [90m[1mupdate_scripts_classes[22m | FishView[39m[0m
+2026-11-27T19:34:33.4955426Z [  34% ] [90m[1mupdate_scripts_classes[22m | FlowerView[39m[0m
+2026-11-27T19:34:33.4956168Z [  34% ] [90m[1mupdate_scripts_classes[22m | FringeView[39m[0m
+2026-11-27T19:34:33.4956919Z [  35% ] [90m[1mupdate_scripts_classes[22m | GrazerView[39m[0m
+2026-11-27T19:34:33.4957656Z [  35% ] [90m[1mupdate_scripts_classes[22m | GrotView[39m[0m
+2026-11-27T19:34:33.4958395Z [  35% ] [90m[1mupdate_scripts_classes[22m | HvatenView[39m[0m
+2026-11-27T19:34:33.4959139Z [  35% ] [90m[1mupdate_scripts_classes[22m | KamenView[39m[0m
+2026-11-27T19:34:33.4960012Z [  35% ] [90m[1mupdate_scripts_classes[22m | KelpView[39m[0m
+2026-11-27T19:34:33.4960746Z [  35% ] [90m[1mupdate_scripts_classes[22m | KrabView[39m[0m
+2026-11-27T19:34:33.4961229Z [  36% ] [90m[1mupdate_scripts_classes[22m | LeechView[39m[0m
+2026-11-27T19:34:33.4961669Z [  36% ] [90m[1mupdate_scripts_classes[22m | MelochView[39m[0m
+2026-11-27T19:34:33.4962086Z [  36% ] [90m[1mupdate_scripts_classes[22m | MossView[39m[0m
+2026-11-27T19:34:33.4962495Z [  36% ] [90m[1mupdate_scripts_classes[22m | MothView[39m[0m
+2026-11-27T19:34:33.4962920Z [  36% ] [90m[1mupdate_scripts_classes[22m | OgnevkaView[39m[0m
+2026-11-27T19:34:33.4963344Z [  36% ] [90m[1mupdate_scripts_classes[22m | OrganView[39m[0m
+2026-11-27T19:34:33.4963904Z [  36% ] [90m[1mupdate_scripts_classes[22m | OsypView[39m[0m
+2026-11-27T19:34:33.4964349Z [  37% ] [90m[1mupdate_scripts_classes[22m | PlanktonView[39m[0m
+2026-11-27T19:34:33.4964780Z [  37% ] [90m[1mupdate_scripts_classes[22m | PredView[39m[0m
+2026-11-27T19:34:33.4965203Z [  37% ] [90m[1mupdate_scripts_classes[22m | RaduzhView[39m[0m
+2026-11-27T19:34:33.4965642Z [  37% ] [90m[1mupdate_scripts_classes[22m | RayView[39m[0m
+2026-11-27T19:34:33.4966074Z [  37% ] [90m[1mupdate_scripts_classes[22m | RemoraView[39m[0m
+2026-11-27T19:34:33.4966508Z [  37% ] [90m[1mupdate_scripts_classes[22m | ShellView[39m[0m
+2026-11-27T19:34:33.4966939Z [  38% ] [90m[1mupdate_scripts_classes[22m | SkalnikView[39m[0m
+2026-11-27T19:34:33.4967371Z [  38% ] [90m[1mupdate_scripts_classes[22m | VeilView[39m[0m
+2026-11-27T19:34:33.4967784Z [  38% ] [90m[1mupdate_scripts_classes[22m | VentView[39m[0m
+2026-11-27T19:34:33.4968200Z [  38% ] [90m[1mupdate_scripts_classes[22m | WellView[39m[0m
+2026-11-27T19:34:33.4968634Z [  38% ] [90m[1mupdate_scripts_classes[22m | AddressPanel[39m[0m
+2026-11-27T19:34:33.4969091Z [  38% ] [90m[1mupdate_scripts_classes[22m | AlarmBoardView[39m[0m
+2026-11-27T19:34:33.4969866Z [  38% ] [90m[1mupdate_scripts_classes[22m | AlarmPointerPanel[39m[0m
+2026-11-27T19:34:33.4989727Z [  39% ] [90m[1mupdate_scripts_classes[22m | Ambience[39m[0m
+2026-11-27T19:34:33.4990317Z [  39% ] [90m[1mupdate_scripts_classes[22m | ArrivalBriefPanel[39m[0m
+2026-11-27T19:34:33.4991045Z [  39% ] [90m[1mupdate_scripts_classes[22m | BreachView[39m[0m
+2026-11-27T19:34:33.4991503Z [  39% ] [90m[1mupdate_scripts_classes[22m | BridgeView[39m[0m
+2026-11-27T19:34:33.4991973Z [  39% ] [90m[1mupdate_scripts_classes[22m | BusyMarkView[39m[0m
+2026-11-27T19:34:33.4992430Z [  39% ] [90m[1mupdate_scripts_classes[22m | CardSwarm[39m[0m
+2026-11-27T19:34:33.4992874Z [  40% ] [90m[1mupdate_scripts_classes[22m | CommsPanel[39m[0m
+2026-11-27T19:34:33.4993322Z [  40% ] [90m[1mupdate_scripts_classes[22m | CrewFlow[39m[0m
+2026-11-27T19:34:33.4993745Z [  40% ] [90m[1mupdate_scripts_classes[22m | CrewView[39m[0m
+2026-11-27T19:34:33.4994182Z [  40% ] [90m[1mupdate_scripts_classes[22m | DescentView[39m[0m
+2026-11-27T19:34:33.4994617Z [  40% ] [90m[1mupdate_scripts_classes[22m | DropPanel[39m[0m
+2026-11-27T19:34:33.4995042Z [  40% ] [90m[1mupdate_scripts_classes[22m | FpsView[39m[0m
+2026-11-27T19:34:33.4995470Z [  40% ] [90m[1mupdate_scripts_classes[22m | GateView[39m[0m
+2026-11-27T19:34:33.4995913Z [  41% ] [90m[1mupdate_scripts_classes[22m | GoalPlateView[39m[0m
+2026-11-27T19:34:33.4996364Z [  41% ] [90m[1mupdate_scripts_classes[22m | GradeView[39m[0m
+2026-11-27T19:34:33.4996800Z [  41% ] [90m[1mupdate_scripts_classes[22m | HandSounds[39m[0m
+2026-11-27T19:34:33.4997257Z [  41% ] [90m[1mupdate_scripts_classes[22m | HintPointerView[39m[0m
+2026-11-27T19:34:33.4997707Z [  41% ] [90m[1mupdate_scripts_classes[22m | HullView[39m[0m
+2026-11-27T19:34:33.4998137Z [  41% ] [90m[1mupdate_scripts_classes[22m | JournalPanel[39m[0m
+2026-11-27T19:34:33.4998598Z [  42% ] [90m[1mupdate_scripts_classes[22m | LiteOfferPanel[39m[0m
+2026-11-27T19:34:33.4999046Z [  42% ] [90m[1mupdate_scripts_classes[22m | LobbyFlow[39m[0m
+2026-11-27T19:34:33.4999798Z [  42% ] [90m[1mupdate_scripts_classes[22m | LobbyPanel[39m[0m
+2026-11-27T19:34:33.5000254Z [  42% ] [90m[1mupdate_scripts_classes[22m | LockWaterView[39m[0m
+2026-11-27T19:34:33.5000709Z [  42% ] [90m[1mupdate_scripts_classes[22m | MachineSounds[39m[0m
+2026-11-27T19:34:33.5001132Z [  42% ] [90m[1mupdate_scripts_classes[22m | Main[39m[0m
+2026-11-27T19:34:33.5001552Z [  42% ] [90m[1mupdate_scripts_classes[22m | MenuFlow[39m[0m
+2026-11-27T19:34:33.5001975Z [  43% ] [90m[1mupdate_scripts_classes[22m | MenuPanel[39m[0m
+2026-11-27T19:34:33.5002395Z [  43% ] [90m[1mupdate_scripts_classes[22m | Music[39m[0m
+2026-11-27T19:34:33.5002977Z [  43% ] [90m[1mupdate_scripts_classes[22m | NameTagView[39m[0m
+2026-11-27T19:34:33.5003416Z [  43% ] [90m[1mupdate_scripts_classes[22m | NetGame[39m[0m
+2026-11-27T19:34:33.5003841Z [  43% ] [90m[1mupdate_scripts_classes[22m | OceanView[39m[0m
+2026-11-27T19:34:33.5004269Z [  43% ] [90m[1mupdate_scripts_classes[22m | OverlayFlow[39m[0m
+2026-11-27T19:34:33.5004714Z [  44% ] [90m[1mupdate_scripts_classes[22m | PauseFlow[39m[0m
+2026-11-27T19:34:33.5005151Z [  44% ] [90m[1mupdate_scripts_classes[22m | PausePanel[39m[0m
+2026-11-27T19:34:33.5005591Z [  44% ] [90m[1mupdate_scripts_classes[22m | PlayCaption[39m[0m
+2026-11-27T19:34:33.5006077Z [  44% ] [90m[1mupdate_scripts_classes[22m | PowerPanel[39m[0m
+2026-11-27T19:34:33.5006789Z [  44% ] [90m[1mupdate_scripts_classes[22m | QaRunner[39m[0m
+2026-11-27T19:34:33.5007230Z [  44% ] [90m[1mupdate_scripts_classes[22m | RadioPanel[39m[0m
+2026-11-27T19:34:33.5007665Z [  44% ] [90m[1mupdate_scripts_classes[22m | RadioVoices[39m[0m
+2026-11-27T19:34:33.5008121Z [  45% ] [90m[1mupdate_scripts_classes[22m | RoleCardPanel[39m[0m
+2026-11-27T19:34:33.5008582Z [  45% ] [90m[1mupdate_scripts_classes[22m | RoomsView[39m[0m
+2026-11-27T19:34:33.5009003Z [  45% ] [90m[1mupdate_scripts_classes[22m | RouteCard[39m[0m
+2026-11-27T19:34:33.5009707Z [  45% ] [90m[1mupdate_scripts_classes[22m | SamplesView[39m[0m
+2026-11-27T19:34:33.5010182Z [  45% ] [90m[1mupdate_scripts_classes[22m | SearchlightView[39m[0m
+2026-11-27T19:34:33.5010657Z [  45% ] [90m[1mupdate_scripts_classes[22m | SettingsPanel[39m[0m
+2026-11-27T19:34:33.5011296Z [  46% ] [90m[1mupdate_scripts_classes[22m | ShellsView[39m[0m
+2026-11-27T19:34:33.5011741Z [  46% ] [90m[1mupdate_scripts_classes[22m | ShipMapPanel[39m[0m
+2026-11-27T19:34:33.5012185Z [  46% ] [90m[1mupdate_scripts_classes[22m | ShipSounds[39m[0m
+2026-11-27T19:34:33.5012611Z [  46% ] [90m[1mupdate_scripts_classes[22m | SiltView[39m[0m
+2026-11-27T19:34:33.5013039Z [  46% ] [90m[1mupdate_scripts_classes[22m | SonarView[39m[0m
+2026-11-27T19:34:33.5013467Z [  46% ] [90m[1mupdate_scripts_classes[22m | SteamView[39m[0m
+2026-11-27T19:34:33.5013889Z [  46% ] [90m[1mupdate_scripts_classes[22m | StonesView[39m[0m
+2026-11-27T19:34:33.5014315Z [  47% ] [90m[1mupdate_scripts_classes[22m | TagParts[39m[0m
+2026-11-27T19:34:33.5014747Z [  47% ] [90m[1mupdate_scripts_classes[22m | TouchOverlay[39m[0m
+2026-11-27T19:34:33.5015178Z [  47% ] [90m[1mupdate_scripts_classes[22m | TuftsView[39m[0m
+2026-11-27T19:34:33.5015622Z [  47% ] [90m[1mupdate_scripts_classes[22m | TutorialPanel[39m[0m
+2026-11-27T19:34:33.5016053Z [  47% ] [90m[1mupdate_scripts_classes[22m | UiSounds[39m[0m
+2026-11-27T19:34:33.5016469Z [  47% ] [90m[1mupdate_scripts_classes[22m | UiStyle[39m[0m
+2026-11-27T19:34:33.5016876Z [  48% ] [90m[1mupdate_scripts_classes[22m | VoiceIO[39m[0m
+2026-11-27T19:34:33.5017289Z [  48% ] [90m[1mupdate_scripts_classes[22m | VotePanel[39m[0m
+2026-11-27T19:34:33.5017713Z [  48% ] [90m[1mupdate_scripts_classes[22m | VoteView[39m[0m
+2026-11-27T19:34:33.5018126Z [  48% ] [90m[1mupdate_scripts_classes[22m | WakeView[39m[0m
+2026-11-27T19:34:33.5018548Z [  48% ] [90m[1mupdate_scripts_classes[22m | WarmRunner[39m[0m
+2026-11-27T19:34:33.5018975Z [  48% ] [90m[1mupdate_scripts_classes[22m | WarmSplash[39m[0m
+2026-11-27T19:34:33.5019654Z [  48% ] [90m[1mupdate_scripts_classes[22m | WearDropsView[39m[0m
+2026-11-27T19:34:33.5020106Z [  49% ] [90m[1mupdate_scripts_classes[22m | WreckView[39m[0m
+2026-11-27T19:34:33.5020511Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5020918Z [  49% ] [90m[1mupdate_scripts_classes[22m | TestShards[39m[0m
+2026-11-27T19:34:33.5021317Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5021685Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5022059Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5022566Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5022975Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5023360Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5023735Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5024113Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5024479Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5024849Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5025227Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5025595Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5025963Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5026324Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5026691Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5027065Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5027434Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5027806Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5028172Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5028536Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5028907Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5029619Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5030026Z [  53% ] [90m[1mupdate_scripts_classes[22m | TestCase[39m[0m
+2026-11-27T19:34:33.5030421Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5030827Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5031466Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5031857Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5032227Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5032587Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5032945Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5033311Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5033673Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5034038Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5034411Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5034769Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5035137Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5035497Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5035859Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5036229Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5036592Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5036958Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5037322Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5037684Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5038052Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5038415Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5038786Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5039148Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5039744Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5040119Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5040482Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5041003Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5041380Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5041744Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5042115Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5042480Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5042843Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5043219Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5043580Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5043954Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5044321Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5044680Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5045049Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5045418Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5045812Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5046182Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5046544Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5046918Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5047288Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5047785Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5048148Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5048619Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5048991Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5049472Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5049840Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5050204Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5050566Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5050933Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5051296Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5051661Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5052026Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5052399Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5052759Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5053131Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5053496Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5053861Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5054236Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5054603Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5054972Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5055341Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5055702Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5056070Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5056430Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5056793Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5057154Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5057527Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5057891Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5058249Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5058735Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5059112Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5059638Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5059996Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5060360Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5060728Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5061094Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5061464Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5061827Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5062190Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5062559Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5062924Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5063294Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5063657Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5064020Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5064391Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5064759Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5065129Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5065624Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5065986Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5066362Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5066725Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5067090Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5067449Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5067814Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5068185Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5068544Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5068912Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5069379Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5069758Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5070136Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5070498Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5070858Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5071227Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5071588Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5071956Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5072320Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5072685Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5073051Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5073412Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5073811Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5074176Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5074542Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5074913Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5075274Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5075641Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5076002Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5076480Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5076858Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5077222Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5077592Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5077956Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5078318Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5078684Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5079051Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5079522Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5079884Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5080247Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5080620Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5080989Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5081352Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5081726Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5082092Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5082460Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5082825Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5083313Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5083680Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5084042Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5084406Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5084767Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5085126Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5085494Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5085856Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5086222Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5086582Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5086943Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5087308Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5087672Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5088041Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5088403Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5088763Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5089131Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5089632Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5089996Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5090362Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5090727Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5091096Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5091458Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5091822Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5092193Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5092557Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5092925Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5093288Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5093656Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5094187Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5094564Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5094938Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5095303Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5095659Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5096024Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5096389Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5096764Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5097129Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5097494Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5097862Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5098223Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5098593Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5098955Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5099417Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5099787Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5100143Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5100506Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5101133Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5101496Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5101858Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5102218Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5102577Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5102942Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5103309Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5103677Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5104040Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5104417Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5104784Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5105151Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5105519Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5105887Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5106255Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5106618Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5106982Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5107348Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5107711Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5108078Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5108434Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5108796Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5109166Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5109644Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5110018Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5110386Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5110745Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5111112Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5111475Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5111965Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5112339Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5112699Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5113063Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5113433Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5113799Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5114162Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5114528Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5114898Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5115262Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5115628Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5116001Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5116369Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5116737Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5117103Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5117468Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5117836Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5118204Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5118701Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5119063Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5119525Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5119896Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5120268Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5120635Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5121001Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5121366Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5121737Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5122098Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5122468Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5122829Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5123192Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5123559Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5123917Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5124281Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5124645Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5125005Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5125377Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5125741Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5126103Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5126468Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5126830Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5127196Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5127563Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5127923Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5128291Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5128654Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5129021Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5129645Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5130020Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5130390Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5130751Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5131117Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5131477Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5131837Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5132209Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5132893Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5133551Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5134104Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5134471Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5134840Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5135200Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5135561Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5135928Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5136291Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5136659Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5137026Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5137550Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5137918Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5138280Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5138647Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5139012Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5139609Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5139984Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5140348Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5140716Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5141075Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5141432Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5141802Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5142164Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5142526Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5142885Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5143281Z [  98% ] [90m[1mupdate_scripts_classes[22m | QuietMap[39m[0m
+2026-11-27T19:34:33.5143687Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5144053Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5144425Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5144786Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5145150Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-11-27T19:34:33.5145523Z [92m[ DONE ][39m [1mupdate_scripts_classes[22m
+2026-11-27T19:34:33.5145832Z [0m
+2026-11-27T19:34:33.5146235Z [   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (248 steps)[39m[0m
+2026-11-27T19:34:33.5146797Z [   0% ] [90m[1m_update_scan_actions[22m | ambient-shelf.mp3[39m[0m
+2026-11-27T19:34:33.5147268Z [   0% ] [90m[1m_update_scan_actions[22m | music-menu.mp3[39m[0m
+2026-11-27T19:34:33.5181868Z [   0% ] [90m[1m_update_scan_actions[22m | music-tension.mp3[39m[0m
+2026-11-27T19:34:33.5192794Z [   1% ] [90m[1m_update_scan_actions[22m | alarm-siren.wav[39m[0m
+2026-11-27T19:34:33.5221838Z [   1% ] [90m[1m_update_scan_actions[22m | breach-jet.wav[39m[0m
+2026-11-27T19:34:33.5279017Z [   2% ] [90m[1m_update_scan_actions[22m | engines.wav[39m[0m
+2026-11-27T19:34:33.5288890Z [   2% ] [90m[1m_update_scan_actions[22m | hull-hit-1.wav[39m[0m
+2026-11-27T19:34:33.5298597Z [   2% ] [90m[1m_update_scan_actions[22m | hull-hit-2.wav[39m[0m
+2026-11-27T19:34:33.5308951Z [   3% ] [90m[1m_update_scan_actions[22m | hull-hit-3.wav[39m[0m
+2026-11-27T19:34:33.5326926Z [   3% ] [90m[1m_update_scan_actions[22m | hull-scrape.wav[39m[0m
+2026-11-27T19:34:33.5336461Z [   4% ] [90m[1m_update_scan_actions[22m | overheat-buzz.wav[39m[0m
+2026-11-27T19:34:33.5427116Z [   4% ] [90m[1m_update_scan_actions[22m | reactor-hum.wav[39m[0m
+2026-11-27T19:34:33.5434592Z [   4% ] [90m[1m_update_scan_actions[22m | scanner-done.wav[39m[0m
+2026-11-27T19:34:33.5448095Z [   5% ] [90m[1m_update_scan_actions[22m | scanner-hold.wav[39m[0m
+2026-11-27T19:34:33.5472097Z [   5% ] [90m[1m_update_scan_actions[22m | ship-hum.mp3[39m[0m
+2026-11-27T19:34:33.5482976Z [   6% ] [90m[1m_update_scan_actions[22m | sonar-jam.wav[39m[0m
+2026-11-27T19:34:33.5499921Z [   6% ] [90m[1m_update_scan_actions[22m | sonar-ping.wav[39m[0m
+2026-11-27T19:34:33.5523880Z [   6% ] [90m[1m_update_scan_actions[22m | steam-valve.wav[39m[0m
+2026-11-27T19:34:33.5540173Z [   7% ] [90m[1m_update_scan_actions[22m | weld.wav[39m[0m
+2026-11-27T19:34:33.5549127Z [   7% ] [90m[1m_update_scan_actions[22m | zap.wav[39m[0m
+2026-11-27T19:34:33.5555176Z [   8% ] [90m[1m_update_scan_actions[22m | comms-in.wav[39m[0m
+2026-11-27T19:34:33.5559080Z [   8% ] [90m[1m_update_scan_actions[22m | radio-key-up.wav[39m[0m
+2026-11-27T19:34:33.5563113Z [   8% ] [90m[1m_update_scan_actions[22m | radio-key.wav[39m[0m
+2026-11-27T19:34:33.5566749Z [   9% ] [90m[1m_update_scan_actions[22m | ui-post.wav[39m[0m
+2026-11-27T19:34:33.5570047Z [   9% ] [90m[1m_update_scan_actions[22m | ui-tap.wav[39m[0m
+2026-11-27T19:34:33.5579117Z [  10% ] [90m[1m_update_scan_actions[22m | pred-click.wav[39m[0m
+2026-11-27T19:34:33.5588956Z [  10% ] [90m[1m_update_scan_actions[22m | pred-flee.wav[39m[0m
+2026-11-27T19:34:33.5594932Z [  10% ] [90m[1m_update_scan_actions[22m | pred-jaw.wav[39m[0m
+2026-11-27T19:34:33.5607493Z [  11% ] [90m[1m_update_scan_actions[22m | pred-roar.wav[39m[0m
+2026-11-27T19:34:33.5611716Z [  11% ] [90m[1m_update_scan_actions[22m | znachok-192.png[39m[0m
+2026-11-27T19:34:33.5621224Z [  12% ] [90m[1m_update_scan_actions[22m | znachok-512.png[39m[0m
+2026-11-27T19:34:33.5628176Z [  12% ] [90m[1m_update_scan_actions[22m | znachok-fon-432.png[39m[0m
+2026-11-27T19:34:33.5632756Z [  12% ] [90m[1m_update_scan_actions[22m | znachok-perednij-432.png[39m[0m
+2026-11-27T19:34:33.5651548Z [  13% ] [90m[1m_update_scan_actions[22m | banka-obraztsa.glb[39m[0m
+2026-11-27T19:34:33.5695242Z [  13% ] [90m[1m_update_scan_actions[22m | banka-obraztsa_banka-obraztsa-color.png[39m[0m
+2026-11-27T19:34:33.5724396Z [  14% ] [90m[1m_update_scan_actions[22m | banka-obraztsa_banka-obraztsa-emission.png[39m[0m
+2026-11-27T19:34:33.5727557Z [  14% ] [90m[1m_update_scan_actions[22m | banka-steklo.glb[39m[0m
+2026-11-27T19:34:33.5756317Z [  14% ] [90m[1m_update_scan_actions[22m | banka-steklo_banka-steklo-color.png[39m[0m
+2026-11-27T19:34:33.5812859Z [  15% ] [90m[1m_update_scan_actions[22m | ekipazh-muzhchina.glb[39m[0m
+2026-11-27T19:34:33.5872525Z [  15% ] [90m[1m_update_scan_actions[22m | ekipazh-muzhchina_ekipazh-muzhchina-color.png[39m[0m
+2026-11-27T19:34:33.5901476Z [  16% ] [90m[1m_update_scan_actions[22m | ekipazh-muzhchina_ekipazh-muzhchina-emission.png[39m[0m
+2026-11-27T19:34:33.5958919Z [  16% ] [90m[1m_update_scan_actions[22m | ekipazh-zhenshchina.glb[39m[0m
+2026-11-27T19:34:33.6018245Z [  16% ] [90m[1m_update_scan_actions[22m | ekipazh-zhenshchina_ekipazh-zhenshchina-color.png[39m[0m
+2026-11-27T19:34:33.6047450Z [  17% ] [90m[1m_update_scan_actions[22m | ekipazh-zhenshchina_ekipazh-zhenshchina-emission.png[39m[0m
+2026-11-27T19:34:33.6062493Z [  17% ] [90m[1m_update_scan_actions[22m | gear-fartuk.glb[39m[0m
+2026-11-27T19:34:33.6103746Z [  18% ] [90m[1m_update_scan_actions[22m | gear-fartuk_gear-fartuk-color.png[39m[0m
+2026-11-27T19:34:33.6130807Z [  18% ] [90m[1m_update_scan_actions[22m | gear-garnitura.glb[39m[0m
+2026-11-27T19:34:33.6182647Z [  18% ] [90m[1m_update_scan_actions[22m | gear-garnitura_gear-garnitura-color.png[39m[0m
+2026-11-27T19:34:33.6211520Z [  19% ] [90m[1m_update_scan_actions[22m | gear-garnitura_gear-garnitura-emission.png[39m[0m
+2026-11-27T19:34:33.6214739Z [  19% ] [90m[1m_update_scan_actions[22m | gear-planshet-ekran.glb[39m[0m
+2026-11-27T19:34:33.6243857Z [  20% ] [90m[1m_update_scan_actions[22m | gear-planshet-ekran_gear-planshet-ekran-color.png[39m[0m
+2026-11-27T19:34:33.6276471Z [  20% ] [90m[1m_update_scan_actions[22m | gear-planshet.glb[39m[0m
+2026-11-27T19:34:33.6334490Z [  20% ] [90m[1m_update_scan_actions[22m | gear-planshet_gear-planshet-color.png[39m[0m
+2026-11-27T19:34:33.6366041Z [  21% ] [90m[1m_update_scan_actions[22m | gear-proby.glb[39m[0m
+2026-11-27T19:34:33.6423873Z [  21% ] [90m[1m_update_scan_actions[22m | gear-proby_gear-proby-color.png[39m[0m
+2026-11-27T19:34:33.6453167Z [  22% ] [90m[1m_update_scan_actions[22m | gear-proby_gear-proby-emission.png[39m[0m
+2026-11-27T19:34:33.6486422Z [  22% ] [90m[1m_update_scan_actions[22m | gear-shchitok.glb[39m[0m
+2026-11-27T19:34:33.6544948Z [  22% ] [90m[1m_update_scan_actions[22m | gear-shchitok_gear-shchitok-color.png[39m[0m
+2026-11-27T19:34:33.6556406Z [  23% ] [90m[1m_update_scan_actions[22m | gear-tunika.glb[39m[0m
+2026-11-27T19:34:33.6593180Z [  23% ] [90m[1m_update_scan_actions[22m | gear-tunika_gear-tunika-color.png[39m[0m
+2026-11-27T19:34:33.6628706Z [  24% ] [90m[1m_update_scan_actions[22m | golostol-korpus.glb[39m[0m
+2026-11-27T19:34:33.6683550Z [  24% ] [90m[1m_update_scan_actions[22m | golostol-korpus_golostol-korpus-color.png[39m[0m
+2026-11-27T19:34:33.6703637Z [  24% ] [90m[1m_update_scan_actions[22m | inevaya-bahroma-pryad-cvet.png[39m[0m
+2026-11-27T19:34:33.6714428Z [  25% ] [90m[1m_update_scan_actions[22m | inevaya-bahroma-pryad-maska.png[39m[0m
+2026-11-27T19:34:33.6732827Z [  25% ] [90m[1m_update_scan_actions[22m | inevaya-bahroma-pryad-normal.png[39m[0m
+2026-11-27T19:34:33.6736035Z [  26% ] [90m[1m_update_scan_actions[22m | kolba-steklo.glb[39m[0m
+2026-11-27T19:34:33.6764892Z [  26% ] [90m[1m_update_scan_actions[22m | kolba-steklo_kolba-steklo-color.png[39m[0m
+2026-11-27T19:34:33.6797543Z [  26% ] [90m[1m_update_scan_actions[22m | kolba-tumba.glb[39m[0m
+2026-11-27T19:34:33.6854199Z [  27% ] [90m[1m_update_scan_actions[22m | kolba-tumba_kolba-tumba-color.png[39m[0m
+2026-11-27T19:34:33.6883587Z [  27% ] [90m[1m_update_scan_actions[22m | kolba-tumba_kolba-tumba-emission.png[39m[0m
+2026-11-27T19:34:33.6901993Z [  28% ] [90m[1m_update_scan_actions[22m | kolco-svetilnik.glb[39m[0m
+2026-11-27T19:34:33.6941737Z [  28% ] [90m[1m_update_scan_actions[22m | kolco-svetilnik_basecolor.png[39m[0m
+2026-11-27T19:34:33.6970967Z [  28% ] [90m[1m_update_scan_actions[22m | kolco-svetilnik_emission.png[39m[0m
+2026-11-27T19:34:33.7003744Z [  29% ] [90m[1m_update_scan_actions[22m | kreslo-pilota.glb[39m[0m
+2026-11-27T19:34:33.7057825Z [  29% ] [90m[1m_update_scan_actions[22m | kreslo-pilota_kreslo-pilota-color.png[39m[0m
+2026-11-27T19:34:33.7129974Z [  30% ] [90m[1m_update_scan_actions[22m | kupolnik-anim.glb[39m[0m
+2026-11-27T19:34:33.7182469Z [  30% ] [90m[1m_update_scan_actions[22m | kupolnik-anim_normal.png[39m[0m
+2026-11-27T19:34:33.7210830Z [  30% ] [90m[1m_update_scan_actions[22m | kupolnik-anim_PhotophoreMask.png[39m[0m
+2026-11-27T19:34:33.7261215Z [  31% ] [90m[1m_update_scan_actions[22m | kupolnik-anim_texture_0.png[39m[0m
+2026-11-27T19:34:33.7296330Z [  31% ] [90m[1m_update_scan_actions[22m | kupolnik-anim_texture_0_metallic_roughness.png[39m[0m
+2026-11-27T19:34:33.7328234Z [  32% ] [90m[1m_update_scan_actions[22m | lebedka-baraban.glb[39m[0m
+2026-11-27T19:34:33.7385289Z [  32% ] [90m[1m_update_scan_actions[22m | lebedka-baraban_lebedka-baraban-color.png[39m[0m
+2026-11-27T19:34:33.7413521Z [  32% ] [90m[1m_update_scan_actions[22m | lebedka-baraban_lebedka-baraban-emission.png[39m[0m
+2026-11-27T19:34:33.7449789Z [  33% ] [90m[1m_update_scan_actions[22m | lebedka-opora.glb[39m[0m
+2026-11-27T19:34:33.7508742Z [  33% ] [90m[1m_update_scan_actions[22m | lebedka-opora_lebedka-opora-color.png[39m[0m
+2026-11-27T19:34:33.7537064Z [  34% ] [90m[1m_update_scan_actions[22m | lebedka-opora_lebedka-opora-emission.png[39m[0m
+2026-11-27T19:34:33.7573281Z [  34% ] [90m[1m_update_scan_actions[22m | lebedka-zahvat.glb[39m[0m
+2026-11-27T19:34:33.7633493Z [  34% ] [90m[1m_update_scan_actions[22m | lebedka-zahvat_lebedka-zahvat-color.png[39m[0m
+2026-11-27T19:34:33.7661703Z [  35% ] [90m[1m_update_scan_actions[22m | lebedka-zahvat_lebedka-zahvat-emission.png[39m[0m
+2026-11-27T19:34:33.7668009Z [  35% ] [90m[1m_update_scan_actions[22m | ledyanaya-mol-atlas.png[39m[0m
+2026-11-27T19:34:33.7695350Z [  36% ] [90m[1m_update_scan_actions[22m | lyuk-koleso.glb[39m[0m
+2026-11-27T19:34:33.7745818Z [  36% ] [90m[1m_update_scan_actions[22m | lyuk-koleso_lyuk-koleso-color.png[39m[0m
+2026-11-27T19:34:33.7774639Z [  36% ] [90m[1m_update_scan_actions[22m | lyuk-rama.glb[39m[0m
+2026-11-27T19:34:33.7827114Z [  37% ] [90m[1m_update_scan_actions[22m | lyuk-rama_lyuk-rama-color.png[39m[0m
+2026-11-27T19:34:33.7856723Z [  37% ] [90m[1m_update_scan_actions[22m | lyuk-stvorka.glb[39m[0m
+2026-11-27T19:34:33.7909437Z [  38% ] [90m[1m_update_scan_actions[22m | lyuk-stvorka_lyuk-stvorka-color.png[39m[0m
+2026-11-27T19:34:33.7943612Z [  38% ] [90m[1m_update_scan_actions[22m | lyuk-tryuma-kryshka.glb[39m[0m
+2026-11-27T19:34:33.8001095Z [  38% ] [90m[1m_update_scan_actions[22m | lyuk-tryuma-kryshka_lyuk-tryuma-kryshka-color.png[39m[0m
+2026-11-27T19:34:33.8029082Z [  39% ] [90m[1m_update_scan_actions[22m | lyuk-tryuma-kryshka_lyuk-tryuma-kryshka-emission.png[39m[0m
+2026-11-27T19:34:33.8054215Z [  39% ] [90m[1m_update_scan_actions[22m | polzunok.glb[39m[0m
+2026-11-27T19:34:33.8104797Z [  40% ] [90m[1m_update_scan_actions[22m | polzunok_polzunok-color.png[39m[0m
+2026-11-27T19:34:33.8137601Z [  40% ] [90m[1m_update_scan_actions[22m | proboina-obshivka.glb[39m[0m
+2026-11-27T19:34:33.8193845Z [  40% ] [90m[1m_update_scan_actions[22m | proboina-obshivka_proboina-obshivka-color.png[39m[0m
+2026-11-27T19:34:33.8196688Z [  41% ] [90m[1m_update_scan_actions[22m | proboina-shov.glb[39m[0m
+2026-11-27T19:34:33.8225189Z [  41% ] [90m[1m_update_scan_actions[22m | proboina-shov_proboina-shov-color.png[39m[0m
+2026-11-27T19:34:33.8252897Z [  42% ] [90m[1m_update_scan_actions[22m | proboina-zaplatka.glb[39m[0m
+2026-11-27T19:34:33.8305887Z [  42% ] [90m[1m_update_scan_actions[22m | proboina-zaplatka_proboina-zaplatka-color.png[39m[0m
+2026-11-27T19:34:33.8308291Z [  42% ] [90m[1m_update_scan_actions[22m | pult-ekrany.glb[39m[0m
+2026-11-27T19:34:33.8337214Z [  43% ] [90m[1m_update_scan_actions[22m | pult-ekrany_pult-ekrany-color.png[39m[0m
+2026-11-27T19:34:33.8367218Z [  43% ] [90m[1m_update_scan_actions[22m | pult-energii.glb[39m[0m
+2026-11-27T19:34:33.8419394Z [  44% ] [90m[1m_update_scan_actions[22m | pult-energii_pult-energii-color.png[39m[0m
+2026-11-27T19:34:33.8452097Z [  44% ] [90m[1m_update_scan_actions[22m | pult-pilota.glb[39m[0m
+2026-11-27T19:34:33.8506593Z [  44% ] [90m[1m_update_scan_actions[22m | pult-pilota_pult-pilota-color.png[39m[0m
+2026-11-27T19:34:33.8535751Z [  45% ] [90m[1m_update_scan_actions[22m | razryad-rychag.glb[39m[0m
+2026-11-27T19:34:33.8589669Z [  45% ] [90m[1m_update_scan_actions[22m | razryad-rychag_razryad-rychag-color.png[39m[0m
+2026-11-27T19:34:33.8615405Z [  46% ] [90m[1m_update_scan_actions[22m | razryad-shchitok.glb[39m[0m
+2026-11-27T19:34:33.8663541Z [  46% ] [90m[1m_update_scan_actions[22m | razryad-shchitok_razryad-shchitok-color.png[39m[0m
+2026-11-27T19:34:33.8692641Z [  46% ] [90m[1m_update_scan_actions[22m | razryad-shchitok_razryad-shchitok-emission.png[39m[0m
+2026-11-27T19:34:33.8726871Z [  47% ] [90m[1m_update_scan_actions[22m | reaktor-kozhuh.glb[39m[0m
+2026-11-27T19:34:33.8781638Z [  47% ] [90m[1m_update_scan_actions[22m | reaktor-kozhuh_reaktor-kozhuh-color.png[39m[0m
+2026-11-27T19:34:33.8810682Z [  48% ] [90m[1m_update_scan_actions[22m | reaktor-kozhuh_reaktor-kozhuh-emission.png[39m[0m
+2026-11-27T19:34:33.8841725Z [  48% ] [90m[1m_update_scan_actions[22m | reaktor-osnova.glb[39m[0m
+2026-11-27T19:34:33.8894570Z [  48% ] [90m[1m_update_scan_actions[22m | reaktor-osnova_reaktor-osnova-color.png[39m[0m
+2026-11-27T19:34:33.8923021Z [  49% ] [90m[1m_update_scan_actions[22m | reaktor-osnova_reaktor-osnova-emission.png[39m[0m
+2026-11-27T19:34:33.8926087Z [  49% ] [90m[1m_update_scan_actions[22m | reaktor-sterzhen.glb[39m[0m
+2026-11-27T19:34:33.8958946Z [  50% ] [90m[1m_update_scan_actions[22m | reaktor-sterzhen_reaktor-sterzhen-color.png[39m[0m
+2026-11-27T19:34:33.8995560Z [  50% ] [90m[1m_update_scan_actions[22m | rezak.glb[39m[0m
+2026-11-27T19:34:33.9054631Z [  51% ] [90m[1m_update_scan_actions[22m | rezak_rezak-color.png[39m[0m
+2026-11-27T19:34:33.9083224Z [  51% ] [90m[1m_update_scan_actions[22m | rezak_rezak-emission.png[39m[0m
+2026-11-27T19:34:33.9138536Z [  51% ] [90m[1m_update_scan_actions[22m | serpohvost-anim.glb[39m[0m
+2026-11-27T19:34:33.9198834Z [  52% ] [90m[1m_update_scan_actions[22m | serpohvost-anim_serpohvost-color.png[39m[0m
+2026-11-27T19:34:33.9227424Z [  52% ] [90m[1m_update_scan_actions[22m | serpohvost-anim_serpohvost-emission.png[39m[0m
+2026-11-27T19:34:33.9257615Z [  53% ] [90m[1m_update_scan_actions[22m | shchitok-kryshka.glb[39m[0m
+2026-11-27T19:34:33.9311986Z [  53% ] [90m[1m_update_scan_actions[22m | shchitok-kryshka_shchitok-kryshka-color.png[39m[0m
+2026-11-27T19:34:33.9337244Z [  53% ] [90m[1m_update_scan_actions[22m | shchitok.glb[39m[0m
+2026-11-27T19:34:33.9386054Z [  54% ] [90m[1m_update_scan_actions[22m | shchitok_shchitok-color.png[39m[0m
+2026-11-27T19:34:33.9414793Z [  54% ] [90m[1m_update_scan_actions[22m | shchitok_shchitok-emission.png[39m[0m
+2026-11-27T19:34:33.9443591Z [  55% ] [90m[1m_update_scan_actions[22m | shturval-koleso.glb[39m[0m
+2026-11-27T19:34:33.9494582Z [  55% ] [90m[1m_update_scan_actions[22m | shturval-koleso_shturval-koleso-color.png[39m[0m
+2026-11-27T19:34:33.9525929Z [  55% ] [90m[1m_update_scan_actions[22m | shturval-stoyka.glb[39m[0m
+2026-11-27T19:34:33.9580524Z [  56% ] [90m[1m_update_scan_actions[22m | shturval-stoyka_shturval-stoyka-color.png[39m[0m
+2026-11-27T19:34:33.9613055Z [  56% ] [90m[1m_update_scan_actions[22m | skaner-biologa.glb[39m[0m
+2026-11-27T19:34:33.9666976Z [  57% ] [90m[1m_update_scan_actions[22m | skaner-biologa_skaner-biologa-color.png[39m[0m
+2026-11-27T19:34:33.9679124Z [  57% ] [90m[1m_update_scan_actions[22m | skrebun.glb[39m[0m
+2026-11-27T19:34:33.9680542Z [  57% ] [90m[1m_update_scan_actions[22m | skrebun_skrebun-color.png[39m[0m
+2026-11-27T19:34:33.9702112Z [  58% ] [90m[1m_update_scan_actions[22m | stellazh-tryuma.glb[39m[0m
+2026-11-27T19:34:33.9747588Z [  58% ] [90m[1m_update_scan_actions[22m | stellazh-tryuma_stellazh-tryuma-color.png[39m[0m
+2026-11-27T19:34:33.9855120Z [  59% ] [90m[1m_update_scan_actions[22m | terrasa-vrat.glb[39m[0m
+2026-11-27T19:34:33.9971744Z [  59% ] [90m[1m_update_scan_actions[22m | terrasa-vrat_terrasa-vrat-color.jpg[39m[0m
+2026-11-27T19:34:34.0087563Z [  59% ] [90m[1m_update_scan_actions[22m | terrasa-vrat_terrasa-vrat-normal.jpg[39m[0m
+2026-11-27T19:34:34.0195612Z [  60% ] [90m[1m_update_scan_actions[22m | terrasa-vrat_terrasa-vrat-orm.jpg[39m[0m
+2026-11-27T19:34:34.0205632Z [  60% ] [90m[1m_update_scan_actions[22m | terrasa-vrat_terrasa-vrat-polyps-emission.jpg[39m[0m
+2026-11-27T19:34:34.0240823Z [  61% ] [90m[1m_update_scan_actions[22m | ventil-koleso.glb[39m[0m
+2026-11-27T19:34:34.0299570Z [  61% ] [90m[1m_update_scan_actions[22m | ventil-koleso_ventil-koleso-color.png[39m[0m
+2026-11-27T19:34:34.0331592Z [  61% ] [90m[1m_update_scan_actions[22m | ventil-truba.glb[39m[0m
+2026-11-27T19:34:34.0386426Z [  62% ] [90m[1m_update_scan_actions[22m | ventil-truba_ventil-truba-color.png[39m[0m
+2026-11-27T19:34:34.0389114Z [  62% ] [90m[1m_update_scan_actions[22m | zhurnal-ekran.glb[39m[0m
+2026-11-27T19:34:34.0417675Z [  63% ] [90m[1m_update_scan_actions[22m | zhurnal-ekran_zhurnal-ekran-color.png[39m[0m
+2026-11-27T19:34:34.0447049Z [  63% ] [90m[1m_update_scan_actions[22m | zhurnal-stoyka.glb[39m[0m
+2026-11-27T19:34:34.0499821Z [  63% ] [90m[1m_update_scan_actions[22m | zhurnal-stoyka_zhurnal-stoyka-color.png[39m[0m
+2026-11-27T19:34:34.0509656Z [  64% ] [90m[1m_update_scan_actions[22m | bliki-maska.png[39m[0m
+2026-11-27T19:34:34.0513067Z [  64% ] [90m[1m_update_scan_actions[22m | kondensat-maska.png[39m[0m
+2026-11-27T19:34:34.0518800Z [  65% ] [90m[1m_update_scan_actions[22m | pol-normali.png[39m[0m
+2026-11-27T19:34:34.0550059Z [  65% ] [90m[1m_update_scan_actions[22m | pol-orm.png[39m[0m
+2026-11-27T19:34:34.0579816Z [  65% ] [90m[1m_update_scan_actions[22m | pol-tsvet.png[39m[0m
+2026-11-27T19:34:34.0582735Z [  66% ] [90m[1m_update_scan_actions[22m | potolok-normali.png[39m[0m
+2026-11-27T19:34:34.0611796Z [  66% ] [90m[1m_update_scan_actions[22m | potolok-orm.png[39m[0m
+2026-11-27T19:34:34.0641830Z [  67% ] [90m[1m_update_scan_actions[22m | potolok-tsvet.png[39m[0m
+2026-11-27T19:34:34.0647826Z [  67% ] [90m[1m_update_scan_actions[22m | steklo-maska.png[39m[0m
+2026-11-27T19:34:34.0650825Z [  67% ] [90m[1m_update_scan_actions[22m | steklo-normali.png[39m[0m
+2026-11-27T19:34:34.0653777Z [  68% ] [90m[1m_update_scan_actions[22m | stena-normali.png[39m[0m
+2026-11-27T19:34:34.0682232Z [  68% ] [90m[1m_update_scan_actions[22m | stena-orm.png[39m[0m
+2026-11-27T19:34:34.0712681Z [  69% ] [90m[1m_update_scan_actions[22m | stena-tsvet.png[39m[0m
+2026-11-27T19:34:34.0744088Z [  69% ] [90m[1m_update_scan_actions[22m | dekali.png[39m[0m
+2026-11-27T19:34:34.0811560Z [  69% ] [90m[1m_update_scan_actions[22m | galka-normali.png[39m[0m
+2026-11-27T19:34:34.0850723Z [  70% ] [90m[1m_update_scan_actions[22m | galka-orm.png[39m[0m
+2026-11-27T19:34:34.0885974Z [  70% ] [90m[1m_update_scan_actions[22m | galka-tsvet.png[39m[0m
+2026-11-27T19:34:34.1009977Z [  71% ] [90m[1m_update_scan_actions[22m | il-normali.png[39m[0m
+2026-11-27T19:34:34.1011286Z [  71% ] [90m[1m_update_scan_actions[22m | il-orm.png[39m[0m
+2026-11-27T19:34:34.1034606Z [  71% ] [90m[1m_update_scan_actions[22m | il-tsvet.png[39m[0m
+2026-11-27T19:34:34.1090986Z [  72% ] [90m[1m_update_scan_actions[22m | pesok-normali.png[39m[0m
+2026-11-27T19:34:34.1125971Z [  72% ] [90m[1m_update_scan_actions[22m | pesok-orm.png[39m[0m
+2026-11-27T19:34:34.1159106Z [  73% ] [90m[1m_update_scan_actions[22m | pesok-tsvet.png[39m[0m
+2026-11-27T19:34:34.1181614Z [  73% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+2026-11-27T19:34:34.1184895Z [  73% ] [90m[1m_update_scan_actions[22m | maska.png[39m[0m
+2026-11-27T19:34:34.1191815Z [  74% ] [90m[1m_update_scan_actions[22m | normali.png[39m[0m
+2026-11-27T19:34:34.1194494Z [  74% ] [90m[1m_update_scan_actions[22m | obodok-gradient.png[39m[0m
+2026-11-27T19:34:34.1247808Z [  75% ] [90m[1m_update_scan_actions[22m | obrastanie.png[39m[0m
+2026-11-27T19:34:34.1261491Z [  75% ] [90m[1m_update_scan_actions[22m | povrezhdeniya-normali.png[39m[0m
+2026-11-27T19:34:34.1264208Z [  75% ] [90m[1m_update_scan_actions[22m | povrezhdeniya-uroven.png[39m[0m
+2026-11-27T19:34:34.1335167Z [  76% ] [90m[1m_update_scan_actions[22m | povrezhdeniya.png[39m[0m
+2026-11-27T19:34:34.1338823Z [  76% ] [90m[1m_update_scan_actions[22m | sheroh.png[39m[0m
+2026-11-27T19:34:34.1379441Z [  77% ] [90m[1m_update_scan_actions[22m | tsvet.png[39m[0m
+2026-11-27T19:34:34.1388249Z [  77% ] [90m[1m_update_scan_actions[22m | gladkost.png[39m[0m
+2026-11-27T19:34:34.1416733Z [  77% ] [90m[1m_update_scan_actions[22m | normali.png[39m[0m
+2026-11-27T19:34:34.1419557Z [  78% ] [90m[1m_update_scan_actions[22m | otrazhenie.png[39m[0m
+2026-11-27T19:34:34.1428191Z [  78% ] [90m[1m_update_scan_actions[22m | treshchiny.png[39m[0m
+2026-11-27T19:34:34.1464679Z [  79% ] [90m[1m_update_scan_actions[22m | tsvet.png[39m[0m
+2026-11-27T19:34:34.1478040Z [  79% ] [90m[1m_update_scan_actions[22m | treshchiny.png[39m[0m
+2026-11-27T19:34:34.1482083Z [  79% ] [90m[1m_update_scan_actions[22m | maska.png[39m[0m
+2026-11-27T19:34:34.1485745Z [  80% ] [90m[1m_update_scan_actions[22m | shum.png[39m[0m
+2026-11-27T19:34:34.1491023Z [  80% ] [90m[1m_update_scan_actions[22m | oreol.png[39m[0m
+2026-11-27T19:34:34.1499109Z [  81% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+2026-11-27T19:34:34.1504607Z [  81% ] [90m[1m_update_scan_actions[22m | bones.png[39m[0m
+2026-11-27T19:34:34.1510737Z [  81% ] [90m[1m_update_scan_actions[22m | cove.png[39m[0m
+2026-11-27T19:34:34.1516075Z [  82% ] [90m[1m_update_scan_actions[22m | descent.png[39m[0m
+2026-11-27T19:34:34.1521745Z [  82% ] [90m[1m_update_scan_actions[22m | drop.png[39m[0m
+2026-11-27T19:34:34.1527273Z [  83% ] [90m[1m_update_scan_actions[22m | field.png[39m[0m
+2026-11-27T19:34:34.1533265Z [  83% ] [90m[1m_update_scan_actions[22m | flower.png[39m[0m
+2026-11-27T19:34:34.1538300Z [  83% ] [90m[1m_update_scan_actions[22m | gate.png[39m[0m
+2026-11-27T19:34:34.1542948Z [  84% ] [90m[1m_update_scan_actions[22m | geyser.png[39m[0m
+2026-11-27T19:34:34.1548608Z [  84% ] [90m[1m_update_scan_actions[22m | shell.png[39m[0m
+2026-11-27T19:34:34.1553938Z [  85% ] [90m[1m_update_scan_actions[22m | start.png[39m[0m
+2026-11-27T19:34:34.1558338Z [  85% ] [90m[1m_update_scan_actions[22m | well.png[39m[0m
+2026-11-27T19:34:34.1561997Z [  85% ] [90m[1m_update_scan_actions[22m | ukazatel.png[39m[0m
+2026-11-27T19:34:34.1569812Z [  86% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+2026-11-27T19:34:34.1573787Z [  86% ] [90m[1m_update_scan_actions[22m | luch.png[39m[0m
+2026-11-27T19:34:34.1579656Z [  87% ] [90m[1m_update_scan_actions[22m | maska.png[39m[0m
+2026-11-27T19:34:34.1583594Z [  87% ] [90m[1m_update_scan_actions[22m | dugi.png[39m[0m
+2026-11-27T19:34:34.1588149Z [  87% ] [90m[1m_update_scan_actions[22m | mash-pol-normali.png[39m[0m
+2026-11-27T19:34:34.1619775Z [  88% ] [90m[1m_update_scan_actions[22m | mash-pol-orm.png[39m[0m
+2026-11-27T19:34:34.1650431Z [  88% ] [90m[1m_update_scan_actions[22m | mash-pol-tsvet.png[39m[0m
+2026-11-27T19:34:34.1655836Z [  89% ] [90m[1m_update_scan_actions[22m | mash-stena-normali.png[39m[0m
+2026-11-27T19:34:34.1686327Z [  89% ] [90m[1m_update_scan_actions[22m | mash-stena-orm.png[39m[0m
+2026-11-27T19:34:34.1717170Z [  89% ] [90m[1m_update_scan_actions[22m | mash-stena-tsvet.png[39m[0m
+2026-11-27T19:34:34.1720713Z [  90% ] [90m[1m_update_scan_actions[22m | otsek-potolok-normali.png[39m[0m
+2026-11-27T19:34:34.1750044Z [  90% ] [90m[1m_update_scan_actions[22m | otsek-potolok-orm.png[39m[0m
+2026-11-27T19:34:34.1780839Z [  91% ] [90m[1m_update_scan_actions[22m | otsek-potolok-tsvet.png[39m[0m
+2026-11-27T19:34:34.1784129Z [  91% ] [90m[1m_update_scan_actions[22m | tryum-pol-normali.png[39m[0m
+2026-11-27T19:34:34.1814081Z [  91% ] [90m[1m_update_scan_actions[22m | tryum-pol-orm.png[39m[0m
+2026-11-27T19:34:34.1843941Z [  92% ] [90m[1m_update_scan_actions[22m | tryum-pol-tsvet.png[39m[0m
+2026-11-27T19:34:34.1847314Z [  92% ] [90m[1m_update_scan_actions[22m | tryum-stena-normali.png[39m[0m
+2026-11-27T19:34:34.1876626Z [  93% ] [90m[1m_update_scan_actions[22m | tryum-stena-orm.png[39m[0m
+2026-11-27T19:34:34.1907646Z [  93% ] [90m[1m_update_scan_actions[22m | tryum-stena-tsvet.png[39m[0m
+2026-11-27T19:34:34.1910682Z [  93% ] [90m[1m_update_scan_actions[22m | znachki.png[39m[0m
+2026-11-27T19:34:34.1914347Z [  94% ] [90m[1m_update_scan_actions[22m | rings.png[39m[0m
+2026-11-27T19:34:34.1921958Z [  94% ] [90m[1m_update_scan_actions[22m | ripple.png[39m[0m
+2026-11-27T19:34:34.1926501Z [  95% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+2026-11-27T19:34:34.1959915Z [  95% ] [90m[1m_update_scan_actions[22m | zastavka-fon.jpg[39m[0m
+2026-11-27T19:34:34.1962732Z [  95% ] [90m[1m_update_scan_actions[22m | mesta.png[39m[0m
+2026-11-27T19:34:34.1965800Z [  96% ] [90m[1m_update_scan_actions[22m | obrazcy.png[39m[0m
+2026-11-27T19:34:34.1968793Z [  96% ] [90m[1m_update_scan_actions[22m | proboiny.png[39m[0m
+2026-11-27T19:34:34.1971985Z [  97% ] [90m[1m_update_scan_actions[22m | vidy.png[39m[0m
+2026-11-27T19:34:34.1977268Z [  97% ] [90m[1m_update_scan_actions[22m | plafon.png[39m[0m
+2026-11-27T19:34:34.1980716Z [  97% ] [90m[1m_update_scan_actions[22m | trevogi-slova.png[39m[0m
+2026-11-27T19:34:34.1986563Z [  98% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+2026-11-27T19:34:34.1997797Z [  98% ] [90m[1m_update_scan_actions[22m | maska.png[39m[0m
+2026-11-27T19:34:34.2002713Z [  99% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+2026-11-27T19:34:34.2003338Z [92m[ DONE ][39m [1m_update_scan_actions[22m
+2026-11-27T19:34:34.2004377Z [0m
+2026-11-27T19:34:34.2005029Z [   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (1 steps)[39m[0m
+2026-11-27T19:34:34.2005946Z [   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-11-27T19:34:34.2006863Z [   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+2026-11-27T19:34:34.2007796Z [   0% ] [90m[1mreimport[22m | skrebun_skrebun-color.png[39m[0m
+2026-11-27T19:34:34.2225568Z [  50% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+2026-11-27T19:34:34.2251966Z [92m[ DONE ][39m [1mreimport[22m
+2026-11-27T19:34:34.2252567Z [0m
+2026-11-27T19:34:34.2253160Z [   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (1 steps)[39m[0m
+2026-11-27T19:34:34.2253918Z [   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+2026-11-27T19:34:34.2260463Z [92m[ DONE ][39m [1mreimport[22m
+2026-11-27T19:34:34.2260975Z [0m
+2026-11-27T19:34:34.2404301Z [   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+2026-11-27T19:34:34.2405408Z [   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+2026-11-27T19:34:34.2406111Z [  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+2026-11-27T19:34:34.2406675Z [92m[ DONE ][39m [1mloading_editor_layout[22m
+2026-11-27T19:34:34.2407085Z [0m
+2026-11-27T19:34:38.0310911Z cannot connect to daemon at tcp:5037: Connection refused
+2026-11-27T19:34:38.8728132Z ##[group]Run ~/godot/godot --headless --path . -s tests/run.gd -- --shard 2/3 --slow 15
+2026-11-27T19:34:38.8728809Z [36;1m~/godot/godot --headless --path . -s tests/run.gd -- --shard 2/3 --slow 15[0m
+2026-11-27T19:34:38.8763084Z shell: /usr/bin/bash -e {0}
+2026-11-27T19:34:38.8763349Z env:
+2026-11-27T19:34:38.8763565Z   GODOT_VERSION: 4.7.2
+2026-11-27T19:34:38.8763958Z   GODOT_URL: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+2026-11-27T19:34:38.8764393Z ##[endgroup]
+2026-11-27T19:34:38.9007851Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-27T19:34:38.9301638Z 
+2026-11-27T19:34:41.3633720Z Часть 2 из 3: файлов 100
+2026-11-27T19:34:41.3747704Z   ок     test_breach.test_spots_on_walls_and_reachable
+2026-11-27T19:34:41.3748519Z   ок     test_breach.test_hit_opens_by_rules
+2026-11-27T19:34:41.3753096Z   ок     test_breach.test_water_and_hull
+2026-11-27T19:34:41.3754173Z   ок     test_breach.test_weld_and_pump
+2026-11-27T19:34:43.9434024Z   ок     test_breach.test_scene_vent_sign_keeps_alarm
+2026-11-27T19:34:45.8870383Z   ок     test_breach.test_scene_bite_breach_weld
+2026-11-27T19:34:47.0765727Z   ок     test_breach.test_scene_water_slows_walker
+2026-11-27T19:34:48.6458679Z   ок     test_breach.test_destroyed_clears_breach
+2026-11-27T19:34:48.6459618Z   ок     test_breach.test_jet_lands_inside_room
+2026-11-27T19:34:48.6527210Z   ок     test_breach.test_visor_keeps_sparks
+2026-11-27T19:34:48.6654461Z   ок     test_bridge_glass.test_split_by_mullions
+2026-11-27T19:34:48.6664645Z   ок     test_bridge_glass.test_glass_uv_mirrors
+2026-11-27T19:34:48.6766439Z   ок     test_bridge_glass.test_center_clean_frame_dirty
+2026-11-27T19:34:48.7110346Z   ок     test_bridge_glass.test_material_and_economy
+2026-11-27T19:34:48.7192387Z   ок     test_bridge_glass.test_wet_only_on_beauty
+2026-11-27T19:34:48.7620171Z   ок     test_bridge_glass.test_set_wet_keeps_values
+2026-11-27T19:34:50.0067684Z   ок     test_bridge_glass.test_main_applies_wet_by_level
+2026-11-27T19:34:50.0182865Z   ок     test_cabin_light.test_table_matches_json
+2026-11-27T19:34:50.0183537Z   ок     test_cabin_light.test_alarm_envelope
+2026-11-27T19:34:50.0204598Z   ок     test_cabin_light.test_bridge_lamps_off_ceiling
+2026-11-27T19:34:50.0274188Z   ок     test_cabin_light.test_reactor_light
+2026-11-27T19:34:51.3938081Z   ок     test_cabin_light.test_scene_lights_and_breach
+2026-11-27T19:34:51.3939142Z   ок     test_cabin_light.test_materials_envelope
+2026-11-27T19:34:52.7034339Z   ок     test_cabin_light.test_scene_materials
+2026-11-27T19:34:52.7171823Z   ок     test_comms.test_code_word_per_run
+2026-11-27T19:34:52.7240677Z   ок     test_comms.test_real_message_shows_code_and_stays_8s
+2026-11-27T19:34:52.7378677Z   ок     test_comms.test_long_speech_holds_longer
+2026-11-27T19:34:52.7516936Z   ок     test_comms.test_queue_one_plate
+2026-11-27T19:34:52.7655483Z   ок     test_comms.test_fake_without_code_and_exposed
+2026-11-27T19:34:52.7793973Z   ок     test_comms.test_exposed_closes_itself
+2026-11-27T19:34:52.7930922Z   ок     test_comms.test_real_answer_matches
+2026-11-27T19:34:52.8068680Z   ок     test_comms.test_wait_pins_plate
+2026-11-27T19:34:52.8207079Z   ок     test_comms.test_hidden_defers_and_stops_clock
+2026-11-27T19:34:52.8344969Z   ок     test_comms.test_layout_wide_and_narrow
+2026-11-27T19:34:54.2442077Z   ок     test_comms.test_scene_voice_plate_and_taps
+2026-11-27T19:34:55.4873318Z   ок     test_comms.test_scene_new_run_clears
+2026-11-27T19:34:55.4941667Z   ок     test_comms.test_guest_follows_host_plate
+2026-11-27T19:34:55.5079936Z   ок     test_comms.test_guest_new_message_by_id
+2026-11-27T19:34:56.8609758Z   ок     test_comms.test_scene_mate_ask_reaches_host
+2026-11-27T19:34:56.8677436Z   ок     test_comms.test_plate_clear_of_controls_with_cutout
+2026-11-27T19:34:58.2065218Z   ок     test_comms.test_scene_plate_in_safe_area
+2026-11-27T19:34:58.2157299Z   ок     test_comms_wrap.test_voice_lines_fit
+2026-11-27T19:34:58.2272108Z   ок     test_comms_wrap.test_long_example_two_rows
+2026-11-27T19:34:58.2344822Z Связь: реплика не влезла в две строки (RADIO_TEST): Слышу удары по корпусу у кормы, проверьте трюм и шлюз, пока не
+2026-11-27T19:34:58.2409023Z   ок     test_comms_wrap.test_sixty_chars_cut
+2026-11-27T19:34:58.2546905Z   ок     test_comms_wrap.test_one_word_wider_than_row
+2026-11-27T19:34:58.2685000Z   ок     test_comms_wrap.test_two_rows_layout
+2026-11-27T19:34:59.5969804Z   ок     test_comms_wrap.test_scene_two_rows_clear_of_status
+2026-11-27T19:34:59.6069543Z   ок     test_crew_anim.test_skeleton_and_mesh
+2026-11-27T19:34:59.6120636Z   ок     test_crew_anim.test_clips_and_loops
+2026-11-27T19:34:59.6250166Z   ок     test_crew_anim.test_loops_are_seamless
+2026-11-27T19:34:59.6464885Z   ок     test_crew_anim.test_walk_stride
+2026-11-27T19:34:59.6664805Z   ок     test_crew_anim.test_sit_pose
+2026-11-27T19:34:59.6779457Z   ок     test_crew_anim.test_rest_pose_without_clip
+2026-11-27T19:34:59.6865552Z   ок     test_crew_flow.test_grip_same_for_own_and_mate
+2026-11-27T19:35:00.9541052Z   ок     test_crew_flow.test_scene_crew_flow
+2026-11-27T19:35:01.2515540Z   ок     test_crew_gear.test_apron_and_tunic_fit_torso
+2026-11-27T19:35:01.3716200Z   ок     test_crew_gear.test_raised_visor_on_head
+2026-11-27T19:35:01.4762839Z   ок     test_dno_grunty.test_weights_sum_and_range
+2026-11-27T19:35:01.5159992Z   ок     test_dno_grunty.test_weights_by_place
+2026-11-27T19:35:01.5160721Z   ок     test_dno_grunty.test_fades
+2026-11-27T19:35:01.5161249Z   ок     test_dno_grunty.test_tint_around_grey
+2026-11-27T19:35:01.5230410Z   ок     test_dno_grunty.test_basis_and_uv
+2026-11-27T19:35:01.5320064Z   ок     test_dno_grunty.test_maps_imported
+2026-11-27T19:35:02.0067953Z   ок     test_dno_grunty.test_scene_seabed_material
+2026-11-27T19:35:02.0191099Z   ок     test_dno_ryab.test_band_deterministic_and_stripes
+2026-11-27T19:35:02.0199738Z   ок     test_dno_ryab.test_dir_slow
+2026-11-27T19:35:02.0272552Z   ок     test_dno_ryab.test_patch_scale
+2026-11-27T19:35:02.0336677Z   ок     test_dno_ryab.test_fades
+2026-11-27T19:35:02.5246046Z   ок     test_dno_ryab.test_scene_seabed_material
+2026-11-27T19:35:02.5425859Z   ок     test_eco_brink.test_place_is_10
+2026-11-27T19:35:02.5472435Z   ок     test_eco_brink.test_border_wavy_and_share_grows_east
+2026-11-27T19:35:02.5655148Z   ок     test_eco_brink.test_druses_in_basin_east_of_border
+2026-11-27T19:35:02.5779944Z   ок     test_eco_brink.test_denser_and_bigger_east
+2026-11-27T19:35:02.5908114Z   ок     test_eco_brink.test_druses_stay_low
+2026-11-27T19:35:02.6276633Z   ок     test_eco_brink.test_layout_stable_and_not_a_target
+2026-11-27T19:35:02.6906687Z   ок     test_eco_brink.test_view_one_mesh_glowing_tips
+2026-11-27T19:35:03.1071343Z   ок     test_eco_brink.test_scene_has_brink
+2026-11-27T19:35:03.9836721Z   ок     test_eco_brink.test_view_lite_fewer_crystals_and_faces
+2026-11-27T19:35:04.0723166Z   ок     test_eco_brink.test_view_lite_keeps_layout
+2026-11-27T19:35:04.0812756Z   ок     test_eco_brink.test_feeding_moss_at_10
+2026-11-27T19:35:04.5694556Z   ок     test_eco_brink.test_grazers_at_10_stay_and_dim
+2026-11-27T19:35:04.5695468Z   ок     test_eco_brink.test_bound_includes_slope_basin
+2026-11-27T19:35:04.9723851Z   ок     test_eco_brink.test_brink_grazers_in_eco_view
+2026-11-27T19:35:04.9816919Z   ок     test_eco_caustic.test_stone_takes_caustic
+2026-11-27T19:35:04.9828745Z   ок     test_eco_caustic.test_strength_follows_seabed_curve
+2026-11-27T19:35:04.9839870Z   ок     test_eco_caustic.test_lite_zeroes
+2026-11-27T19:35:05.0132828Z   ок     test_eco_caustic.test_pattern_is_thin_net
+2026-11-27T19:35:05.0133517Z   ок     test_eco_caustic.test_only_top_faces
+2026-11-27T19:35:05.4993896Z   ок     test_eco_caustic.test_scene_stones_tracked
+2026-11-27T19:35:05.5006814Z   ок     test_eco_caustic.test_growth_shimmers_by_world_time
+2026-11-27T19:35:05.5074787Z   ок     test_eco_caustic.test_vent_heat_does_not_shimmer
+2026-11-27T19:35:05.5392898Z   ок     test_eco_coins_dust.test_lunge_raises_sand_ring_around_body
+2026-11-27T19:35:05.5468247Z   ок     test_eco_coins_dust.test_lunge_far_or_lite_no_dust
+2026-11-27T19:35:05.5603286Z   ок     test_eco_coins_dust.test_sonar_scatter_kicks_low_coins
+2026-11-27T19:35:05.5640080Z   ок     test_eco_coins_dust.test_kick_capped_per_school
+2026-11-27T19:35:05.5988174Z   ок     test_eco_coins_dust.test_same_world_same_dust
+2026-11-27T19:35:05.6056850Z   ок     test_eco_coins_dust.test_new_run_resets
+2026-11-27T19:35:05.6097810Z   ок     test_eco_coins_dust.test_guest_sees_host_lunge
+2026-11-27T19:35:05.6195740Z   ок     test_eco_coins_dust.test_scene_multimesh
+2026-11-27T19:35:05.6478173Z   ок     test_eco_dome.test_waits_in_niche_until_ship_comes
+2026-11-27T19:35:05.8233240Z   ок     test_eco_dome.test_goes_opens_once_and_leaves
+2026-11-27T19:35:05.9290859Z   ок     test_eco_dome.test_stands_at_nest_while_opening
+2026-11-27T19:35:06.1319182Z   ок     test_eco_dome.test_path_stays_above_floor
+2026-11-27T19:35:06.1705204Z   ок     test_eco_dome.test_ship_in_the_way_waits
+2026-11-27T19:35:06.2780453Z   ок     test_eco_dome.test_speed_eases
+2026-11-27T19:35:06.5884182Z   ок     test_eco_dome.test_does_not_close_in_on_ship
+2026-11-27T19:35:06.6608320Z   ок     test_eco_dome.test_not_a_bestiary_target_and_ignores_light
+2026-11-27T19:35:06.6609140Z   ок     test_eco_dome.test_diagnostics_do_not_need_dome
+2026-11-27T19:35:06.8783986Z   ок     test_eco_dome.test_scene_has_dome_at_gate
+2026-11-27T19:35:07.0598389Z   ок     test_eco_dome.test_petal_event_sent_once
+2026-11-27T19:35:07.0624810Z   ок     test_eco_dome.test_petal_already_open_in_campaign
+2026-11-27T19:35:07.2311116Z   ок     test_eco_dome.test_turn_eases_without_jerk
+2026-11-27T19:35:07.2319757Z   ок     test_eco_dome.test_turn_settles_on_course
+2026-11-27T19:35:07.5106764Z   ок     test_eco_dome.test_no_jump_at_nest
+2026-11-27T19:35:07.6760598Z   ок     test_eco_dome.test_hull_pushes_dome_aside
+2026-11-27T19:35:07.8528096Z   ок     test_eco_dome.test_stage_for_qa_step
+2026-11-27T19:35:08.0629917Z   ниже всего над дном: 0.63 м
+2026-11-27T19:35:08.0645076Z   ок     test_eco_dome.test_path_around_pillar_through_way
+2026-11-27T19:35:08.0667133Z   первые 1,8 с назад: Swim 17, Idle 1
+2026-11-27T19:35:08.0667740Z   ок     test_eco_dome.test_leaves_nest_turning_with_swim
+2026-11-27T19:35:08.0785636Z   ок     test_eco_dome.test_grip_at_petal_edge
+2026-11-27T19:35:08.0916047Z   ок     test_eco_dome_model.test_one_mesh
+2026-11-27T19:35:08.0952242Z   ок     test_eco_dome_model.test_size_and_pivot
+2026-11-27T19:35:08.1027367Z   ок     test_eco_dome_model.test_graspers_front
+2026-11-27T19:35:08.1090055Z   ок     test_eco_dome_model.test_matte_with_glow_mask
+2026-11-27T19:35:08.1133157Z   ок     test_eco_dome_model.test_no_static_model
+2026-11-27T19:35:08.1325331Z   ок     test_eco_dust_buffer.test_same_as_grazer_pack
+2026-11-27T19:35:08.1326117Z   ок     test_eco_dust_buffer.test_empty_pool_skipped_until_new_puff
+2026-11-27T19:35:08.1336778Z   ок     test_eco_dust_buffer.test_future_puff_rises_after_time_jump
+2026-11-27T19:35:08.6184047Z   ок     test_eco_dust_layer.test_all_species_dust_in_one_layer
+2026-11-27T19:35:09.7058234Z   ок     test_eco_dust_layer.test_puff_lands_in_species_slice
+2026-11-27T19:35:10.5013009Z   ок     test_eco_dust_layer.test_rebuild_regathers
+2026-11-27T19:35:10.5118417Z   ок     test_eco_echo_dust.test_reveal_shakes_off_silt_around_body
+2026-11-27T19:35:10.5985681Z   ок     test_eco_echo_dust.test_no_new_dust_while_revealed
+2026-11-27T19:35:10.6006129Z   ок     test_eco_echo_dust.test_strike_raises_dust_under_head
+2026-11-27T19:35:10.6018000Z   ок     test_eco_echo_dust.test_far_and_lite_make_no_dust
+2026-11-27T19:35:10.9194834Z   ок     test_eco_echo_dust.test_same_world_same_dust
+2026-11-27T19:35:10.9266917Z   ок     test_eco_echo_dust.test_scene_multimesh
+2026-11-27T19:35:10.9426883Z   ок     test_eco_eel_dust.test_burst_at_mouth_on_exit_and_return
+2026-11-27T19:35:10.9434725Z   ок     test_eco_eel_dust.test_trail_low_and_fast_only
+2026-11-27T19:35:10.9474014Z   ок     test_eco_eel_dust.test_far_and_lite_make_no_dust
+2026-11-27T19:35:11.0133636Z   ок     test_eco_eel_dust.test_strike_in_world_dusts_same_every_run
+2026-11-27T19:35:11.0208409Z   ок     test_eco_eel_dust.test_scene_multimesh
+2026-11-27T19:35:11.2204686Z   ок     test_eco_fern_dust.test_unfurl_shakes_silt_off_leaf_tips
+2026-11-27T19:35:11.4606689Z   ок     test_eco_fern_dust.test_closed_fern_and_far_shoals_make_no_dust
+2026-11-27T19:35:11.6937408Z   ок     test_eco_fern_dust.test_shoal_pecks_mollusks
+2026-11-27T19:35:11.6974293Z   ок     test_eco_fern_dust.test_far_and_lite_make_no_dust
+2026-11-27T19:35:13.3082942Z   ок     test_eco_fern_dust.test_same_world_same_dust
+2026-11-27T19:35:13.3174916Z   ок     test_eco_fern_dust.test_scene_multimesh
+2026-11-27T19:35:13.4241775Z   ок     test_eco_fish.test_six_shoals_of_22_at_corals
+2026-11-27T19:35:13.4297871Z   ок     test_eco_fish.test_shoal_home_moved_off_route
+2026-11-27T19:35:13.4365062Z   ок     test_eco_fish.test_home_moves_only_for_probe
+2026-11-27T19:35:13.4431594Z   ок     test_eco_fish.test_center_is_mean_after_reset
+2026-11-27T19:35:13.4538421Z   ок     test_eco_fish.test_no_jump_out_of_hull_after_reset
+2026-11-27T19:35:20.5344177Z   ок     test_eco_fish.test_shoal_roams_near_home_and_keeps_together
+2026-11-27T19:35:21.4501106Z   ок     test_eco_fish.test_predator_sends_shoal_home_to_hide
+2026-11-27T19:35:21.4549148Z   ок     test_eco_fish.test_crown_shoals_circle_flower
+2026-11-27T19:35:22.3669632Z   ок     test_eco_fish.test_crown_shoal_hides_in_chalice
+2026-11-27T19:35:22.5101880Z   ок     test_eco_fish.test_crown_shoal_hides_early_and_returns_to_ring
+2026-11-27T19:35:25.1349027Z   ок     test_eco_fish.test_parked_at_01_with_light_does_not_alarm
+2026-11-27T19:35:27.7613819Z     стоянка у 01 в течении: центр стаи 12.4–20.1 м от оси, к кораблю не ближе 9.2 м (ось в 28.9 м), обход 4.51 / -5.25 рад
+2026-11-27T19:35:27.7623588Z   ок     test_eco_fish.test_parked_at_01_crown_keeps_ring_in_current
+2026-11-27T19:35:30.4651416Z     смена течения у 01: поток повернул на 1.68 рад, веерник в 51 м — на 1.68 рад (до цели 0.006, шаг не больше 0.0042 при шаге потока 0.0068), центр кроны 12.4–20.1 м, обход 4.51 / -5.25 рад, строк «turn» 1
+2026-11-27T19:35:30.4659634Z   ок     test_eco_fish.test_current_turn_at_01_turns_fans_crown_keeps_ring
+2026-11-27T19:35:31.0952108Z     сначала течение: «turn» на 2.05 с, «flee» на 2.35 с; на приборах: 2.05 с «Кружевной веер разворачивается следом за» 0.95 с | 3.00 с «Мелкая рыба: стая у Каменного цветка пря» 4.25 с
+2026-11-27T19:35:31.7248859Z     сначала хищник: «turn» на 2.35 с, «flee» на 2.05 с; на приборах: 2.05 с «Мелкая рыба: стая у Каменного цветка пря» 4.20 с | 6.25 с «Кружевной веер разворачивается следом за» 4.25 с
+2026-11-27T19:35:31.7256417Z   ок     test_eco_fish.test_current_turn_during_crown_flee_both_lines_shown
+2026-11-27T19:35:32.0426895Z     бегство пришло на 0.85 с (строка фона на 0.55 с), фона при ждущем бегстве 2; на приборах: 0.55 с «Гребневики пасутся на мху у подножия риф» 0.95 с | 1.50 с «Мелкая рыба: стая у Каменного цветка пря» 4.25 с
+2026-11-27T19:35:32.0435945Z   ок     test_eco_fish.test_flee_keep_line_shown_under_background_stream
+2026-11-27T19:35:32.5369783Z   ок     test_eco_fish.test_crown_alarm_edge_no_flicker
+2026-11-27T19:35:33.6600456Z   строки кроны: [0.05, 60.0999999999987]
+2026-11-27T19:35:33.6603781Z   ок     test_eco_fish.test_crown_alarm_one_line_for_both_crown_shoals
+2026-11-27T19:35:36.3119093Z   ок     test_eco_fish.test_ping_at_01_does_not_alarm
+2026-11-27T19:35:36.5718570Z     хищник ушёл: тревога спала через 2.95 с, ближе всего 28.6 м до центра стаи, стая в 13.0 м от дома
+2026-11-27T19:35:36.6183465Z   ок     test_eco_fish.test_reef_shoal_at_01_calms_after_pred_leaves
+2026-11-27T19:35:37.0598807Z     разряд: тревога кроны спала через 5.90 с, хищник потом не ближе 57.1 м к оси, на кольце 22 из 22, центр 16.0 м
+2026-11-27T19:35:37.0601045Z   ок     test_eco_fish.test_zap_at_01_sends_pred_off_and_crown_returns
+2026-11-27T19:35:40.5293997Z     полный мир: тревога кроны спала через 5.60 с, хищник потом не ближе 73.1 м к оси, голод до 0.76, на кольце 22 из 22, центр 17.5 м
+2026-11-27T19:35:40.5302863Z   ок     test_eco_fish.test_zap_at_01_in_full_world_pred_hunts_away_crown_stays
+2026-11-27T19:35:41.4535379Z     голодный у 01: 60 с, ближе всего 36.8 м к оси, охоты 0.0 с (за кроной 0.0 с), стаи на кольце в досягаемости 11.1 с, живых 44 из 44
+2026-11-27T19:35:41.4537543Z   ок     test_eco_fish.test_hungry_pred_at_01_takes_no_crown_fish
+2026-11-27T19:35:41.7872636Z     импульс у 01, хищник с   0°: крона прячется через 10.35 с, в луче через -1.00 с, у края через 12.15 с, к оси не ближе 36.1 м
+2026-11-27T19:35:42.1216147Z     импульс у 01, хищник с  45°: крона прячется через 10.75 с, в луче через -1.00 с, у края через 12.30 с, к оси не ближе 39.2 м
+2026-11-27T19:35:42.4517622Z     импульс у 01, хищник с  90°: крона прячется через 11.10 с, в луче через -1.00 с, у края через 12.40 с, к оси не ближе 38.7 м
+2026-11-27T19:35:42.7803021Z     импульс у 01, хищник с 135°: крона прячется через 10.70 с, в луче через -1.00 с, у края через 11.95 с, к оси не ближе 38.2 м
+2026-11-27T19:35:43.0958972Z     импульс у 01, хищник с 180°: крона прячется через 10.35 с, в луче через -1.00 с, у края через 11.70 с, к оси не ближе 38.8 м
+2026-11-27T19:35:43.4312351Z     импульс у 01, хищник с 225°: крона прячется через 10.20 с, в луче через -1.00 с, у края через 11.80 с, к оси не ближе 38.1 м
+2026-11-27T19:35:43.7600302Z     импульс у 01, хищник с 270°: крона прячется через 10.15 с, в луче через -1.00 с, у края через 11.95 с, к оси не ближе 38.2 м
+2026-11-27T19:35:44.0764913Z     импульс у 01, хищник с 315°: крона прячется через 10.15 с, в луче через -1.00 с, у края через 11.40 с, к оси не ближе 35.4 м
+2026-11-27T19:35:44.0768197Z   ок     test_eco_fish.test_ping_at_01_calls_pred_to_edge_crown_hides_first
+2026-11-27T19:35:44.4713598Z   ок     test_eco_fish.test_ship_under_way_scares_without_message
+2026-11-27T19:35:46.0251537Z   ок     test_eco_fish.test_eaten_fish_returns_home
+2026-11-27T19:35:47.3947820Z   ок     test_eco_fish.test_same_seed_same_shoals
+2026-11-27T19:35:47.4009552Z   ок     test_eco_fish.test_scanned_fish_is_named
+2026-11-27T19:35:47.4073353Z   ок     test_eco_fish.test_flee_message_reaches_ship_nearby
+2026-11-27T19:35:47.4132603Z   стая 0: «Светляк-полосник: стая уходит в кораллы — рядом хищник»
+2026-11-27T19:35:47.4190606Z   стая 6: «Светляк-полосник: стая у Каменного цветка прячется в крону — где-то рядом хищник»
+2026-11-27T19:35:47.4196160Z   ок     test_eco_fish.test_flee_text_names_fish_scanned_after_event
+2026-11-27T19:35:47.4198473Z   ок     test_eco_fish.test_spindle_with_four_stripes
+2026-11-27T19:35:47.4202575Z   ок     test_eco_fish.test_body_closed_faces_out_by_godot_rule
+2026-11-27T19:35:47.4301123Z   ок     test_eco_fish.test_nose_follows_velocity
+2026-11-27T19:35:47.4373864Z   ок     test_eco_fish.test_wiggle_within_025
+2026-11-27T19:35:47.4439710Z   ок     test_eco_fish.test_vertical_and_still_do_not_break
+2026-11-27T19:35:47.4510486Z   ок     test_eco_fish.test_eaten_fish_invisible
+2026-11-27T19:35:47.4578593Z   ок     test_eco_fish.test_stripes_shoal_colour_body_dark
+2026-11-27T19:35:47.5709878Z   ок     test_eco_fish.test_ship_under_way_lights_shoal_up
+2026-11-27T19:35:47.5713548Z   ок     test_eco_fish.test_tail_wave_bends_tail_not_head
+2026-11-27T19:35:47.5751207Z   ок     test_eco_fish.test_tail_phase_differs_in_shoal
+2026-11-27T19:35:48.2990905Z   ок     test_eco_fish.test_view_one_multimesh_follows_world
+2026-11-27T19:35:48.9495232Z   ок     test_eco_fish.test_view_lite_draws_two_of_three_per_shoal
+2026-11-27T19:35:49.4369905Z   ок     test_eco_fish.test_young_hide_between_ribs
+2026-11-27T19:35:49.4377425Z   ок     test_eco_fish.test_steep_swim_keeps_side
+2026-11-27T19:35:49.4382849Z   ок     test_eco_fish.test_near_vertical_swim_does_not_wobble_heading
+2026-11-27T19:35:49.4499486Z   ок     test_eco_fish.test_tail_arcs_into_turn
+2026-11-27T19:35:49.6015074Z   ок     test_eco_fish.test_bank_leans_into_turn_smoothly
+2026-11-27T19:35:49.6782235Z   ок     test_eco_fish.test_nose_turns_smoothly
+2026-11-27T19:35:49.8280193Z   ок     test_eco_fish.test_nose_turn_ramps_without_jerk
+2026-11-27T19:35:49.8320461Z   ок     test_eco_fish.test_nose_turn_limit_scales_with_speed
+2026-11-27T19:35:50.9169033Z   ок     test_eco_fish.test_view_returned_fish_grows
+2026-11-27T19:35:51.4845271Z   ок     test_eco_fish.test_center_glides_when_fish_eaten_or_back
+2026-11-27T19:35:52.6600262Z   ок     test_eco_fish.test_brakes_smoothly_after_alarm
+2026-11-27T19:35:54.2120302Z   ок     test_eco_fish.test_no_bounce_on_floor_clamp
+2026-11-27T19:35:54.2175884Z   ок     test_eco_fish.test_wiggle_follows_speed
+2026-11-27T19:35:55.6450652Z   ок     test_eco_fish.test_wag_eases_in_world
+2026-11-27T19:35:57.9005080Z   ок     test_eco_fish.test_fish_shed_off_hull_under_way
+2026-11-27T19:35:57.9009787Z   ок     test_eco_fish.test_shed_dir_under_keel_and_at_nose_goes_aside
+2026-11-27T19:35:58.0302269Z   ок     test_eco_flora.test_current_matches_ship_current
+2026-11-27T19:35:58.0309703Z   ок     test_eco_flora.test_coral_bushes_on_station_spots
+2026-11-27T19:35:58.0377369Z   ок     test_eco_flora.test_coral_dims_from_noise_and_relights
+2026-11-27T19:35:58.0380537Z   ок     test_eco_flora.test_coral_dims_from_ping_and_zap
+2026-11-27T19:35:58.0452656Z   ок     test_eco_flora.test_coral_dims_smoothly
+2026-11-27T19:35:58.0518607Z   ок     test_eco_flora.test_fans_by_coral_and_at_start
+2026-11-27T19:35:58.2104897Z   ок     test_eco_flora.test_fan_stands_across_current_and_turns_after_it
+2026-11-27T19:35:58.3934542Z   ок     test_eco_flora.test_fan_messages_near_ship
+2026-11-27T19:35:58.4915563Z   ок     test_eco_flora.test_far_fans_silent
+2026-11-27T19:35:59.1675157Z   ок     test_eco_flora.test_flora_does_not_shift_fish
+2026-11-27T19:35:59.1678870Z   ок     test_eco_flora.test_coral_shape_by_concept
+2026-11-27T19:35:59.1680083Z   ок     test_eco_flora.test_coral_parts_face_out_by_godot_rule
+2026-11-27T19:35:59.7305899Z   ок     test_eco_flora.test_view_one_coral_mesh_and_one_fan_multimesh
+2026-11-27T19:35:59.7589812Z   ок     test_eco_flora.test_fan_mesh_hugs_lace
+2026-11-27T19:35:59.7613630Z   ок     test_eco_flora.test_fan_mesh_uv_matches_quad
+2026-11-27T19:35:59.7619847Z   ок     test_eco_flora.test_coral_lite_form_coarser_same_layout
+2026-11-27T19:36:00.3451981Z   ок     test_eco_flora.test_coral_view_lite_same_material_and_glow
+2026-11-27T19:36:01.2625520Z   ок     test_eco_flora.test_coral_lite_kept_after_world_reset
+2026-11-27T19:36:01.2710929Z   ок     test_eco_flora.test_coral_dims_from_passing_pred
+2026-11-27T19:36:01.2736049Z   ок     test_eco_flora.test_coral_ignores_cleaning_pred_and_far_ship
+2026-11-27T19:36:01.2743714Z   ок     test_eco_flora.test_coral_ship_noise_wins_message
+2026-11-27T19:36:01.2782674Z   ок     test_eco_flora.test_coral_wired_to_preds_in_view
+2026-11-27T19:36:01.3249656Z   ок     test_eco_hvaten.test_four_by_shoals_on_ground
+2026-11-27T19:36:01.3252691Z   ок     test_eco_hvaten.test_no_fish_no_anemones
+2026-11-27T19:36:02.2164244Z   ок     test_eco_hvaten.test_same_seed_same_world
+2026-11-27T19:36:04.2788914Z   ок     test_eco_hvaten.test_fed_at_start_no_catch_or_lure
+2026-11-27T19:36:04.3498563Z   ок     test_eco_hvaten.test_hides_in_beam_and_reopens_in_dark
+2026-11-27T19:36:04.3532856Z   ок     test_eco_hvaten.test_open_eases_without_jerk
+2026-11-27T19:36:04.3536249Z   ок     test_eco_hvaten.test_open_step_arrives_without_overshoot
+2026-11-27T19:36:04.3716288Z   ок     test_eco_hvaten.test_hide_message_once_in_30_s
+2026-11-27T19:36:04.3984889Z   ок     test_eco_hvaten.test_catches_fish_in_dark
+2026-11-27T19:36:04.4542366Z   ок     test_eco_hvaten.test_no_catch_in_beam
+2026-11-27T19:36:04.4839159Z   ок     test_eco_hvaten.test_far_fish_not_caught
+2026-11-27T19:36:04.5126140Z   ок     test_eco_hvaten.test_pestr_lure_calm_shoal
+2026-11-27T19:36:04.5925710Z   ок     test_eco_hvaten.test_lure_ends_after_14_s
+2026-11-27T19:36:04.5977040Z   ок     test_eco_hvaten.test_no_lure_when_lit_or_alarmed
+2026-11-27T19:36:04.6023685Z   ок     test_eco_hvaten.test_lure_without_text_while_story_lasts
+2026-11-27T19:36:04.6059129Z   ок     test_eco_hvaten.test_targets
+2026-11-27T19:36:05.1070107Z   ок     test_eco_hvaten.test_view_three_multimeshes
+2026-11-27T19:36:05.1133961Z   ок     test_eco_hvaten.test_body_breathes_slowly
+2026-11-27T19:36:05.6141297Z   ок     test_eco_hvaten.test_anemones_breathe_apart
+2026-11-27T19:36:06.1345699Z   ок     test_eco_hvaten.test_body_and_tentacles_breathe_in_view
+2026-11-27T19:36:06.1351786Z   ок     test_eco_hvaten.test_pestr_shape_has_fins
+2026-11-27T19:36:06.1427073Z   ок     test_eco_hvaten.test_pestr_fins_beat
+2026-11-27T19:36:06.6585522Z   ок     test_eco_hvaten.test_pestr_view_shares_fish_shader
+2026-11-27T19:36:07.1769797Z   ок     test_eco_hvaten.test_view_pestr_breathe_in_round_dance
+2026-11-27T19:36:07.1774686Z   ок     test_eco_hvaten.test_pestr_turn_limited_and_holds_when_still
+2026-11-27T19:36:07.2574090Z   ок     test_eco_hvaten.test_pestr_nose_does_not_snap_when_lure_starts
+2026-11-27T19:36:07.7270097Z   ок     test_eco_hvaten.test_pestr_swim_speed_and_accel_limited
+2026-11-27T19:36:08.1192226Z   ок     test_eco_hvaten.test_pestr_swim_over_ridge_to_shoal
+2026-11-27T19:36:09.0768745Z   ок     test_eco_hvaten.test_view_lite_draws_every_other_tentacle
+2026-11-27T19:36:09.0849112Z   ок     test_eco_iris.test_film_changes_with_angle
+2026-11-27T19:36:09.0850532Z   ок     test_eco_iris.test_weight_grows_to_edge
+2026-11-27T19:36:09.0907279Z   ок     test_eco_iris.test_glsl_twin_numbers
+2026-11-27T19:36:09.0992857Z   ок     test_eco_iris.test_fish_and_pestr_share_shader
+2026-11-27T19:36:09.1068967Z   ок     test_eco_iris.test_lite_keeps_shader
+2026-11-27T19:36:09.6526632Z   ок     test_eco_iris.test_scene_lite_switch
+2026-11-27T19:36:09.7042744Z   ок     test_eco_kelp.test_route_groves_east_of_passage
+2026-11-27T19:36:09.7176214Z   ок     test_eco_kelp.test_two_groves_by_shoals_on_ground
+2026-11-27T19:36:09.7179747Z   ок     test_eco_kelp.test_no_groves_without_shoals
+2026-11-27T19:36:09.7188450Z   ок     test_eco_kelp.test_same_seed_same_grove
+2026-11-27T19:36:09.7644326Z   ок     test_eco_kelp.test_urchins_graze_stalks_down
+2026-11-27T19:36:09.7784752Z   ок     test_eco_kelp.test_each_stalk_one_eater
+2026-11-27T19:36:09.7841419Z   ок     test_eco_kelp.test_stalk_regrows_without_eater
+2026-11-27T19:36:09.7846629Z   ок     test_eco_kelp.test_cover_from_stalks
+2026-11-27T19:36:09.7909592Z   ок     test_eco_kelp.test_killed_urchin_respawns
+2026-11-27T19:36:09.7991537Z   ок     test_eco_kelp.test_shelter_needs_alarm_and_cover
+2026-11-27T19:36:09.8090666Z   ок     test_eco_kelp.test_pred_loses_fish_in_kelp
+2026-11-27T19:36:09.8138452Z   ок     test_eco_kelp.test_pred_hunts_on_without_kelp
+2026-11-27T19:36:09.8206796Z   ок     test_eco_kelp.test_hungry_pred_does_not_pick_fish_in_kelp
+2026-11-27T19:36:09.8292845Z   ок     test_eco_kelp.test_catch_in_bare_grove_is_bare
+2026-11-27T19:36:09.8358875Z   ок     test_eco_kelp.test_bare_is_link_observe
+2026-11-27T19:36:09.8364596Z   ок     test_eco_kelp.test_targets_each_urchin_for_scanner_herd_for_sonar
+2026-11-27T19:36:09.8544716Z   ок     test_eco_kelp.test_view_two_multimeshes
+2026-11-27T19:36:09.8751825Z   ок     test_eco_kelp.test_view_urchin_fades_and_grows
+2026-11-27T19:36:10.4404984Z   ок     test_eco_kelp.test_eco_view_has_kelp
+2026-11-27T19:36:11.4112964Z   ок     test_eco_kelp.test_view_lite_draws_every_other_stalk
+2026-11-27T19:36:11.8170930Z   ок     test_eco_kelp.test_urchin_speed_eases
+2026-11-27T19:36:13.3292845Z   ок     test_eco_kelp.test_urchin_crawls_slope_without_steps
+2026-11-27T19:36:13.3293701Z   ок     test_eco_kelp.test_urchin_want_speed_slows_to_creep
+2026-11-27T19:36:13.3781200Z   ок     test_eco_kelp.test_urchins_quiet_at_start
+2026-11-27T19:36:13.3863308Z   ок     test_eco_kelp.test_view_urchin_spines_sway
+2026-11-27T19:36:13.4927737Z   ок     test_eco_kelp.test_hull_parts_stalks
+2026-11-27T19:36:13.4958735Z   ок     test_eco_kelp.test_hull_lean_goes_to_own_side
+2026-11-27T19:36:13.6021200Z   ок     test_eco_kelp.test_stalks_spring_back_after_ship
+2026-11-27T19:36:13.7131771Z   ок     test_eco_kelp.test_view_draws_lean
+2026-11-27T19:36:13.9605945Z   ок     test_eco_kelp.test_dense_kelp_muffles_engines
+2026-11-27T19:36:13.9627852Z   ок     test_eco_kelp.test_grazed_kelp_does_not_muffle
+2026-11-27T19:36:13.9711777Z   ок     test_eco_kelp.test_kelp_does_not_hide_light_or_ping
+2026-11-27T19:36:13.9712581Z   ок     test_eco_kelp.test_muffle_only_inside_low_grove
+2026-11-27T19:36:13.9745502Z   ок     test_eco_kelp.test_muffle_note_in_registry
+2026-11-27T19:36:14.0089863Z   ок     test_eco_krab.test_den_at_second_grove_edge
+2026-11-27T19:36:14.0093413Z   ок     test_eco_krab.test_no_groves_no_crab
+2026-11-27T19:36:14.0307827Z   ок     test_eco_krab.test_fed_crab_stays_home
+2026-11-27T19:36:14.0684571Z   ок     test_eco_krab.test_hungry_crab_cracks_nearest_urchin
+2026-11-27T19:36:14.0685867Z   ок     test_eco_krab.test_turn_flat_reverses_without_zero
+2026-11-27T19:36:14.1029483Z   ок     test_eco_krab.test_crab_turns_smoothly_and_faces_out_at_home
+2026-11-27T19:36:14.1480446Z   ок     test_eco_krab.test_crab_speeds_up_and_stops_smoothly
+2026-11-27T19:36:14.1481208Z   ок     test_eco_krab.test_want_speed_brakes_to_creep
+2026-11-27T19:36:14.1547183Z   ок     test_eco_krab.test_crack_takes_three_seconds
+2026-11-27T19:36:14.1564574Z   ок     test_eco_krab.test_spines_capped
+2026-11-27T19:36:14.1633279Z   ок     test_eco_krab.test_urchins_beyond_reach_ignored
+2026-11-27T19:36:15.7403128Z   ок     test_eco_krab.test_crab_keeps_its_grove_dense
+2026-11-27T19:36:15.8587498Z   ок     test_eco_krab.test_guard_and_pinch_ship_near_den
+2026-11-27T19:36:15.8894945Z   ок     test_eco_krab.test_guard_without_pinch_between_7_and_12_m
+2026-11-27T19:36:15.8917522Z   ок     test_eco_krab.test_ship_breaks_hunt_but_not_crack
+2026-11-27T19:36:15.9141458Z   ок     test_eco_krab.test_scared_crab_runs_home_and_skips_hunt
+2026-11-27T19:36:15.9150834Z   ок     test_eco_krab.test_target_for_sonar_and_scanner
+2026-11-27T19:36:16.0248026Z   ок     test_eco_krab.test_same_seed_same_story
+2026-11-27T19:36:16.0548981Z   ок     test_eco_krab.test_reset_returns_crab_home
+2026-11-27T19:36:16.0619578Z   ок     test_eco_krab.test_view_four_draws_spines_follow_meals
+2026-11-27T19:36:16.0827831Z   ок     test_eco_krab.test_view_new_spine_grows_smoothly
+2026-11-27T19:36:16.0895606Z   ок     test_eco_krab.test_hop_follows_speed
+2026-11-27T19:36:16.1256985Z   ок     test_eco_krab.test_view_hop_settles_without_jump
+2026-11-27T19:36:16.1394899Z   ок     test_eco_krab.test_view_without_crab_hidden
+2026-11-27T19:36:16.1488671Z   ок     test_eco_krab.test_meshes_face_outward
+2026-11-27T19:36:16.7208836Z   ок     test_eco_krab.test_eco_view_has_krab
+2026-11-27T19:36:16.7345982Z   ок     test_eco_krab.test_view_lite_coarser_same_materials
+2026-11-27T19:36:16.7428914Z   ок     test_eco_krab.test_lite_meshes_face_outward
+2026-11-27T19:36:17.7254344Z   ок     test_eco_krab.test_lite_kept_after_world_reset
+2026-11-27T19:36:17.7255866Z   ок     test_eco_krab.test_legs_step_in_tripods
+2026-11-27T19:36:17.7460376Z   ок     test_eco_krab.test_view_legs_walk_and_settle
+2026-11-27T19:36:17.7466285Z   ок     test_eco_krab.test_shell_breathes_held_when_scared
+2026-11-27T19:36:17.7670888Z   ок     test_eco_krab.test_view_breathes_and_holds_smoothly
+2026-11-27T19:36:18.1043988Z     EcoView.set_lite: «Экономно» 2.4 мс, назад 3.8 мс (порог 10)
+2026-11-27T19:36:18.1083005Z   ок     test_eco_lite_switch.test_switch_fits_after_prefetch
+2026-11-27T19:36:18.7624273Z   ок     test_eco_lite_switch.test_variants_match_fresh_build
+2026-11-27T19:36:19.0846405Z   ок     test_eco_lite_switch.test_material_kept
+2026-11-27T19:36:19.8005802Z   ок     test_eco_lite_switch.test_step_prefetches
+2026-11-27T19:36:19.8083169Z   ок     test_eco_meloch.test_ring_fade
+2026-11-27T19:36:19.8083846Z   ок     test_eco_meloch.test_band_profile
+2026-11-27T19:36:19.8084282Z   ок     test_eco_meloch.test_weight_by_sections
+2026-11-27T19:36:19.8200371Z   ок     test_eco_meloch.test_inside_ring_on_route_some_visible
+2026-11-27T19:36:19.8242338Z   ок     test_eco_meloch.test_above_ground
+2026-11-27T19:36:19.8292505Z   ок     test_eco_meloch.test_world_fixed_and_moving
+2026-11-27T19:36:19.8388870Z   ок     test_eco_meloch.test_same_on_guest
+2026-11-27T19:36:19.8428818Z   ок     test_eco_meloch.test_count_and_budget
+2026-11-27T19:36:19.8567383Z   ок     test_eco_meloch.test_view_one_multimesh_and_lite
+2026-11-27T19:36:19.9193529Z   ок     test_eco_mid_calm_tool.test_parse_moves
+2026-11-27T19:36:20.4532600Z   ок     test_eco_mid_calm_tool.test_move_puts_swarm_home_there
+2026-11-27T19:36:22.1412992Z   ок     test_eco_mid_calm_tool.test_short_pass_opens_route_fern_and_reports
+2026-11-27T19:36:22.6840537Z   ок     test_eco_mid_calm_tool.test_fish_move_puts_shoal_home_there
+2026-11-27T19:36:23.7756014Z   ок     test_eco_mid_calm_tool.test_site_line_counts_life_near
+2026-11-27T19:36:23.7759185Z   ок     test_eco_mid_calm_tool.test_threat_key_counts_heard_threats_only
+2026-11-27T19:36:24.8879816Z   ок     test_eco_mid_calm_tool.test_probe_puts_arc_pred_on_arc
+2026-11-27T19:36:24.8884223Z   ок     test_eco_mid_calm_tool.test_answer_in_header
+2026-11-27T19:36:26.0534225Z   ок     test_eco_mid_calm_tool.test_watch_two_shoals_reports_each
+2026-11-27T19:36:26.0535525Z   ок     test_eco_mid_calm_tool.test_chases_line
+2026-11-27T19:36:31.3076898Z   ок     test_eco_mid_calm_tool.test_sites_list_homes_grot_and_reefs
+2026-11-27T19:36:38.4542052Z   ок     test_eco_mid_calm_tool.test_grot_probe_route_sites_and_path
+2026-11-27T19:36:54.4220314Z   засад глазуна в слышимости за повтор: 16
+2026-11-27T19:36:54.4221196Z   ок     test_eco_mid_calm_tool.test_repeat_walks_there_back_and_again
+2026-11-27T19:36:54.4222019Z   ок     test_eco_mid_calm_tool.test_ambush_line
+2026-11-27T19:36:54.4224753Z   строка засады: стоянка, вернулись от границы, вернулись издалека, стоянка: [true, false, false, true, false]
+2026-11-27T19:36:54.4225772Z   ок     test_eco_mid_calm_tool.test_line_shown_like_world_once
+2026-11-27T19:37:30.4414290Z   ответов экипажа за повтор: 9 (предел 200 с + 9 × 25 с)
+2026-11-27T19:37:30.4418820Z   ок     test_eco_mid_calm_tool.test_answer_extends_pass_limit
+2026-11-27T19:37:35.9010459Z   зерно 0: засад в тёмной стоянке 4 (со строкой 1), после света 1 (со строкой 0)
+2026-11-27T19:37:41.3894540Z   без dark_mark расхождений с миром: 1
+2026-11-27T19:37:41.3897791Z   ок     test_eco_mid_calm_tool.test_dark_mark_matches_world_line
+2026-11-27T19:37:45.2525623Z   ок     test_eco_mid_calm_tool.test_dark_mark_summary_line
+2026-11-27T19:37:45.2595295Z   ок     test_eco_mm.test_put_layout
+2026-11-27T19:37:45.2596466Z   ок     test_eco_mm.test_instance_on_world_layer
+2026-11-27T19:37:45.2597130Z   ок     test_eco_mm.test_tris
+2026-11-27T19:37:45.2665582Z   ок     test_eco_mm.test_tri_faces_out
+2026-11-27T19:37:45.2738658Z   ок     test_eco_mm.test_ellipsoid_and_dome
+2026-11-27T19:37:45.3634353Z   ок     test_eco_names.test_no_species_name_without_scan
+2026-11-27T19:37:45.3650657Z   ок     test_eco_names.test_allowed_lines_live_and_guarded
+2026-11-27T19:37:45.3652367Z   ок     test_eco_names.test_catches_old_eel_warning
+2026-11-27T19:37:45.4092155Z   Species.info в коде мира: 2, вызовов удара/утечки/кражи: 7
+2026-11-27T19:37:45.4094890Z   ок     test_eco_names.test_species_info_name_only_off_screen
+2026-11-27T19:37:45.4095788Z   ок     test_eco_names.test_catches_info_name_and_raw_by
+2026-11-27T19:37:45.4203236Z     у 01 до скана: виды ["grazer", "fish", "fan", "kamen"], отметок сонара 19, цель grazer «донный панцирник»
+2026-11-27T19:37:45.4236971Z   ок     test_eco_names.test_scanner_at_01_names_near_after_scan
+2026-11-27T19:37:45.4400082Z   ок     test_eco_organ_dust.test_breath_over_tube_mouths
+2026-11-27T19:37:45.4448401Z   ок     test_eco_organ_dust.test_ship_near_breathes_every_cycle_denser
+2026-11-27T19:37:45.4524226Z   ок     test_eco_organ_dust.test_far_and_lite_no_breath
+2026-11-27T19:37:45.4527157Z   ок     test_eco_organ_dust.test_long_frame_one_breath
+2026-11-27T19:37:45.4655636Z   ок     test_eco_organ_dust.test_same_time_same_breath
+2026-11-27T19:37:45.4745823Z   ок     test_eco_organ_dust.test_scene_multimesh
+2026-11-27T19:37:45.5164737Z   ок     test_eco_organ_dust.test_pack_same_as_grazer_pack
+2026-11-27T19:37:45.5445320Z   ок     test_eco_plankton.test_four_clouds_above_ground
+2026-11-27T19:37:45.6003292Z   ок     test_eco_plankton.test_cloud_drifts_around_home
+2026-11-27T19:37:45.6031483Z   ок     test_eco_plankton.test_no_jump_after_reset
+2026-11-27T19:37:45.6666914Z   ок     test_eco_plankton.test_fast_ship_leaves_glowing_wake
+2026-11-27T19:37:45.6705039Z   ок     test_eco_plankton.test_wake_fades_in_seconds
+2026-11-27T19:37:45.6738931Z   ок     test_eco_plankton.test_slow_ship_leaves_no_trace
+2026-11-27T19:37:45.6756423Z   ок     test_eco_plankton.test_far_ship_cuts_nothing
+2026-11-27T19:37:45.6860858Z   ок     test_eco_plankton.test_pred_charge_lights_cloud
+2026-11-27T19:37:45.6891334Z   ок     test_eco_plankton.test_ray_lights_cloud
+2026-11-27T19:37:45.6989699Z   ок     test_eco_plankton.test_wake_betrays_ship_to_pred
+2026-11-27T19:37:45.7058447Z   ок     test_eco_plankton.test_clouds_are_targets
+2026-11-27T19:37:46.4512153Z   ок     test_eco_plankton.test_view_one_multimesh
+2026-11-27T19:37:47.6433048Z   ок     test_eco_plankton.test_lite_draws_half_of_each_cloud
+2026-11-27T19:37:47.6543180Z   ок     test_eco_pred_probe.test_off_keeps_starts
+2026-11-27T19:37:47.6543845Z   ок     test_eco_pred_probe.test_probe_spawns_arc_pred_at_arc
+2026-11-27T19:37:47.6570551Z   ок     test_eco_pred_probe.test_arc_goes_there_and_back
+2026-11-27T19:37:47.6979737Z   ок     test_eco_pred_probe.test_probe_patrol_goals
+2026-11-27T19:37:48.3469128Z   ок     test_eco_pred_probe.test_late_outlasts_pred_pause
+2026-11-27T19:37:50.7720883Z   ок     test_eco_pred_probe.test_patrol_tool_runs
+2026-11-27T19:37:54.2306110Z   ок     test_eco_pred_probe.test_patrol_tool_arrive
+2026-11-27T19:37:54.2310526Z   ок     test_eco_pred_probe.test_alert_off_charges_at_once
+2026-11-27T19:37:54.2376412Z   ок     test_eco_pred_probe.test_alert_then_charge_if_light_stays
+2026-11-27T19:37:54.2535106Z   ок     test_eco_pred_probe.test_alert_cancels_when_light_goes_out
+2026-11-27T19:37:54.2604173Z   ок     test_eco_pred_probe.test_alert_relit_close_alerts_again
+2026-11-27T19:37:54.2607484Z   ок     test_eco_pred_probe.test_alert_line_names_lure
+2026-11-27T19:37:54.2612662Z   ок     test_eco_pred_probe.test_alert_from_behind
+2026-11-27T19:37:54.2676934Z   ок     test_eco_pred_probe.test_ping_keeps_alert
+2026-11-27T19:37:54.3007050Z   ок     test_eco_pred_probe.test_alert_lost_then_leaves
+2026-11-27T19:37:57.9527370Z   ок     test_eco_pred_probe.test_patrol_tool_answer
+2026-11-27T19:37:58.6089158Z   ок     test_eco_pred_probe.test_patrol_tool_charge_while_hushed
+2026-11-27T19:37:58.6119971Z   ок     test_eco_quiet_map.test_reef_home_inside_flower_ring
+2026-11-27T19:37:58.6120514Z   ок     test_eco_quiet_map.test_old_home_outside_flower_ring
+2026-11-27T19:37:58.6160756Z   ок     test_eco_quiet_map.test_lines_cover_moved_or_all_homes
+2026-11-27T19:37:58.6662600Z   ок     test_eco_ray.test_two_rays_on_their_circles
+2026-11-27T19:37:58.6723977Z   ок     test_eco_ray.test_speed_along_circle
+2026-11-27T19:37:58.6767634Z   ок     test_eco_ray.test_banks_into_turn
+2026-11-27T19:37:58.6786741Z   ок     test_eco_ray.test_high_floor_lifts_ray
+2026-11-27T19:37:58.6884390Z   ок     test_eco_ray.test_reset_same_seed_same_path
+2026-11-27T19:37:58.6971294Z   ок     test_eco_ray.test_passes_over_ship_without_touching_hull
+2026-11-27T19:37:58.6996036Z   ок     test_eco_ray.test_over_ship_rises_above
+2026-11-27T19:37:58.7052838Z   ок     test_eco_ray.test_climbs_nose_up_over_ship_smoothly
+2026-11-27T19:37:58.7495364Z   ок     test_eco_ray.test_climb_over_ship_near_ice_without_jerk
+2026-11-27T19:37:58.8303156Z   ок     test_eco_ray.test_ship_head_on_without_jerk
+2026-11-27T19:37:58.8470556Z   ок     test_eco_ray.test_passes_under_from_below
+2026-11-27T19:37:58.8472255Z   ок     test_eco_ray.test_foresees_ship_ahead
+2026-11-27T19:37:58.8843104Z   ок     test_eco_ray.test_flaps_harder_climbing_over_ship
+2026-11-27T19:37:58.9017903Z   ок     test_eco_ray.test_flap_even_far_from_ship
+2026-11-27T19:37:58.9189765Z   ок     test_eco_ray.test_level_far_from_ship
+2026-11-27T19:37:58.9219371Z   ок     test_eco_ray.test_far_ship_does_not_lift
+2026-11-27T19:37:59.4506691Z   ок     test_eco_ray.test_leads_nearest_reef_shoal
+2026-11-27T19:37:59.7826728Z   ок     test_eco_ray.test_shoal_follows_ray
+2026-11-27T19:37:59.7889197Z   ок     test_eco_ray.test_does_not_lead_far_crown_or_cage
+2026-11-27T19:37:59.7946510Z   ок     test_eco_ray.test_lead_is_weak_and_overrides_goal
+2026-11-27T19:37:59.7994131Z   ок     test_eco_ray.test_sings_to_near_ship_with_side
+2026-11-27T19:37:59.8166072Z   ок     test_eco_ray.test_far_ship_hears_no_song
+2026-11-27T19:37:59.8215857Z   ок     test_eco_ray.test_song_note_only_closer_110
+2026-11-27T19:37:59.8217865Z   ок     test_eco_ray.test_rays_are_scan_targets
+2026-11-27T19:38:00.1838865Z   ок     test_eco_ray.test_ray_does_not_shift_fish_without_lead
+2026-11-27T19:38:00.8872618Z   ок     test_eco_ray.test_view_one_multimesh
+2026-11-27T19:38:01.7170129Z   ок     test_eco_ray.test_view_flap_from_world
+2026-11-27T19:38:01.7242758Z   ок     test_eco_ray.test_view_hump_breathes
+2026-11-27T19:38:02.4018323Z   ок     test_eco_ray.test_tail_whips
+2026-11-27T19:38:02.5604010Z   ок     test_eco_ray.test_passes_far_from_well
+2026-11-27T19:38:02.5674557Z   ок     test_eco_ray.test_view_lite_coarser_same_material
+2026-11-27T19:38:03.7559488Z   ок     test_eco_ray.test_lite_kept_after_world_reset
+2026-11-27T19:38:03.7642964Z   ок     test_eco_ray_dust.test_kind
+2026-11-27T19:38:03.7645743Z   ок     test_eco_ray_dust.test_tip_matches_mesh
+2026-11-27T19:38:03.7659582Z   ок     test_eco_ray_dust.test_rise_wake_settle
+2026-11-27T19:38:03.7720972Z   ок     test_eco_ray_dust.test_far_lite
+2026-11-27T19:38:03.7783541Z   ок     test_eco_ray_dust.test_time_back_no_burst
+2026-11-27T19:38:03.8306169Z   ок     test_eco_ray_dust.test_real_pass_over_ship
+2026-11-27T19:38:03.8318277Z   ок     test_eco_ray_dust.test_same_world_same_dust
+2026-11-27T19:38:04.2017463Z   ок     test_eco_ray_dust.test_view_dust_mesh
+2026-11-27T19:38:04.8808113Z   ок     test_eco_reset_jumps.test_spots_cover_all_moving_species
+2026-11-27T19:38:06.1958092Z   ок     test_eco_reset_jumps.test_no_jump_after_reset_at_start
+2026-11-27T19:38:07.2879713Z   ок     test_eco_reset_jumps.test_no_jump_after_reset_far_from_start
+2026-11-27T19:38:08.3732223Z   ок     test_eco_reset_jumps.test_no_jump_after_reset_at_bones
+2026-11-27T19:38:08.3839608Z   ок     test_eco_rim.test_rim_material
+2026-11-27T19:38:08.3874942Z   ок     test_eco_rim.test_lite_keeps_shader
+2026-11-27T19:38:09.4108961Z   ок     test_eco_rim.test_scene_heroes_have_rim
+2026-11-27T19:38:09.4333156Z   ок     test_eco_route_plan.test_hull_matches_hull_plan
+2026-11-27T19:38:09.5062352Z   ок     test_eco_route_plan.test_straight_06_10_hits_wall_and_gap_does_not
+2026-11-27T19:38:09.5066432Z   ок     test_eco_route_plan.test_station_needs_lift_on_slope
+2026-11-27T19:38:09.5113372Z   ок     test_eco_route_plan.test_flora_at_place_is_marked
+2026-11-27T19:38:09.5132495Z   ок     test_eco_route_plan.test_full_route_uses_existing_links
+2026-11-27T19:38:09.5438185Z   ок     test_eco_route_plan.test_straight_07_08_hits_arch_and_exit_does_not
+2026-11-27T19:38:09.5526838Z   ок     test_eco_shaders.test_same_code_same_shader
+2026-11-27T19:38:09.5553722Z   ок     test_eco_shaders.test_mist_modes
+2026-11-27T19:38:09.5573683Z   ок     test_eco_shaders.test_plant_modes
+2026-11-27T19:38:09.5596610Z   ок     test_eco_shaders.test_moss_glow_padded
+2026-11-27T19:38:10.2511969Z   шейдеров живого мира: 25
+2026-11-27T19:38:10.2557376Z   ок     test_eco_shaders.test_scene_world_shares_shaders
+2026-11-27T19:38:10.2613556Z   ок     test_eco_shadows.test_cast_switch
+2026-11-27T19:38:10.9494421Z   узлов мира с тенью: 31
+2026-11-27T19:38:10.9544190Z   ок     test_eco_shadows.test_scene_heroes_cast_shadows
+2026-11-27T19:38:11.6397425Z   ок     test_eco_shadows.test_scene_landmarks_cast_shadows
+2026-11-27T19:38:12.3272443Z   ок     test_eco_shadows.test_scene_flora_casts_shadows
+2026-11-27T19:38:12.3420182Z   ок     test_eco_shell.test_place_from_map
+2026-11-27T19:38:12.3549923Z   ок     test_eco_shell.test_size_from_concept
+2026-11-27T19:38:12.3675942Z   ок     test_eco_shell.test_spiral_grows_and_touches
+2026-11-27T19:38:12.4219633Z   ок     test_eco_shell.test_on_ground_sunk
+2026-11-27T19:38:12.4470573Z   ок     test_eco_shell.test_faces_start
+2026-11-27T19:38:12.4602992Z   ок     test_eco_shell.test_broken_lip_shows_plate
+2026-11-27T19:38:12.4743316Z   ок     test_eco_shell.test_nests_by_three_on_surface
+2026-11-27T19:38:12.4873661Z   ок     test_eco_shell.test_solid_tube_and_water_around
+2026-11-27T19:38:12.5111599Z   ок     test_eco_shell.test_matte_only_growth_glows
+2026-11-27T19:38:12.5318899Z   ок     test_eco_shell.test_view_one_mesh_faces_out
+2026-11-27T19:38:12.5608699Z   ок     test_eco_shell.test_view_lite_coarser_same_material
+2026-11-27T19:38:13.6180555Z   ок     test_eco_shell.test_lite_kept_after_world_reset
+2026-11-27T19:38:14.2544633Z   ок     test_eco_shell.test_in_eco_view
+2026-11-27T19:38:14.2819496Z   ок     test_eco_shell.test_scan_then_ping_confirms
+2026-11-27T19:38:14.2955631Z   ок     test_eco_shell.test_ping_then_scan_confirms
+2026-11-27T19:38:14.3220493Z   ок     test_eco_shell.test_far_or_high_no_observation
+2026-11-27T19:38:14.3356824Z   ок     test_eco_shell.test_scan_decays_when_left
+2026-11-27T19:38:14.3357564Z   ок     test_eco_shell.test_inspect_texts_short
+2026-11-27T19:38:14.3951913Z   ок     test_eco_shot_grot.test_route_parses_and_falls_back
+2026-11-27T19:38:14.3992264Z   ок     test_eco_shot_grot.test_pose_sides_and_nose
+2026-11-27T19:38:15.1140626Z   ок     test_eco_shot_grot.test_walk_reaches_slope_leg
+2026-11-27T19:38:15.1296927Z   ок     test_eco_shot_zamer.test_spot_sides_follow_ship_axes
+2026-11-27T19:38:15.1311057Z   ок     test_eco_shot_zamer.test_world_alerts_then_retreats
+2026-11-27T19:38:15.1311785Z   ок     test_eco_shot_zamer.test_strah_spot_behind_shoal
+2026-11-27T19:38:15.7220124Z   ок     test_eco_shot_zamer.test_strah_shoal_hides
+2026-11-27T19:38:18.2909776Z   ок     test_eco_shot_zamer.test_reef_flees_before_pred_in_beam
+2026-11-27T19:38:18.2910599Z   ок     test_eco_shot_zamer.test_kino_steps_keep_world_time
+2026-11-27T19:38:18.2967248Z   ок     test_eco_silhouette.test_strength_grows_with_depth
+2026-11-27T19:38:18.2979663Z   ок     test_eco_silhouette.test_color_keeps_water_hue_in_dark
+2026-11-27T19:38:18.3048901Z   ок     test_eco_silhouette.test_edge_and_fade
+2026-11-27T19:38:18.3118755Z   ок     test_eco_silhouette.test_halo_only_on_lit_bodies
+2026-11-27T19:38:18.3187715Z   ок     test_eco_silhouette.test_depth_sets_uniforms
+2026-11-27T19:38:18.7480910Z   ок     test_eco_silhouette.test_scene_serpohvost_has_halo
+2026-11-27T19:38:18.7796383Z   ок     test_eco_skalnik.test_home_beside_crab_den
+2026-11-27T19:38:18.7800611Z   ок     test_eco_skalnik.test_no_crab_no_octo
+2026-11-27T19:38:18.7893458Z   ок     test_eco_skalnik.test_rock_hidden_from_sonar_and_scanner
+2026-11-27T19:38:18.8583654Z   ок     test_eco_skalnik.test_beam_reveals_with_message_once
+2026-11-27T19:38:18.9616743Z   ок     test_eco_skalnik.test_stalks_hunting_crab_and_drives_it_home
+2026-11-27T19:38:19.0633831Z   ок     test_eco_skalnik.test_turns_smoothly_through_pounce_and_back
+2026-11-27T19:38:19.2042327Z   ок     test_eco_skalnik.test_speeds_up_and_settles_home_smoothly
+2026-11-27T19:38:19.2183114Z   ок     test_eco_skalnik.test_backs_off_armored_crab
+2026-11-27T19:38:19.2192626Z   ок     test_eco_skalnik.test_scare_breaks_crack
+2026-11-27T19:38:19.4743300Z   ок     test_eco_skalnik.test_curious_swims_to_glass_of_quiet_dark_ship
+2026-11-27T19:38:19.4853147Z   ок     test_eco_skalnik.test_light_spooks_curious
+2026-11-27T19:38:19.5170392Z   ок     test_eco_skalnik.test_moving_or_lit_ship_not_interesting
+2026-11-27T19:38:19.5425674Z   ок     test_eco_skalnik.test_reset_back_to_rock
+2026-11-27T19:38:19.5656345Z   ок     test_eco_skalnik.test_thief_steals_on_lift_and_stashes_at_home
+2026-11-27T19:38:19.5708605Z   ок     test_eco_skalnik.test_thief_observation_heard
+2026-11-27T19:38:19.5895014Z   ок     test_eco_skalnik.test_no_theft_far_from_home
+2026-11-27T19:38:19.5938484Z   ок     test_eco_skalnik.test_claw_back_in_hold_calls_off_thief
+2026-11-27T19:38:19.7371663Z   ок     test_eco_skalnik.test_zap_makes_him_drop_loot
+2026-11-27T19:38:19.7387998Z   ок     test_eco_skalnik.test_zap_ignored_by_plain_rock
+2026-11-27T19:38:19.7511050Z   ок     test_eco_skalnik.test_view_two_draws_color_follows_camo
+2026-11-27T19:38:21.0303603Z   ок     test_eco_skalnik.test_view_lite_coarse_arms_and_still_closer
+2026-11-27T19:38:21.0313607Z   ок     test_eco_skalnik.test_body_faces_outward
+2026-11-27T19:38:21.8057898Z   ок     test_eco_skalnik.test_eco_view_has_skalnik
+2026-11-27T19:38:21.8195748Z   ок     test_eco_skalnik.test_view_arms_ease_between_rock_and_move
+2026-11-27T19:38:21.8604444Z   ок     test_eco_skalnik.test_view_loot_moves_from_claw_and_lowers_to_stash
+2026-11-27T19:38:21.8786329Z   ок     test_eco_skalnik.test_mantle_breathes_rock_barely
+2026-11-27T19:38:21.8914377Z   ок     test_eco_skalnik_dust.test_burst_when_rock_leaves_and_settles
+2026-11-27T19:38:21.8928053Z   ок     test_eco_skalnik_dust.test_trail_low_crawl_and_rush
+2026-11-27T19:38:21.8958356Z   ок     test_eco_skalnik_dust.test_dropped_sample_puffs
+2026-11-27T19:38:21.9027320Z   ок     test_eco_skalnik_dust.test_far_and_lite_make_no_dust
+2026-11-27T19:38:22.9749508Z   ок     test_eco_skalnik_dust.test_stalk_in_world_dusts_same_every_run
+2026-11-27T19:38:22.9818952Z   ок     test_eco_skalnik_dust.test_scene_multimesh
+2026-11-27T19:38:22.9938625Z   ок     test_eco_start.test_point_00_is_30_m
+2026-11-27T19:38:23.0043460Z   ок     test_eco_start.test_start_fan_out_of_read_radius
+2026-11-27T19:38:23.0133813Z   ок     test_eco_start.test_ferns_farther_than_shoal
+2026-11-27T19:38:23.0397666Z   ок     test_eco_start.test_raduzh_not_in_beam_at_start
+2026-11-27T19:38:23.0398504Z   ок     test_eco_start.test_raduzh_still_reachable
+2026-11-27T19:38:23.0495926Z   ок     test_eco_urchin_dust.test_mode_by_what_urchin_does
+2026-11-27T19:38:23.0514576Z   ок     test_eco_urchin_dust.test_eating_puffs_at_stalk_small
+2026-11-27T19:38:23.0557652Z   ок     test_eco_urchin_dust.test_crawl_behind_and_rarer
+2026-11-27T19:38:23.0635493Z   ок     test_eco_urchin_dust.test_far_and_lite_make_no_dust
+2026-11-27T19:38:23.4982757Z   ок     test_eco_urchin_dust.test_world_run_bounded_and_same_every_run
+2026-11-27T19:38:23.4983663Z   ок     test_eco_urchin_dust.test_grazer_puff_size_unchanged
+2026-11-27T19:38:23.5401761Z   ок     test_eco_urchin_dust.test_scene_multimesh
+2026-11-27T19:38:23.5488996Z   ок     test_flyby.test_start_path_and_end
+2026-11-27T19:38:23.5608492Z   ок     test_flyby.test_surface_holds_then_ends
+2026-11-27T19:38:25.1049533Z   ок     test_flyby.test_scene_intro_skipped_by_touch
+2026-11-27T19:38:26.6092177Z   ок     test_flyby.test_scene_world_lines_wait_for_intro
+2026-11-27T19:38:29.7741862Z   ок     test_flyby.test_scene_intro_ends_and_surface_view
+2026-11-27T19:38:29.7810402Z   ок     test_flyby.test_shields_only_start
+2026-11-27T19:38:32.0826423Z   ок     test_flyby.test_scene_no_breach_during_intro
+2026-11-27T19:38:33.5962605Z   ок     test_flyby.test_scene_no_hit_after_summary
+2026-11-27T19:38:35.2029795Z   ок     test_flyby.test_scene_surface_skipped_by_action
+2026-11-27T19:38:35.2097426Z   ок     test_flyby.test_hold_at_stays
+2026-11-27T19:38:35.2364064Z   ок     test_gate_arch.test_size_and_top_under_ice
+2026-11-27T19:38:35.2367360Z   ок     test_gate_arch.test_passage_free
+2026-11-27T19:38:35.2535865Z   ок     test_gate_arch.test_boxes_follow_model
+2026-11-27T19:38:35.2536844Z   ок     test_gate_arch.test_hull_height_under_shoulder
+2026-11-27T19:38:35.2537509Z   ок     test_gate_arch.test_lod_ranges_no_gaps
+2026-11-27T19:38:35.2606713Z   ок     test_gate_arch.test_nests_outside_arch_and_dome_home_free
+2026-11-27T19:38:36.0185541Z   ок     test_gate_arch.test_ship_through_passage_not_through_pillar
+2026-11-27T19:38:36.0287610Z   ок     test_gate_arch.test_turn_does_not_swing_stern_into_pillar
+2026-11-27T19:38:36.3928443Z   ок     test_gate_arch.test_without_solid_no_change
+2026-11-27T19:38:37.9453864Z   ок     test_gate_arch.test_scene_has_arch_and_helm_solid
+2026-11-27T19:38:39.5079014Z   ок     test_gate_arch.test_arch_fog_uses_water_layers
+2026-11-27T19:38:39.5169721Z   ок     test_gate_arch.test_petals_stand_out_from_pier
+2026-11-27T19:38:39.5252792Z   ок     test_gate_arch.test_open_petal_shows_its_face
+2026-11-27T19:38:39.5335024Z   ок     test_gate_arch.test_petal_open_angle_is_view_number
+2026-11-27T19:38:39.5418625Z   ок     test_gate_arch.test_rim_light_edges
+2026-11-27T19:38:39.5533212Z   ок     test_gate_diag.test_nests_on_pillar_face
+2026-11-27T19:38:39.5534504Z   ок     test_gate_diag.test_nearest_nest_is_one_below
+2026-11-27T19:38:39.5535353Z   ок     test_gate_diag.test_far_away_no_target
+2026-11-27T19:38:39.5612962Z   ок     test_gate_diag.test_three_facts_separately_any_order
+2026-11-27T19:38:39.5672415Z   ок     test_gate_diag.test_one_read_takes_time
+2026-11-27T19:38:39.5741935Z   ок     test_gate_diag.test_unread_nest_preferred
+2026-11-27T19:38:39.5815083Z   ок     test_gate_diag.test_repeat_visit_not_new
+2026-11-27T19:38:39.5879590Z   ок     test_gate_diag.test_creature_closer_keeps_scanner
+2026-11-27T19:38:39.5952593Z   ок     test_gate_diag.test_codes_do_not_fix_power
+2026-11-27T19:38:42.0915056Z   ок     test_gate_diag.test_scene_scanner_reads_gate
+2026-11-27T19:38:43.6095669Z   ок     test_gate_diag.test_scanner_lines_fit_screen
+2026-11-27T19:38:43.6378607Z   ок     test_gate_diag.test_texts_from_txt001
+2026-11-27T19:38:43.6802883Z   ок     test_gate_model.test_nodes_and_budget
+2026-11-27T19:38:43.6887954Z   ок     test_gate_model.test_size_and_pivot
+2026-11-27T19:38:43.7320195Z   ок     test_gate_model.test_passage_empty
+2026-11-27T19:38:43.7404825Z   ок     test_gate_model.test_contact_outside_passage
+2026-11-27T19:38:43.7485356Z   ок     test_gate_model.test_nests_behind_petals
+2026-11-27T19:38:43.7566037Z   ок     test_gate_model.test_only_polyps_glow
+2026-11-27T19:38:43.7596526Z   ок     test_glow.test_mask_colors
+2026-11-27T19:38:43.8811733Z   ок     test_glow.test_lights_found_only_on_lit_models
+2026-11-27T19:38:45.4263385Z   ок     test_glow.test_bridge_models_use_glow_shader
+2026-11-27T19:38:45.4635223Z   ок     test_goal_plate.test_delta_by_course_and_bearing
+2026-11-27T19:38:45.4703880Z   ок     test_goal_plate.test_kind_by_angle
+2026-11-27T19:38:45.4842155Z   ок     test_goal_plate.test_texts_and_states
+2026-11-27T19:38:45.4980004Z   ок     test_goal_plate.test_route_done_shows_none
+2026-11-27T19:38:45.5117861Z   ок     test_goal_plate.test_rect_clear_of_status_and_noclip
+2026-11-27T19:38:47.1342985Z   ок     test_goal_plate.test_scene_seated_plate
+2026-11-27T19:38:47.1428799Z   ок     test_grade.test_presets_match_json
+2026-11-27T19:38:47.1527332Z   ок     test_grade.test_lut_matches_artist_png
+2026-11-27T19:38:47.1640871Z   ок     test_grade.test_blend_by_depth_and_silt
+2026-11-27T19:38:47.1656442Z   ок     test_grade.test_identity_is_identity
+2026-11-27T19:38:47.1657355Z   ок     test_grade.test_centre_open_edges_colder
+2026-11-27T19:38:47.1712036Z   ок     test_grade.test_lights_and_black_protected
+2026-11-27T19:38:47.1781251Z   ок     test_grade.test_lite_only_oval
+2026-11-27T19:38:48.7581157Z   ок     test_grade.test_view_in_scene
+2026-11-27T19:38:48.7660759Z   ок     test_hint_pointer.test_cells_and_atlas
+2026-11-27T19:38:48.7787903Z   ок     test_hint_pointer.test_size_on_screen
+2026-11-27T19:38:48.7925856Z   ок     test_hint_pointer.test_edge_arrow
+2026-11-27T19:38:48.8062797Z   ок     test_hint_pointer.test_mode
+2026-11-27T19:38:48.8201382Z   ок     test_hint_pointer.test_target_by_step
+2026-11-27T19:38:50.6921183Z   ок     test_hint_pointer.test_scene_world_and_edge
+2026-11-27T19:38:50.6989672Z   ок     test_hint_pointer.test_top_under
+2026-11-27T19:38:52.4602070Z   ок     test_hint_pointer.test_scene_lowered_under_box
+2026-11-27T19:38:52.4645379Z   ок     test_hold_shelves.test_cells_match_tryum_md
+2026-11-27T19:38:52.4671292Z   ок     test_hold_shelves.test_fill_nearest_to_winch_first
+2026-11-27T19:38:52.4739759Z   ок     test_hold_shelves.test_racks_block_walls_not_aisle
+2026-11-27T19:38:54.0420057Z   ок     test_hold_shelves.test_jars_in_scene_follow_cargo
+2026-11-27T19:38:54.0497932Z   ок     test_hull_lights.test_places_and_colors
+2026-11-27T19:38:54.0498699Z   ок     test_hull_lights.test_beacon_pulse
+2026-11-27T19:38:54.0557237Z   ок     test_hull_lights.test_scale_and_card
+2026-11-27T19:38:54.0626427Z   ок     test_hull_lights.test_alpha
+2026-11-27T19:38:55.6504100Z   ок     test_hull_lights.test_scene_lights
+2026-11-27T19:38:55.6565038Z   ок     test_hull_plan.test_28_parts_by_artist_table
+2026-11-27T19:38:55.6618847Z   ок     test_hull_plan.test_rooms_entirely_inside_hull
+2026-11-27T19:38:55.6644603Z   ок     test_hull_plan.test_rotate_unrotate
+2026-11-27T19:38:55.6710930Z   ок     test_hull_plan.test_glass_in_front_of_bridge_window
+2026-11-27T19:38:55.6780836Z   ок     test_hull_plan.test_lab_windows_on_sides
+2026-11-27T19:38:55.6848820Z   ок     test_hull_plan.test_engines_behind_stern
+2026-11-27T19:38:55.6918359Z   ок     test_hull_plan.test_symmetric
+2026-11-27T19:38:55.6986885Z   ок     test_hull_plan.test_inside_world_follows_ship
+2026-11-27T19:38:55.7055413Z   ок     test_hull_plan.test_palette
+2026-11-27T19:38:55.7173806Z   ок     test_keys.test_keyed_inside_and_edges
+2026-11-27T19:38:55.7473235Z   ок     test_keys.test_same_numbers_as_before
+2026-11-27T19:38:55.7537157Z   ок     test_lite_offer.test_low_fps_for_seconds
+2026-11-27T19:38:55.7612443Z   ок     test_lite_offer.test_fast_frames_and_hitches_do_not_count
+2026-11-27T19:38:55.7750112Z   ок     test_lite_offer.test_not_when_blocked
+2026-11-27T19:38:55.7887949Z   ок     test_lite_offer.test_layout_and_taps
+2026-11-27T19:38:55.8025753Z   ок     test_lite_offer.test_decline_saved
+2026-11-27T19:38:57.5369672Z   ок     test_lite_offer.test_scene_yes_switches_to_economy
+2026-11-27T19:38:59.1408665Z   ок     test_lite_offer.test_scene_back_declines_and_alarm_blocks
+2026-11-27T19:38:59.1553142Z   ок     test_lobby_link.test_guests_enter_room_not_deck
+2026-11-27T19:38:59.1624628Z   ок     test_lobby_link.test_host_fixes_role_and_refuses_taken
+2026-11-27T19:38:59.1696165Z   ок     test_lobby_link.test_refusal_shows_taken_row
+2026-11-27T19:38:59.1773296Z   ок     test_lobby_link.test_ready_and_start_seat_roles
+2026-11-27T19:38:59.1844118Z   ок     test_lobby_link.test_leave_frees_role
+2026-11-27T19:38:59.1845349Z   ок     test_lobby_link.test_room_messages_ignored_before_hello
+2026-11-27T19:39:00.7696278Z   ок     test_lobby_scene.test_entry_and_back
+2026-11-27T19:39:02.3854865Z WARNING: Sending 2288 bytes unreliably which is above the MTU (1392), this will result in higher packet loss
+2026-11-27T19:39:02.3856400Z      at: put_packet (modules/enet/enet_multiplayer_peer.cpp:365)
+2026-11-27T19:39:02.3857348Z      GDScript backtrace (most recent call first):
+2026-11-27T19:39:02.3858268Z          [0] _put (res://scripts/core/net_link.gd:52)
+2026-11-27T19:39:02.3859156Z          [1] send_frame (res://scripts/core/net_link.gd:251)
+2026-11-27T19:39:02.3860127Z          [2] net_send (res://scripts/game/net_game.gd:138)
+2026-11-27T19:39:02.3860712Z          [3] _step_marks (res://scripts/game/main.gd:1011)
+2026-11-27T19:39:02.3861251Z          [4] step (res://scripts/game/main.gd:711)
+2026-11-27T19:39:02.3861820Z          [5] _pump (res://tests/test_lobby_scene.gd:63)
+2026-11-27T19:39:02.3862457Z          [6] test_host_room_and_start (res://tests/test_lobby_scene.gd:129)
+2026-11-27T19:39:02.3863107Z          [7] _main (res://tests/test_lobby_scene.gd:45)
+2026-11-27T19:39:02.3863635Z          [8] frames (res://tests/test_case.gd:79)
+2026-11-27T19:39:02.6694987Z   ок     test_lobby_scene.test_host_room_and_start
+2026-11-27T19:39:04.2236053Z   ок     test_lobby_scene.test_host_back_closes_room
+2026-11-27T19:39:05.8130807Z   ок     test_lobby_scene.test_guest_by_address_to_deck
+2026-11-27T19:39:07.3790202Z   ок     test_lobby_scene.test_guest_host_gone
+2026-11-27T19:39:08.9568306Z   ок     test_lobby_scene.test_guest_retry
+2026-11-27T19:39:10.5308898Z   ок     test_lobby_scene.test_host_room_beacon
+2026-11-27T19:39:12.1302610Z   ок     test_lobby_scene.test_join_from_list
+2026-11-27T19:39:13.7146773Z   ок     test_lobby_scene.test_join_from_list_no_answer
+2026-11-27T19:39:15.3368881Z   ок     test_lobby_scene.test_status_lines_hidden_under_menu_and_lobby
+2026-11-27T19:39:15.3440524Z   ок     test_machine_sound.test_files_are_forward_loops
+2026-11-27T19:39:15.3441069Z   ок     test_machine_sound.test_engines_follow_spin
+2026-11-27T19:39:15.3506333Z   ок     test_machine_sound.test_reactor_and_buzz
+2026-11-27T19:39:15.3574825Z   ок     test_machine_sound.test_fade
+2026-11-27T19:39:17.0112567Z   ок     test_machine_sound.test_scene_machines_play
+2026-11-27T19:39:17.0217120Z   ок     test_main_menu.test_layout_fits_phones
+2026-11-27T19:39:17.0319010Z   ок     test_main_menu.test_continue_layout
+2026-11-27T19:39:17.0456873Z   ок     test_main_menu.test_buttons
+2026-11-27T19:39:18.6928771Z   ок     test_main_menu.test_scene_menu_then_dive
+2026-11-27T19:39:20.2987313Z   ок     test_main_menu.test_net_closes_menu
+2026-11-27T19:39:21.9284340Z   ок     test_main_menu.test_scene_menu_flow
+2026-11-27T19:39:23.7507252Z   ок     test_main_menu.test_dive_after_menu_no_scatter_rebuild
+2026-11-27T19:39:25.3362207Z   ок     test_main_scene.test_scene_builds
+2026-11-27T19:39:27.1456233Z   ок     test_main_scene.test_pad_walks_forward
+2026-11-27T19:39:28.7745691Z   ок     test_main_scene.test_swipe_turns_camera
+2026-11-27T19:39:30.4480453Z   ок     test_main_scene.test_action_label_at_helm
+2026-11-27T19:39:32.0789762Z   ок     test_main_scene.test_models_on_bridge
+2026-11-27T19:39:34.3360119Z   ок     test_main_scene.test_sit_drive_and_stand
+2026-11-27T19:39:36.2427375Z   ок     test_main_scene.test_walking_does_not_move_ship
+2026-11-27T19:39:37.9159047Z   ок     test_main_scene.test_water_darkens_with_depth
+2026-11-27T19:39:37.9611896Z   ок     test_maket085.test_dimensions
+2026-11-27T19:39:37.9612558Z   ок     test_maket085.test_ports
+2026-11-27T19:39:37.9615597Z   ок     test_maket085.test_stands
+2026-11-27T19:39:37.9857002Z   ок     test_maket085.test_walk
+2026-11-27T19:39:37.9859659Z   ок     test_maket085.test_floor
+2026-11-27T19:39:38.0007446Z   ок     test_maket085.test_arch
+2026-11-27T19:39:38.0008395Z   ок     test_maket085.test_gate_nest_view_angle
+2026-11-27T19:39:38.0104331Z   ок     test_maket085.test_post_cycle
+2026-11-27T19:39:38.0148716Z   ок     test_marine_snow.test_shares_by_family
+2026-11-27T19:39:38.0356963Z   ок     test_marine_snow.test_cell_of_uniform_r
+2026-11-27T19:39:38.0357530Z   ок     test_marine_snow.test_card_sizes
+2026-11-27T19:39:38.0357884Z   ок     test_marine_snow.test_fade
+2026-11-27T19:39:38.5246122Z   ок     test_marine_snow.test_ocean_snow_node
+2026-11-27T19:39:38.5341381Z   ок     test_mate_ghost.test_alpha_holds_then_melts
+2026-11-27T19:39:38.5374936Z   ок     test_mate_ghost.test_step_and_forget
+2026-11-27T19:39:41.3736322Z   ок     test_mate_ghost.test_scene_ghost_stays_then_goes
+2026-11-27T19:39:43.0000736Z   ок     test_name_tag.test_size_by_distance
+2026-11-27T19:39:44.6595311Z   ок     test_name_tag.test_label_and_letter
+2026-11-27T19:39:46.3268402Z   ок     test_name_tag.test_plate_image
+2026-11-27T19:39:48.0336665Z   ок     test_name_tag.test_mate_tag_over_head
+2026-11-27T19:39:49.7303254Z   ок     test_name_tag.test_far_mate_hidden
+2026-11-27T19:39:51.4051724Z   ок     test_name_tag.test_flyby_hides_tags
+2026-11-27T19:39:53.1754867Z   ок     test_name_tag.test_depth_and_spread_rules
+2026-11-27T19:39:54.9122500Z   ок     test_name_tag.test_side_mate_not_huge
+2026-11-27T19:39:56.6389545Z   ок     test_name_tag.test_close_mates_no_overlap
+2026-11-27T19:39:58.3324716Z   ок     test_name_tag.test_clear_of
+2026-11-27T19:40:00.3576023Z   ок     test_name_tag.test_tag_not_over_panel
+2026-11-27T19:40:02.6967523Z   ок     test_name_tag.test_tag_not_over_vote_words
+2026-11-27T19:40:04.4694277Z   ок     test_name_tag.test_lit_alarm_board_blocks_tags
+2026-11-27T19:40:04.4985203Z   ок     test_net_drop.test_wait_counts_down_then_no_answer
+2026-11-27T19:40:04.4985995Z   ок     test_net_drop.test_wait_again_is_new_attempt
+2026-11-27T19:40:04.5007691Z   ок     test_net_drop.test_solo_needs_confirm
+2026-11-27T19:40:04.5076883Z   ок     test_net_drop.test_no_after_window_expired_shows_no_answer
+2026-11-27T19:40:04.5145538Z   ок     test_net_drop.test_menu_off_until_menu_exists
+2026-11-27T19:40:04.5214477Z   ок     test_net_drop.test_refused_no_retry
+2026-11-27T19:40:04.5283661Z   ок     test_net_drop.test_restored_banner_two_seconds
+2026-11-27T19:40:04.5352479Z   ок     test_net_drop.test_layout_scales_from_2400x1080
+2026-11-27T19:40:04.5680986Z   ок     test_net_link.test_join_hello
+2026-11-27T19:40:04.5726948Z   ок     test_net_link.test_pad_reaches_host_and_press_counted_once
+2026-11-27T19:40:04.5782626Z   ок     test_net_link.test_frames_every_send_dt_and_client_applies
+2026-11-27T19:40:04.5820762Z   ок     test_net_link.test_guest_without_place_gets_no_frame
+2026-11-27T19:40:04.5865211Z   ок     test_net_link.test_wrong_version_refused
+2026-11-27T19:40:04.6020274Z   ок     test_net_link.test_fourth_phone_refused_full
+2026-11-27T19:40:04.6065359Z   ок     test_net_link.test_leave_event
+2026-11-27T19:40:04.6110015Z   ок     test_net_link.test_lost_host
+2026-11-27T19:40:04.6112126Z   ок     test_net_link.test_timeout_without_host
+2026-11-27T19:40:04.6164214Z   ок     test_net_link.test_decode_garbage
+2026-11-27T19:40:04.6233712Z   ок     test_net_link.test_due_at_30_fps_sends_20_per_second
+2026-11-27T19:40:04.6353444Z   ок     test_net_link.test_events_ride_with_frame
+2026-11-27T19:40:04.6416319Z   ок     test_net_link.test_quiet_guest_and_host_lost
+2026-11-27T19:40:04.6487954Z   ок     test_net_link.test_creatures_ride_with_frame
+2026-11-27T19:40:04.6577983Z   ок     test_net_link.test_voice_relay
+2026-11-27T19:40:04.7677423Z   ок     test_net_link.test_voice_rejected_bad_or_off_deck
+2026-11-27T19:40:04.8140671Z   ок     test_net_link.test_hold_reaches_guest
+2026-11-27T19:40:06.5732272Z   ок     test_new_run.test_new_run_resets_reactor_and_airlock
+2026-11-27T19:40:08.6778374Z   ок     test_new_run.test_destroyed_resets_reactor
+2026-11-27T19:40:10.9928122Z   ок     test_new_run.test_summary_hull_matches_status
+2026-11-27T19:40:11.5002742Z   ок     test_ocean_gate.test_water_written_only_on_change
+2026-11-27T19:40:12.0588605Z   ок     test_ocean_gate.test_ship_matrix_written_only_on_move
+2026-11-27T19:40:12.0748004Z   ок     test_pause.test_layout_fits_phones
+2026-11-27T19:40:12.0817079Z   ок     test_pause.test_save_button
+2026-11-27T19:40:12.0955170Z   ок     test_pause.test_back_and_confirm
+2026-11-27T19:40:13.9500161Z   ок     test_pause.test_scene_pause_stops_game_then_new_run
+2026-11-27T19:40:15.6995742Z   ок     test_pause.test_scene_exit_to_menu
+2026-11-27T19:40:18.1041708Z   ок     test_pause.test_back_ignored_in_wreck_and_net
+2026-11-27T19:40:19.8070664Z   ок     test_pause.test_destroyed_closes_pause
+2026-11-27T19:40:19.8137980Z   ок     test_pause.test_qa_steps
+2026-11-27T19:40:19.8276130Z   ок     test_pause.test_net_modes
+2026-11-27T19:40:19.8414329Z   ок     test_pause.test_net_layout_fits_phones
+2026-11-27T19:40:21.9289687Z   ок     test_pause.test_scene_host_menu_world_goes_on_then_exit
+2026-11-27T19:40:23.8303492Z   ок     test_pause.test_scene_host_new_run_for_all
+2026-11-27T19:40:25.5461194Z   ок     test_pause_flow.test_scene_pause_flow
+2026-11-27T19:40:27.2596881Z   ок     test_pause_flow.test_hint_map_back_to_game
+2026-11-27T19:40:27.2700128Z   ок     test_place_task.test_table_posts_and_done
+2026-11-27T19:40:27.2700598Z   ок     test_place_task.test_radius_copies_match_flow_b
+2026-11-27T19:40:27.2735260Z   ок     test_place_task.test_text_lengths
+2026-11-27T19:40:27.2803872Z   ок     test_place_task.test_gate_plate_counts_and_near
+2026-11-27T19:40:27.2873023Z   ок     test_place_task.test_shell_and_field_near
+2026-11-27T19:40:27.2942726Z   ок     test_place_task.test_run_line_on_entry
+2026-11-27T19:40:27.3009866Z   ок     test_place_task.test_run_task_without_route
+2026-11-27T19:40:27.3081037Z   ок     test_place_task.test_goal_plate_task_then_learned
+2026-11-27T19:40:27.3148232Z   ок     test_place_task.test_goal_plate_leaves_circle_silently
+2026-11-27T19:40:27.3477538Z   ок     test_rooms_materials.test_kits_by_room
+2026-11-27T19:40:27.3656868Z   ок     test_rooms_materials.test_zones_match_rooms
+2026-11-27T19:40:27.3702188Z   ок     test_rooms_materials.test_bridge_kits_whole_ship
+2026-11-27T19:40:27.3845129Z   ок     test_rooms_materials.test_maps_imported
+2026-11-27T19:40:27.4426653Z   ок     test_rooms_materials.test_scene_relief_toggle
+2026-11-27T19:40:27.4547266Z   ок     test_run_beacon.test_info_of_room
+2026-11-27T19:40:27.4564134Z   ок     test_run_beacon.test_lines
+2026-11-27T19:40:27.4636268Z   ок     test_run_beacon.test_finder_list_and_forget
+2026-11-27T19:40:27.4756010Z   ок     test_run_beacon.test_beacon_over_udp
+2026-11-27T19:40:27.4880335Z   ок     test_run_timeline.test_runner_keeps_player_file
+2026-11-27T19:40:27.4880847Z   ок     test_run_timeline.test_clock
+2026-11-27T19:40:27.4910824Z   ок     test_run_timeline.test_spans_and_summary
+2026-11-27T19:40:27.4977867Z   ок     test_run_timeline.test_hit_only_on_big_drop
+2026-11-27T19:40:27.5047731Z   ок     test_run_timeline.test_open_event_counts_to_end
+2026-11-27T19:40:27.5123420Z   ок     test_run_timeline.test_file_newest_first_and_numbered
+2026-11-27T19:40:27.5243830Z   ок     test_run_timeline.test_keep_last_runs
+2026-11-27T19:40:27.5258550Z   ок     test_run_timeline.test_unfinished_saved_then_completed
+2026-11-27T19:40:27.5323647Z   ок     test_run_timeline.test_set_hull_not_a_hit
+2026-11-27T19:40:27.5393135Z   ок     test_run_timeline.test_blink_dropped
+2026-11-27T19:40:27.5463220Z   ок     test_run_timeline.test_unfinished_without_stamp_same_header
+2026-11-27T19:40:27.5531903Z   ок     test_run_timeline.test_old_unfinished_header_loads
+2026-11-27T19:40:27.5601201Z   ок     test_run_timeline.test_killed_run_stays_in_file
+2026-11-27T19:40:27.5668295Z   ок     test_run_timeline.test_new_run_after_menu_not_written
+2026-11-27T19:40:30.0573747Z   ок     test_run_timeline.test_scene_breach_and_surface
+2026-11-27T19:40:30.0578841Z   ок     test_run_timeline.test_legs_between_places
+2026-11-27T19:40:30.0642505Z   ок     test_run_timeline.test_no_legs_line_without_places
+2026-11-27T19:40:30.0711208Z   ок     test_run_timeline.test_place_at_ids
+2026-11-27T19:40:31.9182786Z   ок     test_run_timeline.test_scene_leg_from_start
+2026-11-27T19:40:31.9186473Z   ок     test_run_timeline.test_hit_names_cause
+2026-11-27T19:40:33.6832805Z   ок     test_run_timeline.test_main_blames_scrape
+2026-11-27T19:40:33.6954460Z   ок     test_save.test_tests_do_not_touch_player_save
+2026-11-27T19:40:33.6955690Z   ок     test_save.test_snapshot_like_browser
+2026-11-27T19:40:33.6971329Z   ок     test_save.test_round_trip_through_json
+2026-11-27T19:40:33.7040064Z   ок     test_save.test_browser_save_accepted
+2026-11-27T19:40:33.7109136Z   ок     test_save.test_bad_data_changes_nothing
+2026-11-27T19:40:33.7183259Z   ок     test_save.test_write_after_delay_and_load
+2026-11-27T19:40:33.7247493Z   ок     test_save.test_broken_file_ignored
+2026-11-27T19:40:33.7316964Z   ок     test_save.test_flush_only_when_dirty
+2026-11-27T19:40:36.0136504Z   ок     test_save.test_scene_restores_and_saves
+2026-11-27T19:40:36.0145209Z   ок     test_save.test_ship_round_trip
+2026-11-27T19:40:36.0204835Z   ок     test_save.test_old_save_without_ship
+2026-11-27T19:40:36.0271501Z   ок     test_save.test_ship_read_checks_numbers
+2026-11-27T19:40:36.0346617Z   ок     test_save.test_ship_kept_without_helm
+2026-11-27T19:40:37.8956428Z   ок     test_save.test_scene_saves_ship
+2026-11-27T19:40:37.8969859Z   ок     test_save.test_menu_keeps_saved_ship
+2026-11-27T19:40:39.6631498Z   ок     test_save.test_scene_continue_and_pause_save
+2026-11-27T19:40:39.6743813Z   ок     test_seabed_stones.test_same_cells_same_stones
+2026-11-27T19:40:39.6744832Z   ок     test_seabed_stones.test_density_by_ground
+2026-11-27T19:40:39.7269197Z   ок     test_seabed_stones.test_stones_sit_on_mesh
+2026-11-27T19:40:39.7741305Z   ок     test_seabed_stones.test_not_near_samples
+2026-11-27T19:40:39.8363783Z   ок     test_seabed_stones.test_jump_fills_at_once
+2026-11-27T19:40:39.9009732Z   ок     test_seabed_stones.test_cells_spread_over_steps
+2026-11-27T19:40:39.9660802Z   камни: худший шаг на ходу 1.88 мс
+2026-11-27T19:40:39.9682411Z   ок     test_seabed_stones.test_step_time_bounded
+2026-11-27T19:40:40.2990490Z   ок     test_seabed_stones.test_follow_ship_and_forget_far
+2026-11-27T19:40:40.2991309Z   ок     test_seabed_stones.test_edge_shrinks
+2026-11-27T19:40:40.3457177Z   ок     test_seabed_stones.test_lite_closer
+2026-11-27T19:40:40.3458420Z   ок     test_seabed_stones.test_rock_mesh_faces_out
+2026-11-27T19:40:40.3947449Z   ок     test_seabed_stones.test_view_writes_on_change
+2026-11-27T19:40:40.5060187Z   ок     test_seabed_stones.test_prefetch_before_jump
+2026-11-27T19:40:41.4088608Z   ок     test_seabed_stones.test_ocean_one_scatter_works_per_step
+2026-11-27T19:40:41.4227205Z   ок     test_seabed_tufts.test_density_by_ground
+2026-11-27T19:40:41.4234204Z   ок     test_seabed_tufts.test_meadow_patches
+2026-11-27T19:40:41.4785511Z   ок     test_seabed_tufts.test_fade_with_depth
+2026-11-27T19:40:41.6387871Z   ок     test_seabed_tufts.test_tufts_sit_on_mesh_and_olive
+2026-11-27T19:40:41.6419631Z   ок     test_seabed_tufts.test_not_where_stones_or_shells
+2026-11-27T19:40:41.6433444Z   ок     test_seabed_tufts.test_same_cells_same_tufts
+2026-11-27T19:40:41.7974143Z   ок     test_seabed_tufts.test_not_near_samples
+2026-11-27T19:40:41.9510449Z   ок     test_seabed_tufts.test_lite_closer
+2026-11-27T19:40:41.9513666Z   ок     test_seabed_tufts.test_tuft_mesh_faces_out
+2026-11-27T19:40:42.1066749Z   ок     test_seabed_tufts.test_view_in_ocean
+2026-11-27T19:40:42.8716672Z   ок     test_seabed_tufts.test_ocean_has_third_scatter
+2026-11-27T19:40:42.8867181Z   ок     test_ship_map.test_scale_and_origin_by_art
+2026-11-27T19:40:42.8936713Z   ок     test_ship_map.test_layout_fits_screens
+2026-11-27T19:40:42.9074397Z   ок     test_ship_map.test_posts_inside_rooms_and_cells
+2026-11-27T19:40:42.9212291Z   ок     test_ship_map.test_doors_on_bulkheads
+2026-11-27T19:40:42.9350902Z   ок     test_ship_map.test_kegl_second_plan
+2026-11-27T19:40:42.9488826Z   ок     test_ship_map.test_marks_own_first_and_spread
+2026-11-27T19:40:42.9626320Z   ок     test_ship_map.test_marks_keep_ruler_clear
+2026-11-27T19:40:42.9764496Z   ок     test_ship_map.test_marks_crowd_keeps_own_visible
+2026-11-27T19:40:42.9903262Z   ок     test_ship_map.test_alarm_targets
+2026-11-27T19:40:43.0040750Z   ок     test_ship_map.test_open_back_hit
+2026-11-27T19:40:43.0178640Z   ок     test_ship_map.test_pause_has_map_after_resume
+2026-11-27T19:40:44.8034949Z   ок     test_ship_map.test_scene_map_from_pause_and_back
+2026-11-27T19:40:44.8073534Z   ок     test_shot_keys.test_table_has_no_duplicates
+2026-11-27T19:40:44.8117401Z   ок     test_shot_keys.test_every_code_key_in_table
+2026-11-27T19:40:44.8172612Z   ок     test_shot_keys.test_parsers
+2026-11-27T19:40:44.8241888Z   ок     test_shot_keys.test_parse_args_flags_after_dashes
+2026-11-27T19:40:44.8568421Z   ок     test_shot_place.test_every_place_camera_outside_hull
+2026-11-27T19:40:44.8574214Z   ок     test_shot_place.test_nose_points_at_landmark
+2026-11-27T19:40:44.8576056Z   ок     test_shot_place.test_key_and_side
+2026-11-27T19:40:44.8638031Z   ок     test_shot_place.test_ship_and_place_warns
+2026-11-27T19:40:46.7624538Z   ок     test_shot_place.test_scene_camera_at_pose
+2026-11-27T19:40:46.7638055Z   ок     test_shot_place.test_cam_above_ground
+2026-11-27T19:40:48.6336574Z view=: камера была под дном — поднята на 15,8 м (не ниже 1,5 м над видимым дном)
+2026-11-27T19:40:48.6834536Z   ок     test_shot_place.test_scene_view_camera_not_under_ground
+2026-11-27T19:40:48.6837939Z   ок     test_shot_place.test_scena_poses_nose_to_flower
+2026-11-27T19:40:49.6745379Z   ок     test_shot_place.test_scena_ride_sources
+2026-11-27T19:40:50.0015488Z   ок     test_shot_place.test_scena_back_same_path
+2026-11-27T19:40:52.2044765Z   ок     test_shot_place.test_scene_scena_at_helm
+2026-11-27T19:40:54.6588988Z   ок     test_shot_place.test_scene_scena_motion_holds_ship
+2026-11-27T19:40:56.6811392Z   ок     test_shot_place.test_scene_zamer_trace_logs_changes
+2026-11-27T19:40:56.6815532Z   ок     test_shot_place.test_ground_hit_flat_floor
+2026-11-27T19:40:56.6880022Z   ок     test_shot_place.test_blocked_front_face_only
+2026-11-27T19:40:58.9333510Z   ок     test_shot_place.test_scene_scena_ground_in_window
+2026-11-27T19:41:00.7611751Z   ок     test_shot_place.test_luch_ten_off_after_graphics
+2026-11-27T19:41:00.7744919Z   ок     test_shot_svyaz.test_line_defaults_and_own
+2026-11-27T19:41:02.6237982Z   ок     test_shot_svyaz.test_scene_own_text_on_plate
+2026-11-27T19:41:02.6365205Z   ок     test_slope.test_passage_60_wide_in_wall
+2026-11-27T19:41:02.6378394Z   ок     test_slope.test_bottom_at_least_293
+2026-11-27T19:41:02.6386213Z   ок     test_slope.test_axis_descends_without_touching
+2026-11-27T19:41:03.3370063Z   ок     test_slope.test_no_gap_or_step
+2026-11-27T19:41:03.3416049Z   ок     test_slope.test_only_lowers_and_old_map_west_untouched
+2026-11-27T19:41:03.7149610Z   ок     test_slope.test_east_mesh_seams_with_map
+2026-11-27T19:41:06.4127210Z   ок     test_slope.test_ship_goes_down_to_10
+2026-11-27T19:41:07.2320414Z   ок     test_slope.test_wall_beside_passage_holds
+2026-11-27T19:41:07.2321217Z   ок     test_slope.test_save_keeps_ship_on_slope
+2026-11-27T19:41:07.2394234Z   ок     test_sonar.test_range_and_power
+2026-11-27T19:41:07.2394770Z   ок     test_sonar.test_contacts_from_near_events
+2026-11-27T19:41:07.2621674Z   ок     test_sonar.test_bathymetry_darker_deeper
+2026-11-27T19:41:07.2622931Z   ок     test_sonar.test_map_rect_covers_slope
+2026-11-27T19:41:09.5188027Z   ок     test_sonar.test_scene_ping_at_holotable
+2026-11-27T19:41:09.5513254Z   ок     test_sonar.test_view_writes_only_changes
+2026-11-27T19:41:09.5563784Z   ок     test_sound_mix.test_ensure_adds_buses_once
+2026-11-27T19:41:09.5578291Z   ок     test_sound_mix.test_apply_sets_db
+2026-11-27T19:41:09.5648089Z   ок     test_sound_mix.test_targets_by_state
+2026-11-27T19:41:09.5716765Z   ок     test_sound_mix.test_fade_is_smooth
+2026-11-27T19:41:09.5786041Z   ок     test_sound_mix.test_ambient_by_depth
+2026-11-27T19:41:11.9652978Z   ок     test_sound_mix.test_scene_players_on_buses_and_breach_tension
+2026-11-27T19:41:12.4492182Z   ок     test_sun_shadow.test_sun_skips_ship_inside
+2026-11-27T19:41:14.2322746Z   ок     test_sun_shadow.test_scene_bridge_casts_no_sun_shadow
+2026-11-27T19:41:14.3032933Z   ок     test_synth.test_siren_two_tones_and_pulse
+2026-11-27T19:41:14.3423170Z   ок     test_synth.test_jet_noise_loop
+2026-11-27T19:41:14.4514521Z   ок     test_synth.test_loop_stream
+2026-11-27T19:41:14.4588588Z   ок     test_synth.test_latch_hiss
+2026-11-27T19:41:14.4663310Z   ок     test_tools_clean.test_no_orphan_uid
+2026-11-27T19:41:14.4665628Z   ок     test_tools_clean.test_no_probe_scripts_in_tools
+2026-11-27T19:41:14.6204472Z   ок     test_ui_glyphs.test_all_glyphs_in_game_font
+2026-11-27T19:41:14.6205251Z   ок     test_ui_glyphs.test_scan_finds_missing_glyph
+2026-11-27T19:41:14.6207614Z   ок     test_ui_glyphs.test_panel_hints_fit
+2026-11-27T19:41:14.6351619Z   ок     test_voice_page.test_layout_fits_phones
+2026-11-27T19:41:14.6481099Z   ок     test_voice_page.test_texts
+2026-11-27T19:41:14.6619059Z   ок     test_voice_page.test_press_and_back
+2026-11-27T19:41:14.6756726Z   ок     test_voice_page.test_file_roundtrip
+2026-11-27T19:41:16.4698597Z   ок     test_voice_page.test_scene_applies_to_radio
+2026-11-27T19:41:16.4844808Z   ок     test_vote_holo.test_votes_follow_opinions
+2026-11-27T19:41:16.4845497Z   ок     test_vote_holo.test_layout
+2026-11-27T19:41:16.4845853Z   ок     test_vote_holo.test_result_layout
+2026-11-27T19:41:16.4928389Z   ок     test_vote_holo.test_arrow_and_ring
+2026-11-27T19:41:18.3570191Z   ок     test_vote_holo.test_scene_vote_on_table
+2026-11-27T19:41:20.2725914Z   ок     test_vote_holo.test_scene_result_on_table
+2026-11-27T19:41:20.2730913Z   ок     test_vote_holo.test_summary_icons
+2026-11-27T19:41:20.2794068Z   ок     test_vote_holo.test_look_up_to_fields
+2026-11-27T19:41:22.1296375Z   ок     test_vote_holo.test_scene_vote_in_frame
+2026-11-27T19:41:22.1299847Z   ок     test_vote_holo.test_timer_ring_layout
+2026-11-27T19:41:24.5662836Z   ок     test_vote_holo.test_scene_timer_ring
+2026-11-27T19:41:24.5728318Z   ок     test_window_fog.test_targets_from_acceptance
+2026-11-27T19:41:24.5744538Z   ок     test_window_fog.test_smoothing
+2026-11-27T19:41:24.5800133Z   ок     test_window_fog.test_mask_twins
+2026-11-27T19:41:24.5892610Z   ок     test_window_fog.test_mask_center_clean
+2026-11-27T19:41:24.5938535Z   ок     test_window_fog.test_shader
+2026-11-27T19:41:26.9815820Z   ок     test_window_fog.test_scene_fog_follows_depth
+2026-11-27T19:41:26.9820057Z   ок     test_window_fog.test_wet_twins
+2026-11-27T19:41:26.9997145Z   ок     test_zap.test_fire_rules
+2026-11-27T19:41:29.2942467Z   ок     test_zap.test_scene_lever
+2026-11-27T19:41:31.0766747Z   ок     test_zap.test_scene_light_off_without_warmup
+2026-11-27T19:41:31.0769440Z   ок     test_zap.test_lever_travel
+2026-11-27T19:41:31.0835188Z   ок     test_zap.test_arc_numbers
+2026-11-27T19:41:33.1785979Z   ок     test_zap.test_scene_arcs_on_hull
+2026-11-27T19:41:33.1790271Z   ок     test_zap.test_card_envelopes
+2026-11-27T19:41:33.1862060Z   ок     test_zap.test_mesh_height
+2026-11-27T19:41:33.1923946Z   ок     test_zap.test_ground_contact
+2026-11-27T19:41:35.1664531Z   ок     test_zap.test_scene_cards
+2026-11-27T19:41:35.1666704Z 
+2026-11-27T19:41:35.1667011Z Тестов: 933, прошло: 933, упало: 0 (413.8 с)
+2026-11-27T19:41:35.1718993Z 
+2026-11-27T19:41:35.1719522Z Самые долгие тесты (15):
+2026-11-27T19:41:35.1720178Z     36.0 с  test_eco_mid_calm_tool.test_answer_extends_pass_limit
+2026-11-27T19:41:35.1720945Z     16.0 с  test_eco_mid_calm_tool.test_repeat_walks_there_back_and_again
+2026-11-27T19:41:35.1721645Z     10.9 с  test_eco_mid_calm_tool.test_dark_mark_matches_world_line
+2026-11-27T19:41:35.1722408Z      7.1 с  test_eco_mid_calm_tool.test_grot_probe_route_sites_and_path
+2026-11-27T19:41:35.1723169Z      7.1 с  test_eco_fish.test_shoal_roams_near_home_and_keeps_together
+2026-11-27T19:41:35.1723968Z      5.3 с  test_eco_mid_calm_tool.test_sites_list_homes_grot_and_reefs
+2026-11-27T19:41:35.1724713Z      3.9 с  test_eco_mid_calm_tool.test_dark_mark_summary_line
+2026-11-27T19:41:35.1725361Z      3.7 с  test_eco_pred_probe.test_patrol_tool_answer
+2026-11-27T19:41:35.1726156Z      3.5 с  test_eco_fish.test_zap_at_01_in_full_world_pred_hunts_away_crown_stays
+2026-11-27T19:41:35.1727032Z      3.5 с  test_eco_pred_probe.test_patrol_tool_arrive
+2026-11-27T19:41:35.1727469Z      3.2 с  test_flyby.test_scene_intro_ends_and_surface_view
+2026-11-27T19:41:35.1727888Z      2.8 с  test_mate_ghost.test_scene_ghost_stays_then_goes
+2026-11-27T19:41:35.1728372Z      2.7 с  test_eco_fish.test_current_turn_at_01_turns_fans_crown_keeps_ring
+2026-11-27T19:41:35.1728828Z      2.7 с  test_slope.test_ship_goes_down_to_10
+2026-11-27T19:41:35.1729412Z      2.7 с  test_eco_fish.test_ping_at_01_does_not_alarm
+2026-11-27T19:41:35.1729700Z 
+2026-11-27T19:41:36.1378815Z Post job cleanup.
+2026-11-27T19:41:36.2556928Z Cache hit occurred on the primary key godot-import-4.7.2-053cfd3893975d75c5a255d966375cfd5616feb097929fef9443dcd820ec7fe9, not saving cache.
+2026-11-27T19:41:36.2558692Z (node:2712) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-27T19:41:36.2560154Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-27T19:41:36.2705601Z Post job cleanup.
+2026-11-27T19:41:36.3831061Z Cache hit occurred on the primary key godot-4.7.2-linux, not saving cache.
+2026-11-27T19:41:36.3832850Z (node:2720) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-27T19:41:36.3835120Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-27T19:41:36.3982045Z Post job cleanup.
+2026-11-27T19:41:36.4857679Z [command]/usr/bin/git version
+2026-11-27T19:41:36.4905631Z git version 2.56.1
+2026-11-27T19:41:36.4951509Z Temporarily overriding HOME='/home/runner/work/_temp/ab86a169-b714-434c-a1ac-bd1f9fe810d7' before making global git config changes
+2026-11-27T19:41:36.4952876Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-27T19:41:36.4957676Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DeepDive/DeepDive
+2026-11-27T19:41:36.5005254Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-27T19:41:36.5047050Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-27T19:41:36.5390414Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-27T19:41:36.5439449Z http.https://github.com/.extraheader
+2026-11-27T19:41:36.5460075Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-27T19:41:36.5490719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-27T19:41:36.5840304Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-27T19:41:36.5885384Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-27T19:41:36.6394987Z Cleaning up orphan processes
+2026-11-27T19:41:36.6888043Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

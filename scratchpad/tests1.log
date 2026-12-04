@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ок     test_eco_grot_dust.test_feet_match_view
+  ок     test_eco_grot_dust.test_feet_on_slope
+  ок     test_eco_grot_dust.test_walking_puffs_at_feet_in_tripod_order
+  ок     test_eco_grot_dust.test_shy_settles_shell_with_ring_then_rise
+  ок     test_eco_grot_dust.test_far_and_lite_make_no_dust
+  ок     test_eco_grot_dust.test_same_world_same_dust
+  ок     test_eco_grot_dust.test_new_run_resets
+  ок     test_eco_grot_dust.test_scene_multimesh
+  ок     test_eco_grot_model.test_model_budget_and_axes
+  ок     test_eco_grot_model.test_leg_markup
+  ок     test_eco_grot_model.test_mesh_markup_in_color
+  ок     test_eco_grot_model.test_posed_zero_is_rest
+  ок     test_eco_grot_model.test_posed_leg_swings_and_lifts
+  ок     test_eco_grot_model.test_posed_tuck_and_breath
+
+Тестов: 14, прошло: 14, упало: 0 (8.3 с)

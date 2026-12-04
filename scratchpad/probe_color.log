@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+COLOR в массивах: false
+colors: 5734
+ненулевых: 1322 макс: 1.0 мин: 0.0
+col[999] = (0.0, 1.0, 1.0, 1.0) legs[999] = (-1.0, 1.0, 3.0)
+полный вес 307: legs = (1.0, 1.0, 2.0) col = (1.0, 1.0, 1.0, 1.0)

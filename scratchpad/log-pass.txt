@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ок     test_eco_pass_plan.test_path_follows_scena_points
+  ок     test_eco_pass_plan.test_side_sign_follows_ship_axes
+  ок     test_eco_pass_plan.test_beyond_ends_is_edge
+  ок     test_eco_pass_plan.test_along_hits_points
+  ок     test_eco_pass_plan.test_low_cover_is_not_tall
+  ок     test_eco_pass_plan.test_station_profile_spans_both_sides
+
+Тестов: 6, прошло: 6, упало: 0 (6.0 с)
