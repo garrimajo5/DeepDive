@@ -31,7 +31,10 @@ func test_force_latches_and_holds_ship() -> void:
 	await frames(2)
 	var ee: EcoEel = main.eco.eels
 	var e := ee.eels[0]
-	var ship_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
+	# постановка паркует корабль носом в точку у логова (#2210): helm отступает назад на FRONT
+	var nose_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
+	var yaw := atan2(-(e.lair.x - nose_at.x), -(e.lair.z - nose_at.z))
+	var ship_at: Vector3 = nose_at - EcoEel.FRONT.rotated(Vector3.UP, yaw)
 	ShotSetup.apply(main, {"eel": "force", "eel_t": "14"})
 	ok(ee.latched == e and e.mode == EcoEel.Mode.LATCHED, "стеклоуст присосался за eel_t: %s" % EcoEel.Mode.keys()[e.mode])
 	near(main.helm.pos.distance_to(ship_at), 0.0, 0.05, "корабль держался в точке против течения")
