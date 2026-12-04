@@ -50,6 +50,8 @@ func test_krab_spine_lit() -> void:
 		if v[i].y > v[top].y:
 			top = i
 	var img := EcoKrabModel.glow_map.get_image()
+	if img.is_compressed():   # текстуры импортированы в VRAM-формате (compress/mode=2) — распаковать перед чтением
+		img.decompress()
 	var px := img.get_pixel(int(uv2[top].x * img.get_width()) % img.get_width(),
 			int(uv2[top].y * img.get_height()) % img.get_height())
 	ok(px.r + px.g + px.b > 0.5, "кольчужник: кончик иглы светится (%s)" % px)
