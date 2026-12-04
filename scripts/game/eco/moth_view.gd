@@ -16,6 +16,12 @@ extends Node3D
 ## Шейдеров и вызовов не прибавилось, и на «Экономно».
 ## Рачки не клоны (Б4, `EcoVary`): у каждого свой размер (±SIZE_SPREAD) и яркость панциря (±SHADE_SPREAD,
 ## INSTANCE_CUSTOM.z) — по номеру рачка (сидящий на стекле — COUNT + место), мир и его случай не меняются.
+## Муть на стекле (#2211; бестиарий: «облепляет стекло — обзор пилота мутнеет»; мутность ART-080: ≈ 10 % в середине,
+## до 25 % у краёв): молочная плёнка на носовом окне изнутри (квад у квада стекла мостика), видна из кресла — сами
+## карточки рачков снаружи за стеклом с места пилота не различимы. Сила — доля сидящих, профиль — MURK_COLS колонок
+## поперёк окна по местам посадки (вес — `Swarm.glass_k`): рачки гуще у стоек (EDGE_POW) — муть у кромки, центр
+## окна свободен. Рой слетел (свет погас, ход, уход от колодца) — плёнка тает вместе с ним. Дымка без своего света
+## (узел «Муть» — прозрачная дымка в GLOW `test_eco_lit`), один вызов отрисовки и только у колодца.
 
 const ATLAS := "res://models/ledyanaya-mol-atlas.png"
 ## Карточка, м: рачок 5 мм с лапками; на экране телефона он был бы меньше пикселя, поэтому карточка крупнее
@@ -36,6 +42,47 @@ const GLINT_LOW := 0.45
 ## Разброс особей: размер карточки и яркость панциря.
 const SIZE_SPREAD := 0.15
 const SHADE_SPREAD := 0.2
+
+## Муть на стекле (#2211): колонок профиля поперёк окна; колонка насыщена, когда в ней сидит MURK_COL_FULL рачков
+## (вес `Swarm.glass_k`); полная сила, когда сидит glass_max · MURK_SIT. Плёнка — в осях корабля: размер квада
+## стекла мостика, на 2 см ближе к пилоту (у стекла — BridgePlan.NOSE_INNER − 0,05). Тон — молочная взвесь ART-080.
+const MURK_COLS := 16
+const MURK_COL_FULL := 6.0
+const MURK_SIT := 0.75
+const MURK_Y := (BridgePlan.WINDOW_TOP + BridgePlan.WINDOW_BOTTOM) * 0.5
+const MURK_Z := BridgePlan.NOSE_INNER - 0.03
+const MURK_TINT := Color("d5dedd")
+
+## Плёнка мути (молочная, без своего света): альфа — сила × (0,07 + 0,38 · колонка) — при полном рое читается у
+## кромки на фоне светлой воды (ART-080 «≈ 10 % в середине, до 25 % у краёв» оказалось ниже порога заметности из
+## кресла — #2211); лёгкое статичное пятно, чтобы не читалось ровным градиентом; мягкая кромка квада — на случай
+## доли миллиметра расхождения с рамой окна.
+const MURK_CODE := """
+shader_type spatial;
+render_mode blend_mix, cull_disabled, depth_draw_never, fog_disabled, shadows_disabled, unshaded;
+uniform vec3 tint : source_color;
+uniform float strength = 0.0;
+uniform float cols[16];
+float murk_hash(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+void fragment() {
+	float u = clamp(UV.x, 0.0, 0.9999) * 16.0;
+	int i0 = int(u);
+	float c = mix(cols[i0], cols[min(i0 + 1, 15)], fract(u));
+	vec2 gv = UV * vec2(9.0, 4.0);
+	vec2 gi = floor(gv);
+	vec2 gf = fract(gv);
+	gf = gf * gf * (3.0 - 2.0 * gf);
+	float n = mix(mix(murk_hash(gi), murk_hash(gi + vec2(1.0, 0.0)), gf.x),
+			mix(murk_hash(gi + vec2(0.0, 1.0)), murk_hash(gi + vec2(1.0, 1.0)), gf.x), gf.y);
+	float a = strength * (0.07 + 0.38 * c) * (0.7 + 0.6 * n);
+	a *= smoothstep(0.0, 0.03, UV.x) * (1.0 - smoothstep(0.97, 1.0, UV.x))
+		* smoothstep(0.0, 0.05, UV.y) * (1.0 - smoothstep(0.95, 1.0, UV.y));
+	ALBEDO = tint;
+	ALPHA = a;
+}
+"""
 
 const CODE := """
 shader_type spatial;
@@ -85,6 +132,10 @@ const SHIP_BOX := 30.0
 var moth: EcoMoth
 var cards: MultiMeshInstance3D
 var material: ShaderMaterial
+## Плёнка мути на окне (#2211) и её материал; профиль колонок — в `_murk_cols` (переиспользуется, не аллоцируется).
+var murk: MeshInstance3D
+var murk_mat: ShaderMaterial
+var _murk_cols := PackedFloat32Array()
 ## Последний буфер (для тестов) и сколько раз его писали.
 var buffer := PackedFloat32Array()
 var writes := 0
@@ -116,6 +167,18 @@ func _init(system: EcoMoth) -> void:
 		buffer[b + CUSTOM] = float(i % 4)
 		buffer[b + CUSTOM + 1] = phase_of(i)
 		buffer[b + CUSTOM + 2] = moth_shade(i)
+	murk = MeshInstance3D.new()
+	murk.name = "Муть"
+	var q := QuadMesh.new()
+	q.size = Vector2(2.0 * BridgePlan.WINDOW_HALF, BridgePlan.WINDOW_TOP - BridgePlan.WINDOW_BOTTOM)
+	murk.mesh = q
+	murk_mat = EcoShaders.material(MURK_CODE, {"tint": MURK_TINT})
+	murk.material_override = murk_mat
+	murk.layers = OceanView.LAYER_WORLD
+	murk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	murk.visible = false
+	add_child(murk)
+	_murk_cols.resize(MURK_COLS)
 	visible = false
 
 
@@ -175,6 +238,41 @@ func sync(ship: EcoLink.ShipState, t := 0.0) -> void:
 	mm.buffer = buffer
 	mm.visible_instance_count = n
 	writes += 1
+	_sync_murk(ship)
+
+
+## Муть на стекле (#2211): профиль по колонкам окна из мест посадки (вес — `Swarm.glass_k`; севший за краем окна —
+## в крайнюю колонку: его плёнка читается у кромки), сила — доля сидящих от glass_max · MURK_SIT; плёнка следует за
+## кораблём (те же оси, что у `Swarm.glass_world`). Сидящих почти нет — плёнка скрыта, uniform не пишется.
+func _sync_murk(ship: EcoLink.ShipState) -> void:
+	var sw := moth.swarm
+	var total := 0.0
+	for i in MURK_COLS:
+		_murk_cols[i] = 0.0
+	for k in sw.glass_max:
+		if sw.glass_life[k] <= 0.0:
+			continue
+		var w := sw.glass_k(k)
+		if w <= 0.0:
+			continue
+		var x := clampf(sw.glass[k].x, -BridgePlan.WINDOW_HALF + 1e-3, BridgePlan.WINDOW_HALF - 1e-3)
+		_murk_cols[int((x + BridgePlan.WINDOW_HALF) / (2.0 * BridgePlan.WINDOW_HALF) * MURK_COLS)] += w
+		total += w
+	murk.visible = total > 0.05
+	if not murk.visible:
+		return
+	for i in MURK_COLS:
+		_murk_cols[i] = minf(_murk_cols[i] / MURK_COL_FULL, 1.0)
+	# соседние колонки подмешиваются: полоса мути шире одной колонки, из кресла читается (#2211)
+	var smoothed := PackedFloat32Array(_murk_cols)
+	for i in MURK_COLS:
+		var l := _murk_cols[maxi(i - 1, 0)]
+		var r := _murk_cols[mini(i + 1, MURK_COLS - 1)]
+		smoothed[i] = minf(0.5 * _murk_cols[i] + 0.25 * (l + r), 1.0)
+	murk_mat.set_shader_parameter("strength", clampf(total / (sw.glass_max * MURK_SIT), 0.0, 1.0))
+	murk_mat.set_shader_parameter("cols", smoothed)
+	murk.global_transform = Transform3D(Basis(Vector3.UP, ship.yaw),
+			ship.pos + Vector3(0.0, MURK_Y, MURK_Z).rotated(Vector3.UP, ship.yaw))
 
 
 ## Карточка i: место, доля размера s, клетка атласа cell; фаза кувырка, размер и яркость — по номеру рачка id
