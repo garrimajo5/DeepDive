@@ -282,18 +282,30 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		kcam.make_current()
 		print("krab: кольчужник в (%.1f; %.1f; %.1f), состояние %d, курс %.0f°, корабль в %.1f м, камера в %.1f м" % [
 			kp.x, kp.y, kp.z, kb.crab.state, rad_to_deg(atan2(kfw.x, kfw.z)), (kp - kship).length(), kdist])
-	if kv.has("eel"):  # eel=1 — стеклоуст крупным планом (встройка MOD-025, #2107): корабль носом в 15 м от логова,
-		# мир идёт eel_t=<с> (стеклоуст плывёт к стеклу и присасывается, ~20–25 с), камера снаружи стекла сбоку
+	if kv.has("eel"):  # eel=1 — стеклоуст крупным планом (встройка MOD-025, #2107): корабль носом в 15 м от логова
+		# и держится в точке против течения, мир идёт eel_t=<с> (плывёт к стеклу и присасывается, ~20–25 с),
+		# камера снаружи стекла сбоку; eel=force — бросок из логова форсирован, без вероятности 0,5/с (#2109)
 		var ee: EcoEel = g.eco.eels
 		var e := ee.eels[0]
 		e.cd = 0.0
 		var ship_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
-		g.helm.yaw = atan2(e.lair.x - ship_at.x, e.lair.z - ship_at.z)
+		var yaw := atan2(e.lair.x - ship_at.x, e.lair.z - ship_at.z)
+		g.helm.yaw = yaw
 		g.helm.turn = 0.0
 		g.park_at(ship_at)
+		if kv["eel"] == "force":   # как штатный бросок (EcoEel._look_around), но без вероятности — кадр воспроизводим
+			ee._set_mode(e, EcoEel.Mode.TO_SHIP)
+			e.timer = EcoEel.TO_SHIP_TIME
+			g.eco.world.hold_threat(e)
+		var latched_t := -1.0
 		var dt := 1.0 / 30.0
 		for i in int(float(kv.get("eel_t", "30")) / dt):
 			g.step(dt)
+			g.park_at(ship_at)   # течение за 20+ с уносило корабль из круга броска — держим точку и курс
+			g.helm.yaw = yaw
+			g.helm.turn = 0.0
+			if latched_t < 0.0 and ee.latched != null:
+				latched_t = (i + 1) * dt
 		var head: Vector3 = e.segs[0]
 		var mid := (head + e.segs[EcoEel.SEGS - 1]) / 2.0
 		var kc := Camera3D.new()
@@ -303,9 +315,10 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		kc.global_position = cam_above(mid - e.face * 3.5 + Vector3(0, 1.2, 0))
 		kc.look_at(mid)
 		kc.make_current()
-		print("eel: режим %s, голова (%.1f; %.1f; %.1f), корабль в %.1f м от логова" % [
+		var latch_line := ", захват на %.1f с" % latched_t if latched_t >= 0.0 else ", захвата нет"
+		print("eel: режим %s, голова (%.1f; %.1f; %.1f), корабль в %.1f м от логова%s" % [
 			EcoEel.Mode.keys()[e.mode], head.x, head.y, head.z,
-			(g.eco.world.ship.pos - e.lair).length()])
+			(g.eco.world.ship.pos - e.lair).length(), latch_line])
 	if kv.has("grot") or kv.has("grot_t"):  # grot=x,z;… — круг гротовика на пробу; grot_t=<с> — он один прошёл столько
 		# секунд круга, корабль в grot_dist м от него (grot_cam=bok|nos|korma|mid), за штурвалом — штатная камера (#1400)
 		if kv.has("grot"):
