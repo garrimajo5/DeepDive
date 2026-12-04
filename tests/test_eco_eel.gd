@@ -450,7 +450,7 @@ func test_latched_pose_on_glass() -> void:
 		w.step(0.05)
 		var head := EcoHull.to_ship(e.segs[0], w.ship.pos, yaw)
 		near(head.z, EcoEel.FRONT.z, 1e-3, "голова у стекла")
-		near(head.y, EcoEel.FRONT.y, 1e-3, "на середине стекла по высоте")
+		near(head.y, EcoEel.FRONT.y, 1e-3, "на высоте полосы захвата (FRONT.y, #2210)")
 		near(head.x, EcoEel.LATCH_X0, 1e-3, "у левой стойки")
 		near(e.face.dot(Vector3.BACK.rotated(Vector3.UP, yaw)), 1.0, 1e-4, "пастью в стекло")
 		for k in EcoEel.SEGS:
@@ -458,6 +458,52 @@ func test_latched_pose_on_glass() -> void:
 			ok(absf(l.x) < 4.5 and l.y > 0.75 and l.y < 2.75, "звено %d на стекле 9 × 2 м" % k)
 			ok(l.z < HullPlan.NOSE_CUT, "звено %d снаружи стекла" % k)
 			ok(not EcoHull.touches(e.segs[k], w.ship.pos, yaw), "звено %d не в корпусе" % k)
+
+
+func test_latched_visible_from_port() -> void:
+	# #2210: пилот в кресле «у порта» (#2095) должен различать часть тела на стекле, чтобы назвать инженеру
+	# причину строки «УТЕЧКА ЭНЕРГИИ»; до правки захват сидел на середине стекла — выше кадра даже при полном
+	# подъёме взгляда. Звено видно, если оно не выше верха кадра (SEAT_PORT_PITCH_UP + ½·FOV) и луч от глаза
+	# идёт над пультом (MOD-004 вплотную к носовой стене) или мимо него вбок.
+	var w := _world()
+	var e := _eels(w).eels[0]
+	e.cd = 0.0
+	_ship_near(w, e)
+	ok(_run_until_latched(w), "присосался")
+	w.run(EcoEel.SETTLE + 0.1, 0.05)   # тело легло на стекло
+	var eye := Vector3(0, Deck.SEAT_EYE, Deck.SEAT_PORT_Z)
+	var top: float = Deck.SEAT_PORT_PITCH_UP + deg_to_rad(Deck.FOV) / 2.0   # верх кадра при полном подъёме (+1°)
+	var side: float = atan(tan(deg_to_rad(Deck.FOV) / 2.0) * 20.0 / 9.0)   # бок кадра при 20:9 (кадры приёмки)
+	var cons_top: float = BridgeProps.CONSOLE_H * BridgeProps.CONSOLE_SY
+	var cons_z: float = Deck.NOSE_INNER   # дальняя кромка пульта (у стекла): дальше луч уже за стеклом
+	var worst := EcoEel.SEGS
+	for phase in 8:   # период волны тела ≈ 2,9 с: 8 × 0,35 с покрывают его
+		w.run(0.35, 0.05)
+		var seen := 0
+		for k in EcoEel.SEGS:
+			var d := EcoHull.to_ship(e.segs[k], w.ship.pos, w.ship.yaw) - eye
+			if atan2(d.y, Vector2(d.x, d.z).length()) > top:
+				continue   # выше верха кадра
+			if absf(atan2(d.x, -d.z)) > side:
+				continue   # за боком кадра
+			var t := (cons_z - eye.z) / d.z
+			if absf(d.x * t) > 1.3 or eye.y + d.y * t > cons_top:   # мимо пульта вбок или над ним
+				seen += 1
+		worst = mini(worst, seen)
+	ok(worst >= 3, "из кресла «у порта» видно звеньев тела и в худшей фазе волны: %d из %d (обычно 4–5)" % [
+		worst, EcoEel.SEGS])
+	# Снаружи критерий ГД тоже держится: кольцо присоски (радиус кромки по GLB × расплюска RING_FLAT × такт
+	# RING_PULSE) целиком на стекле 0,8…2,7 м (BridgePlan).
+	var rim := 0.0
+	for s in 2:
+		for v: Vector3 in EcoEelModel.verts[s]:
+			if v.z > -EcoEelModel.SUCK_Z:
+				rim = maxf(rim, Vector2(v.x, v.y).length())
+	var ring: float = rim * EelView.RING_FLAT.y * (1.0 + EelView.RING_PULSE)
+	ok(EcoEel.FRONT.y - ring >= BridgePlan.WINDOW_BOTTOM,
+		"низ кольца присоски %.2f м — на стекле (от %.1f м)" % [EcoEel.FRONT.y - ring, BridgePlan.WINDOW_BOTTOM])
+	ok(EcoEel.FRONT.y + ring <= BridgePlan.WINDOW_TOP,
+		"верх кольца присоски %.2f м — на стекле (до %.1f м)" % [EcoEel.FRONT.y + ring, BridgePlan.WINDOW_TOP])
 
 
 func test_zap_shakes_off() -> void:
