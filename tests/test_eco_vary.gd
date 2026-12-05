@@ -105,7 +105,7 @@ func test_fish_buffer_carries_variation() -> void:
 		near(FishView.shade_at(buf, f.index), EcoFishLook.shade(f), 1e-5, "оттенок тела в INSTANCE_CUSTOM.a")
 		shades[snappedf(FishView.shade_at(buf, f.index), 0.05)] = true
 	ok(shades.size() >= 6, "тела разного оттенка: %d" % shades.size())
-	ok(FishView.SHADER.contains("body_color * shade"), "шейдер берёт оттенок особи")
+	ok(FishView.SHADER.contains("base * shade"), "шейдер берёт оттенок особи")
 
 
 func test_grazers_differ_and_stand_on_ground() -> void:
@@ -422,15 +422,17 @@ func test_ognevka_differ_and_carry_tint() -> void:
 	w.step(0.1)
 	var v := OgnevkaView.new(og)
 	ok(v.mesh.multimesh.use_colors, "у рачка цвет экземпляра")
-	var mat := (v.mesh.multimesh.mesh as CapsuleMesh).material as StandardMaterial3D
-	ok(mat.vertex_color_use_as_albedo and not mat.vertex_color_is_srgb, "цвет экземпляра — флаги как у огоньков гротовика, без нового шейдера")
+	ok(v.mesh.multimesh.use_custom_data, "и размах гребка — в INSTANCE_CUSTOM (#2198)")
+	var mat := v.mesh.multimesh.mesh.surface_get_material(0) as ShaderMaterial
+	ok(mat != null and mat.get_shader_parameter("skin_tex") != null, "тело — моделью MOD-031 с картой (#2198)")
 	v.sync(true, 1.0)
 	for i in [0, 3, 14]:
 		near(v.placed[i].basis.z.length() / OgnevkaView.shrimp_scale(i), v.placed[i].basis.x.length() / OgnevkaView.shrimp_scale(i), 1e-4, "толщина по размеру (%d)" % i)
 		var got := v.color_at(i)
 		var want := OgnevkaView.shrimp_color(i)
 		near(Vector3(got.r, got.g, got.b).distance_to(Vector3(want.r, want.g, want.b)), 0.0, 1e-3, "цвет рачка %d в буфере" % i)
-	near(v.placed[3].basis.y.length(), (1.0 - OgnevkaView.STROKE_SHORT * OgnevkaView.stroke(1.0, og.shrimp[3].phase, og.shrimp[3].v.length())) * OgnevkaView.shrimp_scale(3), 1e-4, "длина — своя")
+	near(v.placed[3].basis.z.length(), OgnevkaView.shrimp_scale(3), 1e-4, "длина — своя (гребок — в шейдере, #2198)")
+	near(v._buffer[3 * OgnevkaView.STRIDE + 16], OgnevkaView.stroke_amp(og.shrimp[3].v.length()), 1e-5, "размах гребка — свой")
 	v.set_lite(true)
 	var n := lc.stations.size()
 	var c1 := v.color_at(OgnevkaView.slot(1, n, true))
@@ -525,22 +527,21 @@ func test_moths_differ_in_size_and_shade() -> void:
 		near(v.shade_at(i), MothView.moth_shade(i), 1e-6, "яркость рачка %d" % i)
 	ok(absf(v.scale_at(0) - v.scale_at(5)) + absf(v.scale_at(5) - v.scale_at(17)) > 0.01, "карточки не одного размера")
 	v.free()
-## Иглы кольчужника (Б4): у иглы своя длина ±20 % и толщина ±12 % — в месте иглы на панцире, буфер несёт её
-## размер; без исправления все десять игл одной длины.
+## Иглы кольчужника (Б4; с встройкой MOD-027 — меши модели, #2186): десять гнёзд — десять своих мешей игл,
+## высоты и ширины различаются (у процедурной формы разброс ±20 %/±12 % задавали spine_size, у модели он зашит
+## в геометрию гнёзд). «Выросшая игла — своей длины» — test_eco_krab.test_view_new_spine_grows_smoothly.
 func test_krab_spines_differ() -> void:
 	var lens := []
-	var ths := []
+	var wide := []
 	for k in EcoKrab.SPINE_MAX:
-		var b := KrabView.spine_transform(k).basis
-		lens.append(b.y.length())
-		ths.append(b.x.length())
-		near(b.x.length(), b.z.length(), 1e-5, "игла круглая (%d)" % k)
-		eq(KrabView.spine_transform(k), KrabView.spine_transform(k), "одна и та же игла — один размер")
+		var a: AABB = EcoKrabModel.spine_meshes[k].get_aabb()
+		lens.append(a.size.y)
+		wide.append(maxf(a.size.x, a.size.z))
+		eq(EcoKrabModel.spine_meshes[k], EcoKrabModel.spine_meshes[k], "одна и та же игла — один меш")
 	var l := _span(lens)
-	ok(l.x >= 0.8 - 1e-5 and l.y <= 1.2 + 1e-5 and l.y - l.x > 0.15, "длина ±20 %%: %s" % l)
-	var t := _span(ths)
-	ok(t.x >= 0.88 - 1e-5 and t.y <= 1.12 + 1e-5 and t.y - t.x > 0.08, "толщина ±12 %%: %s" % t)
-	near(KrabView.spine_at(4, 1.0).basis.y.length(), lens[4], 1e-5, "выросшая игла — своей длины")
+	ok(l.y / l.x > 1.4, "высота игл разная: %.3f…%.3f м" % [l.x, l.y])
+	var t := _span(wide)
+	ok(t.y / t.x > 1.3, "ширина игл разная: %.3f…%.3f м" % [t.x, t.y])
 ## Пузырчатка (Б4): у луковицы свой размер ±15 % и яркость сока ±12 %, у стебля — толщина ±15 % по номеру луковицы;
 ## буфер несёт их поверх спелости куста. Без исправления семь луковиц куста — одного размера и цвета.
 func test_bladder_bulbs_differ() -> void:

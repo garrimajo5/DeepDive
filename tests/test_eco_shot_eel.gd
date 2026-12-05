@@ -24,15 +24,17 @@ func test_force_starts_throw() -> void:
 
 
 ## force за eel_t доходит до стекла и присасывается (путь ~2 с при таймере 6 с), корабль всё это время
-## в поставленной точке — течение его не уносит.
+## в поставленной точке — течение его не уносит. Точка не прибита константой (#2215): постановку менял
+## #2210 (нос к логову, центр на nose_at − FRONT) — меряем от точки, где постановка припарковала корабль.
 func test_force_latches_and_holds_ship() -> void:
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(main)
 	await frames(2)
 	var ee: EcoEel = main.eco.eels
-	var e := ee.eels[0]
-	var ship_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
+	ShotSetup.apply(main, {"eel": "force", "eel_t": "0"})   # парковка без шагов мира
+	var ship_at: Vector3 = main.helm.pos
 	ShotSetup.apply(main, {"eel": "force", "eel_t": "14"})
+	var e := ee.eels[0]
 	ok(ee.latched == e and e.mode == EcoEel.Mode.LATCHED, "стеклоуст присосался за eel_t: %s" % EcoEel.Mode.keys()[e.mode])
 	near(main.helm.pos.distance_to(ship_at), 0.0, 0.05, "корабль держался в точке против течения")
 	main.queue_free()
