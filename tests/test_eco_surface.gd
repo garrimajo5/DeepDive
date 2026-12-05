@@ -50,7 +50,8 @@ func test_scene_species_surfaces() -> void:
 	# дно сменилось — нора, скальник, логова собраны заново, числа вернулись
 	ev.ground = func(_x: float, _z: float) -> float: return -40.0
 	_check(ev, "после пересборки по дну")
-	near(ev.skalnik_view.material.roughness, EcoSurface.KINDS["камень"].x, 1e-6, "скальник — живой камень")
+	near(float(ev.skalnik_view.mat_skin.get_shader_parameter("rough")), EcoSurface.KINDS["камень"].x, 1e-6,
+			"скальник — живой камень")
 	ev.queue_free()
 	await frames(1)
 
