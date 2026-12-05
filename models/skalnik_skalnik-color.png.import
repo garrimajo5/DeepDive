@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbuiddm5tpaux"
-path="res://.godot/imported/skalnik_skalnik-color.png-dc59ec673f4871b37b18ab98857e828e.ctex"
+path.s3tc="res://.godot/imported/skalnik_skalnik-color.png-dc59ec673f4871b37b18ab98857e828e.s3tc.ctex"
+path.etc2="res://.godot/imported/skalnik_skalnik-color.png-dc59ec673f4871b37b18ab98857e828e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "099370619b5e75cdf49652e37c07a3d1"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/skalnik_skalnik-color.png"
-dest_files=["res://.godot/imported/skalnik_skalnik-color.png-dc59ec673f4871b37b18ab98857e828e.ctex"]
+dest_files=["res://.godot/imported/skalnik_skalnik-color.png-dc59ec673f4871b37b18ab98857e828e.s3tc.ctex", "res://.godot/imported/skalnik_skalnik-color.png-dc59ec673f4871b37b18ab98857e828e.etc2.ctex"]
 
 [params]
 

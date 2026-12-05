@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o4pmjlwioo6y"
-path="res://.godot/imported/skalnik_skalnik-emission.png-283448a643b55ebe32771abeb5976074.ctex"
+path.s3tc="res://.godot/imported/skalnik_skalnik-emission.png-283448a643b55ebe32771abeb5976074.s3tc.ctex"
+path.etc2="res://.godot/imported/skalnik_skalnik-emission.png-283448a643b55ebe32771abeb5976074.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9014bf08fb56fa5de22f33f53ed8d1f3"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/skalnik_skalnik-emission.png"
-dest_files=["res://.godot/imported/skalnik_skalnik-emission.png-283448a643b55ebe32771abeb5976074.ctex"]
+dest_files=["res://.godot/imported/skalnik_skalnik-emission.png-283448a643b55ebe32771abeb5976074.s3tc.ctex", "res://.godot/imported/skalnik_skalnik-emission.png-283448a643b55ebe32771abeb5976074.etc2.ctex"]
 
 [params]
 
