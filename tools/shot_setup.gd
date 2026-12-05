@@ -264,11 +264,16 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		var ee: EcoEel = g.eco.eels
 		var e := ee.eels[0]
 		e.cd = 0.0
+		e.lag = 0.0   # LOD-отставание от кадров до постановки не растягивает первый шаг броска (#2217)
 		var ship_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
 		var yaw := atan2(e.lair.x - ship_at.x, e.lair.z - ship_at.z)
 		g.helm.yaw = yaw
 		g.helm.turn = 0.0
 		g.park_at(ship_at)
+		g.step(1.0 / 30.0)   # world.ship обновляется на шаге мира: без него первый шаг броска целится в нос
+		g.park_at(ship_at)   # до парковки (разный от дрейфа за реальные кадры — мерцание #2217); шаг сносит — возврат
+		g.helm.yaw = yaw
+		g.helm.turn = 0.0
 		if kv["eel"] == "force":   # как штатный бросок (EcoEel._look_around), но без вероятности — кадр воспроизводим
 			ee._set_mode(e, EcoEel.Mode.TO_SHIP)
 			e.timer = EcoEel.TO_SHIP_TIME
