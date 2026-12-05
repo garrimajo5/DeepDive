@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5ogt16djwcsi"
-path="res://.godot/imported/kolchuzhnik_kolchuzhnik-spine-color.png-8e49f861ab4cd1718e5b61479883f675.ctex"
+path.s3tc="res://.godot/imported/kolchuzhnik_kolchuzhnik-spine-color.png-8e49f861ab4cd1718e5b61479883f675.s3tc.ctex"
+path.etc2="res://.godot/imported/kolchuzhnik_kolchuzhnik-spine-color.png-8e49f861ab4cd1718e5b61479883f675.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fded5a6571bbe9c9c8fa11ef89dea2f9"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/kolchuzhnik_kolchuzhnik-spine-color.png"
-dest_files=["res://.godot/imported/kolchuzhnik_kolchuzhnik-spine-color.png-8e49f861ab4cd1718e5b61479883f675.ctex"]
+dest_files=["res://.godot/imported/kolchuzhnik_kolchuzhnik-spine-color.png-8e49f861ab4cd1718e5b61479883f675.s3tc.ctex", "res://.godot/imported/kolchuzhnik_kolchuzhnik-spine-color.png-8e49f861ab4cd1718e5b61479883f675.etc2.ctex"]
 
 [params]
 

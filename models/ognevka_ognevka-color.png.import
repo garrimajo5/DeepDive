@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8dxmsxgd2ecc"
-path="res://.godot/imported/ognevka_ognevka-color.png-95b64efd816d8fbf6baf4da96b65b6d2.ctex"
+path.s3tc="res://.godot/imported/ognevka_ognevka-color.png-95b64efd816d8fbf6baf4da96b65b6d2.s3tc.ctex"
+path.etc2="res://.godot/imported/ognevka_ognevka-color.png-95b64efd816d8fbf6baf4da96b65b6d2.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d77b6a227d45052f45e12b5b52e6a253"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/ognevka_ognevka-color.png"
-dest_files=["res://.godot/imported/ognevka_ognevka-color.png-95b64efd816d8fbf6baf4da96b65b6d2.ctex"]
+dest_files=["res://.godot/imported/ognevka_ognevka-color.png-95b64efd816d8fbf6baf4da96b65b6d2.s3tc.ctex", "res://.godot/imported/ognevka_ognevka-color.png-95b64efd816d8fbf6baf4da96b65b6d2.etc2.ctex"]
 
 [params]
 

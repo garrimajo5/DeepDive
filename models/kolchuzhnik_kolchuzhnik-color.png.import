@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cno2lmw3pfrcw"
-path="res://.godot/imported/kolchuzhnik_kolchuzhnik-color.png-a65afa926305af7d9dbcfcfa4487a805.ctex"
+path.s3tc="res://.godot/imported/kolchuzhnik_kolchuzhnik-color.png-a65afa926305af7d9dbcfcfa4487a805.s3tc.ctex"
+path.etc2="res://.godot/imported/kolchuzhnik_kolchuzhnik-color.png-a65afa926305af7d9dbcfcfa4487a805.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dd8f3cbc5e32273ea83feff4a06a39a2"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/kolchuzhnik_kolchuzhnik-color.png"
-dest_files=["res://.godot/imported/kolchuzhnik_kolchuzhnik-color.png-a65afa926305af7d9dbcfcfa4487a805.ctex"]
+dest_files=["res://.godot/imported/kolchuzhnik_kolchuzhnik-color.png-a65afa926305af7d9dbcfcfa4487a805.s3tc.ctex", "res://.godot/imported/kolchuzhnik_kolchuzhnik-color.png-a65afa926305af7d9dbcfcfa4487a805.etc2.ctex"]
 
 [params]
 
