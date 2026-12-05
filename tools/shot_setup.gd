@@ -282,6 +282,63 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		kcam.make_current()
 		print("krab: кольчужник в (%.1f; %.1f; %.1f), состояние %d, курс %.0f°, корабль в %.1f м, камера в %.1f м" % [
 			kp.x, kp.y, kp.z, kb.crab.state, rad_to_deg(atan2(kfw.x, kfw.z)), (kp - kship).length(), kdist])
+	if kv.has("svetlyak"):  # svetlyak=<n> — стая светляков №n крупным планом (встройка MOD-031, #2198): мир идёт
+		# svetlyak_t=<с>, корабль носом в ~10 м от центра стаи (стая в свете прожектора), камера в svetlyak_dist=<м>
+		# сбоку от линии корабль → стая; в лог — место, состав и тревога
+		var fs: EcoFish = g.eco.fish
+		var sn := clampi(int(kv["svetlyak"]), 0, fs.shoals.size() - 1)
+		var sdt := 1.0 / 30.0
+		for i in int(float(kv.get("svetlyak_t", "20")) / sdt):
+			g.step(sdt)
+		var sh: EcoFish.Shoal = fs.shoals[sn]
+		var sp: Vector3 = sh.center
+		var to_sh := Vector3(sp.x, 0.0, sp.z).normalized()   # к стае от оси карты
+		var sship := sp - to_sh * 10.0
+		g.helm.yaw = atan2(sp.x - sship.x, sp.z - sship.z)
+		g.helm.turn = 0.0
+		g.park_at(Vector3(sship.x, sp.y + 2.5, sship.z))
+		var sdist := float(kv.get("svetlyak_dist", "4"))
+		var sside := Vector3(to_sh.z, 0.0, -to_sh.x)
+		var seye := sp + sside * sdist + Vector3(0.0, 0.6, 0.0)
+		var sc := Camera3D.new()
+		sc.fov = Deck.FOV
+		sc.far = 400.0
+		g.add_child(sc)
+		sc.global_position = cam_above(seye)
+		sc.look_at(sp)
+		sc.make_current()
+		print("svetlyak: стая %d в (%.1f; %.1f; %.1f), живых %d из %d, тревога %s, дом в %.1f м, корабль в %.1f м, камера в %.1f м" % [
+			sn, sp.x, sp.y, sp.z, sh.alive, sh.members.size(), "да" if sh.alarm > 0.0 else "нет",
+			sp.distance_to(sh.home), (sp - g.helm.pos).length(), sdist])
+	if kv.has("ogn"):  # ogn=<n> — станция чистки огнёвок №n (вершина огнецвета, встройка MOD-031, #2198): мир идёт
+		# ogn_t=<с>, корабль носом в ~10 м от вершины, камера в ogn_dist=<м> сбоку; в лог — вершина и рачки станции
+		var og: EcoOgnevka = g.eco.ognevka
+		var on := clampi(int(kv["ogn"]), 0, og.leeches.stations.size() - 1)
+		var ost: EcoLeech.Station = og.leeches.stations[on]
+		var odt := 1.0 / 30.0
+		for i in int(float(kv.get("ogn_t", "20")) / odt):
+			g.step(odt)
+		var op: Vector3 = ost.top
+		var odir := Vector3(op.x, 0.0, op.z).normalized()
+		var oship := op - odir * 10.0
+		g.helm.yaw = atan2(op.x - oship.x, op.z - oship.z)
+		g.helm.turn = 0.0
+		g.park_at(Vector3(oship.x, op.y + 2.0, oship.z))
+		var odist := float(kv.get("ogn_dist", "3"))
+		var oeye := op + Vector3(odir.z, 0.0, -odir.x) * odist + Vector3(0.0, 0.4, 0.0)
+		var oc := Camera3D.new()
+		oc.fov = Deck.FOV
+		oc.far = 400.0
+		g.add_child(oc)
+		oc.global_position = cam_above(oeye)
+		oc.look_at(op)
+		oc.make_current()
+		var ocnt := 0
+		for s in og.shrimp:
+			if s.station == on:
+				ocnt += 1
+		print("ogn: станция %d на вершине (%.1f; %.1f; %.1f), рачков %d, занята %s, корабль в %.1f м, камера в %.1f м" % [
+			on, op.x, op.y, op.z, ocnt, "да" if ost.busy > 0.0 else "нет", (op - g.helm.pos).length(), odist])
 	if kv.has("eel"):  # eel=1 — стеклоуст крупным планом (встройка MOD-025, #2107): корабль носом в 15 м от логова
 		# и держится в точке против течения, мир идёт eel_t=<с> (плывёт к стеклу и присасывается, ~20–25 с),
 		# камера снаружи стекла сбоку; eel=force — бросок из логова форсирован, без вероятности 0,5/с (#2109)

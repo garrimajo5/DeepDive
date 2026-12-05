@@ -105,7 +105,7 @@ func test_fish_buffer_carries_variation() -> void:
 		near(FishView.shade_at(buf, f.index), EcoFishLook.shade(f), 1e-5, "оттенок тела в INSTANCE_CUSTOM.a")
 		shades[snappedf(FishView.shade_at(buf, f.index), 0.05)] = true
 	ok(shades.size() >= 6, "тела разного оттенка: %d" % shades.size())
-	ok(FishView.SHADER.contains("body_color * shade"), "шейдер берёт оттенок особи")
+	ok(FishView.SHADER.contains("base * shade"), "шейдер берёт оттенок особи")
 
 
 func test_grazers_differ_and_stand_on_ground() -> void:
@@ -422,15 +422,17 @@ func test_ognevka_differ_and_carry_tint() -> void:
 	w.step(0.1)
 	var v := OgnevkaView.new(og)
 	ok(v.mesh.multimesh.use_colors, "у рачка цвет экземпляра")
-	var mat := (v.mesh.multimesh.mesh as CapsuleMesh).material as StandardMaterial3D
-	ok(mat.vertex_color_use_as_albedo and not mat.vertex_color_is_srgb, "цвет экземпляра — флаги как у огоньков гротовика, без нового шейдера")
+	ok(v.mesh.multimesh.use_custom_data, "и размах гребка — в INSTANCE_CUSTOM (#2198)")
+	var mat := v.mesh.multimesh.mesh.surface_get_material(0) as ShaderMaterial
+	ok(mat != null and mat.get_shader_parameter("skin_tex") != null, "тело — моделью MOD-031 с картой (#2198)")
 	v.sync(true, 1.0)
 	for i in [0, 3, 14]:
 		near(v.placed[i].basis.z.length() / OgnevkaView.shrimp_scale(i), v.placed[i].basis.x.length() / OgnevkaView.shrimp_scale(i), 1e-4, "толщина по размеру (%d)" % i)
 		var got := v.color_at(i)
 		var want := OgnevkaView.shrimp_color(i)
 		near(Vector3(got.r, got.g, got.b).distance_to(Vector3(want.r, want.g, want.b)), 0.0, 1e-3, "цвет рачка %d в буфере" % i)
-	near(v.placed[3].basis.y.length(), (1.0 - OgnevkaView.STROKE_SHORT * OgnevkaView.stroke(1.0, og.shrimp[3].phase, og.shrimp[3].v.length())) * OgnevkaView.shrimp_scale(3), 1e-4, "длина — своя")
+	near(v.placed[3].basis.z.length(), OgnevkaView.shrimp_scale(3), 1e-4, "длина — своя (гребок — в шейдере, #2198)")
+	near(v._buffer[3 * OgnevkaView.STRIDE + 16], OgnevkaView.stroke_amp(og.shrimp[3].v.length()), 1e-5, "размах гребка — свой")
 	v.set_lite(true)
 	var n := lc.stations.size()
 	var c1 := v.color_at(OgnevkaView.slot(1, n, true))

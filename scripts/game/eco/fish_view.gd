@@ -1,13 +1,17 @@
 class_name FishView
 extends MultiMeshInstance3D
-## Светляки-полосники в сцене: все рыбки (стаи рифа, кроны и молодь в костях) — один MultiMesh (один вызов отрисовки). Форма — EcoFishLook, место
-## и курс каждой рыбки — EcoFishLook.basis, цвет полос — EcoFishLook.stripe в INSTANCE_CUSTOM.rgb, оттенок тела особи
-## (EcoFishLook.shade, Б4) и ступень изгиба хвоста по дуге поворота (EcoFishLook.pack_shade) — в INSTANCE_CUSTOM.a; размер и ритм виляния у каждой свои. Краска вершины лежит
-## в цвете вершины (r: 0 — тело, 1 — полоса, FIN_GLOW — конец хвоста): тело тёмное и освещается, полосы светятся сами.
-## Хвост и корма гнутся бегущей волной (EcoFishLook.tail_wave, Б3): фаза особи — альфа цвета экземпляра (Godot множит
-## цвет экземпляра на цвет вершины, у вершин альфа 1); «Экономно» — sway_k = 0 через EcoShaders.follow / set_sway_lite.
-## Грудные плавники гребут вверх-вниз (EcoFishLook.fin_flap, вес — канал b цвета вершины): у светляка вес 0, тот же
-## шейдер рисует пестрянок (HvatenView, форма EcoPestrLook). Переливы чешуи по углу (EcoIris, Б2) — uniform iris,
+## Светляки-полосники в сцене: все рыбки (стаи рифа, кроны и молодь в костях) — один MultiMesh (один вызов отрисовки). Форма —
+## модель MOD-031 (`EcoSvetlyakModel`, встройка #2198: 144 треугольника, карты цвета и маски полос; была — процедурное
+## веретено EcoFishLook), место и курс каждой рыбки — EcoFishLook.basis, цвет полос — EcoFishLook.stripe в
+## INSTANCE_CUSTOM.rgb (маска полос из карты эмиссии модели × этот цвет × яркость тревоги), оттенок тела особи
+## (EcoFishLook.shade, Б4) и ступень изгиба хвоста по дуге поворота (EcoFishLook.pack_shade) — в INSTANCE_CUSTOM.a; размер и ритм виляния у каждой свои.
+## У процедурной формы пестрянок (HvatenView, EcoPestrLook) краска — в цвете вершины (r: 0 — тело, 1 — полоса,
+## FIN_GLOW — конец хвоста); у модели — в картах: ветвление uniform `use_tex` (у пестрянок 0). Хвост и корма гнутся
+## бегущей волной (EcoFishLook.tail_wave, Б3; у модели — границы по разметке notes MOD-031, uniform tail_from/tail_span,
+## двойник EcoSvetlyakModel.tail_bend): фаза особи — альфа цвета экземпляра (у модели цвета вершин нет — COLOR
+## остаётся цветом экземпляра, в альфе фаза); «Экономно» — sway_k = 0 через EcoShaders.follow / set_sway_lite.
+## Грудные плавники пестрянок гребут вверх-вниз (EcoFishLook.fin_flap, вес — канал b цвета вершины): у модели веса нет
+## (гашено множителем 1 − use_tex). Переливы чешуи по углу (EcoIris, Б2) — uniform iris,
 ## сдвиг оттенка — от фазы особи; у пестрянок iris = 0, «Экономно» — EcoIris.set_lite. Стоит на слое отмели (OceanView.LAYER_WORLD).
 ## Муть у дна (EcoFishDust: всполошились у дна — облачка из-под хвостов, забились в коралл — клуб у дна под домом) —
 ## дочерний MultiMesh «Муть» (GrazerView.build_dust, общий шейдер мути, +1 вызов).
@@ -17,7 +21,7 @@ extends MultiMeshInstance3D
 
 const SHADER := """
 shader_type spatial;
-render_mode cull_back;
+render_mode cull_disabled;   // модель MOD-031 двусторонняя (хвост-лента); у пестрянок плавники — свои две стороны
 """ + EcoGlow.GLSL + """
 uniform vec3 body_color : source_color;
 uniform float sway_k = 1.0;
@@ -27,6 +31,13 @@ uniform float iris = 0.0;
 // ободковый свет по краю тела (EcoRim, Б2): сила и доля цвета тела; 0 — «Экономно»
 uniform float rim = 0.0;
 uniform float rim_tint = 0.0;
+// модель MOD-031 (светляк, FishView): 1 — тело и полосы из карт модели; 0 — процедурная форма
+// (пестрянки, HvatenView) с краской в цвете вершины; границы волны хвоста — свои у каждой формы
+uniform float use_tex = 0.0;
+uniform sampler2D skin_tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D mask_tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform float tail_from = %s;
+uniform float tail_span = %s;
 varying vec3 glow;
 varying float phase;
 varying float paint;
@@ -37,24 +48,29 @@ void vertex() {
 	float half_a = floor(INSTANCE_CUSTOM.a * 0.5);
 	shade = INSTANCE_CUSTOM.a - 2.0 * half_a;
 	paint = COLOR.r;
-	// волна хвоста — двойник EcoFishLook.tail_wave
+	// волна хвоста — двойник EcoFishLook.tail_wave (у модели — EcoSvetlyakModel.tail_bend по разметке MOD-031)
 	float a = COLOR.a;
 	phase = a;
-	float s = clamp((%s - VERTEX.z) / %s, 0.0, 1.0);
+	float s = clamp((tail_from - VERTEX.z) / tail_span, 0.0, 1.0);
 	float rate = %s * (%s + %s * fract(a * 7.13));
 	VERTEX.x += sin(TIME * rate + a * 6.2831853 + VERTEX.z * %s) * %s * s * s * sway_k;
 	// хвост по дуге поворота — двойник EcoFishLook.tail_arc
 	VERTEX.x += half_a * %s * s * s * sway_k;
-	// взмах грудных плавников (вес — канал b, у светляка 0) — двойник EcoFishLook.fin_flap
-	VERTEX.y += sin(TIME * %s + a * 6.2831853 + sign(VERTEX.x) * %s) * %s * COLOR.b * sway_k;
+	// взмах грудных плавников (вес — канал b цвета вершины; у модели MOD-031 цвета вершин нет — гашено use_tex)
+	VERTEX.y += sin(TIME * %s + a * 6.2831853 + sign(VERTEX.x) * %s) * %s * COLOR.b * sway_k * (1.0 - use_tex);
 }
 %s
 void fragment() {
 	// перелив чешуи по углу к взгляду (EcoIris, Б2): к телу, под светом; у пестрянок iris = 0
 	float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
-	vec3 body = body_color * shade + iris_film(ndv, fract(phase) * %s) * iris_weight(ndv) * iris;
-	// полоса — узкая середина кольца, конец хвоста — канал g
+	vec3 base = body_color;
+	// полоса — узкая середина кольца, конец хвоста — канал g; у модели — маска из карты эмиссии
 	float p = smoothstep(0.55, 0.95, paint) + COLOR.g;
+	if (use_tex > 0.5) {
+		base = texture(skin_tex, UV).rgb;
+		p = texture(mask_tex, UV).r;
+	}
+	vec3 body = base * shade + iris_film(ndv, fract(phase) * %s) * iris_weight(ndv) * iris;
 	ALBEDO = mix(body, glow * 0.3, clamp(p, 0.0, 1.0));
 	ROUGHNESS = rough;
 	SPECULAR = spec;
@@ -150,34 +166,26 @@ func slot_of(n: int) -> int:
 	return order[n] if not order.is_empty() else n
 
 
-## Меш одной рыбки по EcoFishLook: вершины, нормали, краска в цвете вершины.
+## Меш одной рыбки — модель MOD-031 (`EcoSvetlyakModel.mesh`, кэш общий на пересборки мира); материал — общий
+## шейдер стай в режиме карт (`use_tex` = 1, маска полос и цвет — из модели, волна хвоста — по её разметке).
 static func build_mesh() -> ArrayMesh:
-	var colors := PackedColorArray()
-	for p in EcoFishLook.paints:
-		match p:
-			EcoFishLook.Paint.STRIPE:
-				colors.append(Color(1, 0, 0))
-			EcoFishLook.Paint.FIN:
-				colors.append(Color(0, EcoFishLook.FIN_GLOW, 0))
-			_:
-				colors.append(Color(0, 0, 0))
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = EcoFishLook.shape
-	arrays[Mesh.ARRAY_NORMAL] = EcoFishLook.normals
-	arrays[Mesh.ARRAY_COLOR] = colors
-	arrays[Mesh.ARRAY_INDEX] = EcoFishLook.tris
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var mat := ShaderMaterial.new()
-	mat.shader = EcoShaders.shader(shader_code())
-	mat.set_shader_parameter("body_color", EcoFishLook.BODY_COLOR)
-	EcoIris.apply(mat, EcoIris.FISH)
-	mesh.surface_set_material(0, EcoShaders.follow(mat))
+	var mesh := EcoSvetlyakModel.mesh()
+	if mesh.surface_get_material(0) == null:
+		var mat := ShaderMaterial.new()
+		mat.shader = EcoShaders.shader(shader_code())
+		mat.set_shader_parameter("use_tex", 1.0)
+		mat.set_shader_parameter("skin_tex", EcoSvetlyakModel.skin)
+		mat.set_shader_parameter("mask_tex", EcoSvetlyakModel.mask)
+		mat.set_shader_parameter("tail_from", EcoSvetlyakModel.TAIL_FROM)
+		mat.set_shader_parameter("tail_span", EcoSvetlyakModel.TAIL_FROM - EcoSvetlyakModel.TAIL_TIP)
+		mat.set_shader_parameter("body_color", EcoFishLook.BODY_COLOR)
+		EcoIris.apply(mat, EcoIris.FISH)
+		mesh.surface_set_material(0, EcoShaders.follow(mat))
 	return mesh
 
 
-## Код шейдера с числами волны хвоста из EcoFishLook.
+## Код шейдера с числами волны хвоста из EcoFishLook (границы волны — умолчания uniform для пестрянок;
+## FishView ставит свои из EcoSvetlyakModel на материале).
 static func shader_code() -> String:
 	var L := EcoFishLook
 	return SHADER % [_f(L.TAIL_FROM), _f(L.TAIL_FROM - L.TAIL_TIP), _f(L.TAIL_RATE), _f(1.0 - L.TAIL_RATE_SPREAD),
