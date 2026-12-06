@@ -526,8 +526,8 @@ func test_view_one_multimesh() -> void:
 	eq(v.mesh.layers, OceanView.LAYER_WORLD)
 	eq(v.placed.size(), 30)
 	near(v.placed[3].origin.distance_to(og.shrimp[3].p), 0.0, 1e-5)
-	var axis := v.placed[3].basis.y.normalized()
-	near(absf(axis.dot(og.shrimp[3].dir)), 1.0, 1e-3, "капсула вытянута по ходу")
+	var axis := v.placed[3].basis.z.normalized()
+	near(absf(axis.dot(og.shrimp[3].dir)), 1.0, 1e-3, "нос модели — по ходу")
 	v.queue_free()
 	await frames(1)
 
@@ -624,22 +624,26 @@ func test_view_shrimp_stroke() -> void:
 	ok(OgnevkaView.stroke(0.4, 0.2, 1.0) != OgnevkaView.stroke(0.4, 2.9, 1.0), "у рачков своя фаза")
 
 
-func test_view_capsule_shortens_in_stroke() -> void:
+func test_view_model_stroke_in_shader() -> void:
+	# #2198: тело — модель MOD-031, гребок переехал в вершинный шейдер по времени мира (uniform sway_t,
+	# размах в INSTANCE_CUSTOM.x); place() — чистая ориентация и размер, от времени не зависит
 	var s := EcoOgnevka.Shrimp.new()
 	s.dir = Vector3(0, 0, -1)
 	s.v = Vector3(0, 0, -EcoOgnevka.DART)
 	s.phase = 0.7
-	var lens: Array[float] = []
-	for i in 60:
-		var t := i * 0.01
-		var x := OgnevkaView.place(s, t)
-		var c := OgnevkaView.stroke(t, s.phase, EcoOgnevka.DART)
-		near(x.basis.y.length(), 1.0 - OgnevkaView.STROKE_SHORT * c, 1e-5, "короче в толчке")
-		near(x.basis.x.length(), 1.0 + OgnevkaView.STROKE_WIDE * c, 1e-5, "толще в толчке")
-		near(absf(x.basis.y.normalized().dot(s.dir)), 1.0, 1e-4, "ось — по ходу")
-		lens.append(x.basis.y.length())
-	ok(lens.min() < 1.0 - OgnevkaView.STROKE_SHORT * 0.9, "сжался в гребке")
-	ok(lens.max() > 0.99, "распрямился")
+	var x := OgnevkaView.place(s, 0.3)
+	near(x.basis.z.length(), 1.0, 1e-5, "длина тела — без гребка в расстановке")
+	near(x.basis.x.length(), 1.0, 1e-5, "ширина — без гребка")
+	near(x.basis.z.normalized().dot(s.dir), 1.0, 1e-4, "нос — по ходу")
+	near(x.basis.y.normalized().dot(Vector3.UP), 1.0, 1e-4, "спина — вверх")
+	near(OgnevkaView.place(s, 0.8).basis.determinant(), x.basis.determinant(), 1e-6, "поза не зависит от t")
+	var code := OgnevkaView.shader_code()
+	ok(code.contains("sway_t") and code.contains("INSTANCE_CUSTOM.x"), "гребок — в шейдере по времени мира")
+	ok(code.contains("%.5f" % OgnevkaView.STROKE_SHORT) and code.contains("%.5f" % OgnevkaView.STROKE_RATE),
+		"числа гребка — из OgnevkaView")
+	ok(code.contains("eco_bio"), "свечение пятен — через eco_bio")
+	ok(code.contains("ANT_BL") and code.contains("%.5f" % EcoOgnevkaModel.ANT_TIP_L.z), "усики — по разметке MOD-031")
+	eq(OgnevkaView.build().get_surface_count(), 1, "меш — одна поверхность модели")
 
 
 func test_eco_view_strokes_by_world_time() -> void:
@@ -651,8 +655,13 @@ func test_eco_view_strokes_by_world_time() -> void:
 	ev.step(0.1, ship)
 	var i := ev.ognevka.moved_half()  # шагнувшие в этом шаге переписаны с временем мира
 	var s := ev.ognevka.shrimp[i]
-	var want := (1.0 - OgnevkaView.STROKE_SHORT * OgnevkaView.stroke(ev.world.time, s.phase, s.v.length())) \
-			* OgnevkaView.shrimp_scale(i)
-	near(ev.ognevka_view.placed[i].basis.y.length(), want, 1e-5, "гребок — по времени мира")
+	var n := ev.leeches.stations.size()
+	var o := OgnevkaView.slot(i, n, ev.ognevka_view.lite) * OgnevkaView.STRIDE
+	near(ev.ognevka_view._buffer[o + 16], OgnevkaView.stroke_amp(s.v.length()), 1e-5, "размах гребка — от хода")
+	near(ev.ognevka_view._buffer[o + 17], fposmod(s.phase / TAU, 1.0), 1e-5, "фаза гребка — из мира")
+	var mat := ev.ognevka_view.mesh.multimesh.mesh.surface_get_material(0) as ShaderMaterial
+	near(float(mat.get_shader_parameter("sway_t")), EcoShaders.sway_time, 1e-4, "шейдер гребёт по времени мира")
+	near(ev.ognevka_view.placed[i].basis.z.length(), OgnevkaView.shrimp_scale(i), 1e-5,
+		"расстановка — чистый размер (гребок — в шейдере)")
 	ev.queue_free()
 	await frames(1)

@@ -38,7 +38,9 @@ var _phys_us := 0
 var _proc_us := 0
 ## Конец обработки узлов (#1350, 16.11 17:16; #1929): «узлы 60» не говорили, `_process` это или рисунок панелей.
 ## Узел-метка `Tail` обрабатывается последним в дереве — от него до `frame_pre_draw` идут отложенные вызовы и `_draw`
-## холстов (`queue_redraw` рисует там же), в строке — «холсты».
+## холстов (`queue_redraw` исполняется отложенным вызовом там же), в строке — «холсты». Отложенный вызов самой метки
+## делит окно на «отложенные» (очередь: `_draw` панелей и `call_deferred` кода) и «ожидание» (вход движка в отрисовку;
+## с рендер-потоком — и ожидание места в его очереди команд, #2223).
 var _tail: Tail
 ## Сборки шейдеров (конвейеров видеокарты) в последнем кадре по видам `PIPES` (issue #983): провал «отрисовка 338 мс»
 ## на устройстве — сборка это или выгрузка. Счётчики движка накопительные; Compatibility их не ведёт (нули).
@@ -502,7 +504,8 @@ func _measure(now_us: int) -> void:
 			worst_ms = ms
 			var code := code_ms()
 			worst_at = worst_note(_step_label, render_ms(), code, gpu_ms(), ms, main.clock.last_note() if main else "", pipes,
-				rest_parts(_last_us, now_us, code, _draw_from_us, _post_us, _phys_us, _proc_us, _tail.us if _tail else 0))   # _measure — уже в новом шаге (issue #662)
+				rest_parts(_last_us, now_us, code, _draw_from_us, _post_us, _phys_us, _proc_us, _tail.us if _tail else 0,
+					_tail.deferred_us if _tail else 0))   # _measure — уже в новом шаге (issue #662)
 		if _settle > 0:
 			_settle -= 1
 		else:
@@ -694,22 +697,28 @@ const REST_OWN := 40.0     ## или сам остаток от, мс: `09f-deep
 
 
 ## Остаток кадра вне кода и отрисовки по частям (#519): «вне шага 70 мс (между кадрами 60, физика 8, узлы 2)».
-## Части от 1 мс, самые долгие первыми; не разложенное по меткам — «прочее». Кадр короче `REST_FROM`, код с
-## отрисовкой — половина кадра и больше при остатке меньше `REST_OWN`, меток нет — "".
+## Части от 1 мс, самые долгие первыми; не разложенное по меткам — «прочее». Есть «холсты_разбор» (#2223) —
+## у «холстов» в скобках «отложенные» и «ожидание»: «холсты 45 (отложенные 2, ожидание 43)». Кадр короче
+## `REST_FROM`, код с отрисовкой — половина кадра и больше при остатке меньше `REST_OWN`, меток нет — "".
 static func rest_note(frame: float, code: float, draw: float, parts: Dictionary) -> String:
 	if parts.is_empty() or frame == INF or frame < REST_FROM:
 		return ""
 	var rest := frame - code - draw
 	if code + draw >= frame / 2.0 and rest < REST_OWN:
 		return ""
+	var canvas_split := str(parts.get("холсты_разбор", ""))
 	var keys := parts.keys()
+	keys.erase("холсты_разбор")
 	keys.sort_custom(func(a, b): return parts[a] > parts[b])
 	var out: Array[String] = []
 	var sum := 0.0
 	for k in keys:
 		sum += parts[k]
 		if roundi(parts[k]) >= 1:
-			out.append("%s %d" % [k, roundi(parts[k])])
+			var entry := "%s %d" % [k, roundi(parts[k])]
+			if k == "холсты" and not canvas_split.is_empty():
+				entry += " (%s)" % canvas_split
+			out.append(entry)
 	if roundi(rest - sum) >= 1:
 		out.append("прочее %d" % roundi(rest - sum))
 	return "вне шага %d мс (%s)" % [roundi(rest), ", ".join(out)]
@@ -721,10 +730,13 @@ static func rest_note(frame: float, code: float, draw: float, parts: Dictionary)
 ## показа кадра и темпа (кадровая развёртка, предел кадров), события системы и ввод; «физика» — такты физики
 ## (`_physics_process` и физический сервер); «узлы» — `_process` вне `Main.step`; «холсты» — от конца обработки узлов
 ## `tail_us` (метка `Tail`) до начала отрисовки: отложенные вызовы и `_draw` панелей. Метки конца узлов нет или она
-## не из этого кадра — «холстов» нет, всё до отрисовки идёт в «узлы», как раньше. Навигации в игре нет. Метки не по
-## порядку (не тот кадр, headless без отрисовки) — {}.
+## не из этого кадра — «холстов» нет, всё до отрисовки идёт в «узлы», как раньше. Метка отложенных вызовов
+## `deferred_us` (свой `call_deferred` метки) раскладывает «холсты» строкой «холсты_разбор» — «отложенные»
+## (сброс очереди: `_draw` панелей и `call_deferred` кода) и «ожидание» (вход движка в отрисовку; #2223: рост
+## «холстов» без дорогой перерисовки — это «ожидание», а не панели). Навигации в игре нет. Метки не по порядку
+## (не тот кадр, headless без отрисовки) — {}.
 static func rest_parts(from_us: int, now_us: int, code: float, pre_us: int, post_us: int, phys_us: int, proc_us: int,
-		tail_us := 0) -> Dictionary:
+		tail_us := 0, deferred_us := 0) -> Dictionary:
 	if from_us <= 0 or not (from_us <= pre_us and pre_us <= post_us and post_us <= proc_us and proc_us <= now_us):
 		return {}
 	var ticked := phys_us > post_us and phys_us <= proc_us
@@ -735,19 +747,30 @@ static func rest_parts(from_us: int, now_us: int, code: float, pre_us: int, post
 		"узлы": maxf((nodes_to - from_us) / 1000.0 - code, 0.0) + (now_us - proc_us) / 1000.0}
 	if split:
 		out["холсты"] = (pre_us - tail_us) / 1000.0
+		if deferred_us >= tail_us and deferred_us <= pre_us:
+			out["холсты_разбор"] = "отложенные %d, ожидание %d" % [roundi((deferred_us - tail_us) / 1000.0),
+				roundi((pre_us - deferred_us) / 1000.0)]
 	return out
 
 
 ## Метка конца обработки узлов: `_process` этого узла идёт последним в дереве (`process_priority` — позже всех).
+## Свой отложенный вызов ставится после всех `call_deferred`, сделанных узлами в их `_process` этого кадра, и
+## исполняется в сбросе очереди того же кадра — между `us` и `deferred_us` лежат отложенные вызовы кадра (включая
+## `_draw` холстов), от `deferred_us` до `frame_pre_draw` — только вход движка в отрисовку (#2223).
 class Tail extends Node:
 	const LAST := 1 << 30
 	var us := 0
+	var deferred_us := 0
 
 	func _init() -> void:
 		process_priority = LAST
 
 	func _process(_dt: float) -> void:
 		us = Time.get_ticks_usec()
+		call_deferred("_mark")
+
+	func _mark() -> void:
+		deferred_us = Time.get_ticks_usec()
 
 
 ## Поставить метку конца обработки узлов (раз за прогон).
