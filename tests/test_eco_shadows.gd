@@ -79,7 +79,8 @@ func test_scene_heroes_cast_shadows() -> void:
 		ok(seen.has(who), "%s отбрасывает тень" % who)
 	ok(list.size() <= EcoShadows.BUDGET, "узлов с тенью %d ≤ %d" % [list.size(), EcoShadows.BUDGET])
 	ok(not ev.grot_view.glow in list, "огоньки гротовика без тени")
-	ok(not ev.krab_view.spines in list, "иглы кольчужника без тени")
+	for sp in ev.krab_view.spine_nodes:
+		ok(not sp in list, "иглы кольчужника без тени")
 	ok(not ev.skalnik_view.carry in list, "добыча скальника без тени")
 	print("  узлов мира с тенью: %d" % list.size())
 	ev.queue_free()

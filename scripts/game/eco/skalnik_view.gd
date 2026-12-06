@@ -1,29 +1,28 @@
 class_name SkalnikView
 extends Node3D
-## Скальник в сцене (initSkalnik, skRender в js/creatures.js): мантия-эллипсоид с двумя рогами и глазами — один
-## гранёный меш, восемь щупалец по шесть шаров — MultiMesh. Цвет общий: камень #4f4a5c, без маскировки — кожа
-## #b8553c и слабое свечение. Щупальца колышутся, у камня поджаты (0,55), на ходу тянутся за телом (за ARM_RISE) и ложатся
-## на дно. Вдали (дальше FAR от корабля) неподвижный камень щупальца не переписывает. Украденный образец —
-## светящийся октаэдр 0,22 м над мантией между рогами (carryM), виден, только пока несёт. Муть у дна (EcoSkalnikDust:
-## клуб, когда «камень» снимается с места и оседает, след щупалец у дна) — дочерний MultiMesh «Муть» в мировых
-## координатах, общий шейдер EcoShaders.MIST (INK). Три вызова отрисовки (с добычей — четыре), слой отмели
-## (OceanView.LAYER_WORLD).
-## Добыча не прыгает (Б3): схваченный образец за CARRY_MOVE плывёт от захвата лебёдки к месту над мантией, а у дома
-## (ближе LOWER_R) опускается к тайнику — к мигу сброса стоит там, где Samples.drop положит камешек (`carry_at`).
-## «Экономно» (Б6, `set_lite`): шары щупалец грубее (ARM_SIDES_LITE × ARM_RINGS_LITE вместо ARM_SIDES × ARM_RINGS —
-## треугольников щупалец втрое меньше), неподвижный камень не шевелит щупальцами уже дальше FAR_LITE. Тело, цвет,
-## мир и муть те же, вызовов столько же; сброс мира уровень не теряет (EcoView.lite).
-## «Дыхание» мантии (Б3, `breath`): мантия набирает воду и выталкивает её — высота ± BREATH_H, ширина ± BREATH_W за
-## BREATH_T с, подошва на дне (масштаб от низа узла). «Камень» дышит едва заметно — ROCK_BREATH от размаха (зоркий
-## заметит), раскрытый — во весь размах; доля — по маскировке `camo`, она меняется плавно, размах не прыгает. По
-## времени мира (у гостя то же), масштаб узла — даром, и на «Экономно».
-## Щупальца разные (Б4, `EcoVary`): у каждого из восьми своя длина ± ARM_REACH, толщина звеньев ± ARM_THICK и ритм
-## колыхания ± ARM_RATE по номеру щупальца — мантия не «звезда» из восьми одинаковых лучей. Хеш от номера: мир и
-## его случай не меняются, у гостя то же; вызовов и шейдеров столько же, и на «Экономно».
+## Скальник в сцене (initSkalnik, skRender в js/creatures.js): тело — моделью MOD-030 (EcoSkalnikModel:
+## мантия с рогами и восемь щупалец одним мешем, 4 584 треугольника, карты цвета и нормалей 1024², эмиссия
+## #1F0805 по второму UV — то же число, что у прежней формы (0,12, 0,03, 0,02); чашечки-присоски #A48A7B
+## второй поверхностью). Щупальца шагает шейдер по разметке EcoSkalnikModel (COLOR вершины: доля вдоль
+## щупальца, вес, номер, ритм): колышутся вбок с разным ритмом (Б4), у камня поджаты (spread → ROCK_SPREAD),
+## на ходу тянутся за телом (trail до TRAIL_MAX на кончике) и ложатся на дно (подъём до высоты дна под
+## щупальцем + 0,06 м). Поджатие и отставание набирают за ARM_RISE с, а не за кадр (Б3): раньше тронулся
+## или встал — кончики прыгали на 1,1 м, сжался в камень — на 0,7 м. По времени мира (у гостя то же).
+## Маскировка (camo: 1 — камень): альбедо лерпом к камню #4f4a5c, свечение × (1 − camo) — как прежняя форма.
+## Вдали (дальше FAR от корабля) неподвижный камень позу не переписывает (uniform не обновляется — стоит).
+## «Дыхание» мантии (Б3, breath): масштаб узла тела — высота ± BREATH_H, ширина ± BREATH_W за BREATH_T с,
+## подошва на дне; «камень» — ROCK_BREATH размаха, доля по маскировке, без скачков.
+## Украденный образец — светящийся октаэдр 0,22 м над мантией между рогами (carry): не прыгает (Б3) — за
+## CARRY_MOVE плывёт от захвата лебёдки к месту над мантией, у дома (ближе LOWER_R) опускается к тайнику.
+## Муть у дна (EcoSkalnikDust) — дочерний MultiMesh «Муть» в мировых координатах, общий шейдер
+## EcoShaders.MIST (INK). Вызовы отрисовки: тело 2 (кожа и чашечки), добыча 1, муть 1.
+## «Экономно» (Б6, set_lite): модель одна на оба уровня — 4 584 треугольника единственного скальника в
+## бюджете даже «Экономно» (как кольчужник MOD-027 и стеклоуст MOD-025, #2107); флаг хранится, меш и
+## вызовы не меняются, неподвижный камень замирает уже дальше FAR_LITE, сброс мира уровень не теряет.
+## Свечение — карта эмиссии модели через общий приём eco_bio (EcoGlow, Б1); ободковый свет — uniform rim
+## (EcoRim, Б2, «Скальник» в CREATURES); шероховатость и блик — uniform rough/spec (EcoSurface, «камень»).
 
 const ROCK := Color("4f4a5c")
-const SKIN := Color("b8553c")
-const GLOW := Color(0.12, 0.03, 0.02)
 ## Добыча: цвет и высота над скальником.
 const CARRY := Color("9dffd0")   # светится, как камешки образцов на дне
 const CARRY_UP := 1.2
@@ -31,47 +30,105 @@ const CARRY_MOVE := 0.4   # с: схваченный образец плывёт
 const LOWER_R := 3.0      # м до дома: добыча опускается к тайнику
 const SAMPLE_LIFT := 0.15 # как Samples.drop: камешек над дном
 const ARMS := 8
-const SEG := 6
-const STRIDE := 12
 ## Дальше этого от корабля неподвижный камень не шевелит щупальцами (не видно).
 const FAR := 80.0
-## Разброс щупалец (Б4): длина, толщина звеньев и ритм колыхания — доли ±.
+## «Экономно»: дальше этого неподвижный камень позу не переписывает.
+const FAR_LITE := 40.0
+## Разброс щупалец (Б4): длина и толщина — доли ± (в геометрии, EcoSkalnikModel), ритм колыхания (в COLOR.a).
 const ARM_REACH := 0.15
 const ARM_THICK := 0.12
 const ARM_RATE := 0.2
-## Шар звена щупальца: граней по кругу и поясов — «Обычно» и «Экономно».
-const ARM_SIDES := 6
-const ARM_RINGS := 4
-const ARM_SIDES_LITE := 4
-const ARM_RINGS_LITE := 2
-## «Экономно»: дальше этого неподвижный камень щупальца не переписывает.
-const FAR_LITE := 40.0
-## Щупальца тянутся за телом на ходу (доля trail_k, звено j отстаёт на j · TRAIL) и поджимаются у камня (доля
-## spread_k: 1 → ROCK_SPREAD) не сразу, а за ARM_RISE с. Раньше переключались за кадр: тронулся или встал —
-## кончики прыгали на 1,1 м, сжался в камень — на 0,7 м. По времени мира (у гостя то же); время назад — сразу к цели.
-const ARM_RISE := 0.6
-const TRAIL := 0.22
+## Колыхание щупальца: размах на кончике (м); фаза — t · 2,5 · ритм + номер + u · 3,5 (как j · 0,7 прежней
+## формы при j = u · 5), направление — поперёк оси щупальца.
+const WAVE_AMP := 0.3
+## Отставание щупальца на ходу: кончик — до TRAIL_MAX м назад (прежняя форма: j · TRAIL, j до 5).
+const TRAIL_MAX := 1.1
+## Поджатие щупалец у камня (доля длины) и за сколько секунд доли trail/spread меняются целиком.
 const ROCK_SPREAD := 0.55
+const ARM_RISE := 0.6
+## Дыхание мантии: доли высоты и ширины, период (с), размах «камня» (зоркий заметит).
 const BREATH_H := 0.05
 const BREATH_W := 0.025
 const BREATH_T := 4.5
 const ROCK_BREATH := 0.3
 
+const _VERT := """
+uniform vec3 arm_roots[8];
+uniform vec2 arm_axes[8];
+uniform float floor_h[8];
+uniform float pose_t = 0.0;
+uniform float pose_spread = 1.0;
+uniform vec2 pose_trail = vec2(0.0, 0.0);
+
+void vertex() {
+	float w = COLOR.g;
+	if (w > 0.001) {
+		int a = int(COLOR.b * 8.0 + 0.5);
+		float u = COLOR.r;
+		float s = 1.0 - (1.0 - pose_spread) * w * u;
+		vec3 root = arm_roots[a];
+		VERTEX.xz = root.xz + (VERTEX.xz - root.xz) * s;
+		VERTEX.xz -= pose_trail * (u * TRAIL_MAX_G) * w;
+		vec2 axis = arm_axes[a];
+		vec2 perp = vec2(-axis.y, axis.x);
+		float wv = sin(pose_t * 2.5 * COLOR.a + float(a) + u * 3.5) * (WAVE_AMP_G * u) * w;
+		VERTEX.xz += perp * wv;
+		float lift = max(0.0, floor_h[a] + 0.06 - VERTEX.y) * smoothstep(0.2, 0.6, u) * w;
+		VERTEX.y += lift;
+	}
+}
+"""
+
+const SHADER := """
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D skin_tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D normal_map : hint_normal, filter_linear_mipmap, repeat_disable;
+uniform sampler2D glow_map : source_color, filter_linear_mipmap, repeat_disable;
+uniform float use_maps = 1.0;
+uniform float use_normal = 0.0;
+uniform vec3 flat_color : source_color;
+uniform vec3 rock_color : source_color;
+uniform float camo = 1.0;
+uniform float rough = 0.8;
+uniform float spec = 0.25;
+// ободковый свет по краю тела (EcoRim, Б2): сила и доля цвета тела; 0 — «Экономно»
+uniform float rim = 0.0;
+uniform float rim_tint = 0.0;
+""" + EcoGlow.GLSL + """
+const float TRAIL_MAX_G = TRAIL_MAX_VALUE;
+const float WAVE_AMP_G = WAVE_AMP_VALUE;
+""" + _VERT + """
+void fragment() {
+	vec3 tex = use_maps > 0.5 ? texture(skin_tex, UV).rgb : flat_color;
+	ALBEDO = mix(tex, rock_color, camo);
+	if (use_normal > 0.5) {
+		NORMAL_MAP = texture(normal_map, UV).rgb;
+	}
+	ROUGHNESS = rough;
+	SPECULAR = spec;
+	RIM = rim;
+	RIM_TINT = rim_tint;
+	EMISSION = eco_bio(texture(glow_map, UV2).rgb) * (1.0 - camo) * use_maps;
+}
+"""
+
 var skalnik: EcoSkalnik
-var body: MeshInstance3D
-var arms: MultiMeshInstance3D
-var material: StandardMaterial3D
+## Узел тела: стоит на позиции скальника, повёрнут по курсу, масштаб — дыхание.
+var body: Node3D
+## Меш тела модели (мантия со щупальцами и чашечками) и его материалы (uniform позы и маскировки — в них).
+var shell: MeshInstance3D
+var mat_skin: ShaderMaterial
+var mat_suckers: ShaderMaterial
 ## Украденный образец в щупальцах.
 var carry: MeshInstance3D
 var _loot_was := -1
 var _grab_from := Vector3.ZERO
 var _grab_t := -INF
-## Сколько раз переписаны щупальца (тесты).
+## Сколько раз переписана поза (uniform шейдера; тесты) и сколько раз мерили дно под щупальцами.
 var arm_writes := 0
-## Сколько раз мерили дно под щупальцами (дорого: Seabed.height — шум).
 var ground_reads := 0
-var _buf := PackedFloat32Array()
-## Дно под каждым щупальцем (на середине длины) и где стоял скальник, когда мерили.
+## Дно под каждым щупальцем (высота мира) и где стоял скальник, когда мерили.
 var _floor := PackedFloat32Array()
 var _floor_at := Vector3.INF
 var _camo := 1.0
@@ -89,35 +146,27 @@ var dust_buffer: PackedFloat32Array:
 	get:
 		return _dust.data
 var _dust := EcoDustBuffer.new()
+## Последняя поза, отданная шейдеру (для тестов): время, поджатие, отставание в осях модели.
+var pose_t := 0.0
+var pose_spread := 1.0
+var pose_trail := Vector2.ZERO
 
 
 func _init(system: EcoSkalnik, on_lite := false) -> void:
 	skalnik = system
-	name = "Скальник"
-	material = StandardMaterial3D.new()
-	material.albedo_color = ROCK
-	material.roughness = 0.95
-	material.emission_enabled = true
-	material.emission = Color.BLACK
-	body = MeshInstance3D.new()
-	body.name = "Тело"
-	body.mesh = build_body()
-	body.material_override = material
-	body.layers = OceanView.LAYER_WORLD
-	EcoShadows.cast(body)
-	add_child(body)
-	arms = MultiMeshInstance3D.new()
-	arms.name = "Щупальца"
-	arms.layers = OceanView.LAYER_WORLD
-	EcoShadows.cast(arms)
-	arms.material_override = material
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
 	lite = on_lite
-	mm.mesh = arm_mesh(lite)
-	mm.instance_count = ARMS * SEG
-	arms.multimesh = mm
-	add_child(arms)
+	name = "Скальник"
+	body = Node3D.new()
+	body.name = "Тело"
+	add_child(body)
+	mat_skin = _mat(true)
+	mat_suckers = _mat(false)
+	shell = MeshInstance3D.new()
+	shell.name = "Кожа"
+	shell.mesh = EcoSkalnikModel.mesh(mat_skin, mat_suckers)
+	shell.layers = OceanView.LAYER_WORLD
+	EcoShadows.cast(shell)
+	body.add_child(shell)
 	carry = MeshInstance3D.new()
 	carry.name = "Добыча"
 	carry.mesh = build_carry()
@@ -131,42 +180,28 @@ func _init(system: EcoSkalnik, on_lite := false) -> void:
 	add_child(carry)
 	dust_view = GrazerView.build_dust(EcoSkalnikDust.POOL)
 	add_child(dust_view)
-	_buf.resize(ARMS * SEG * STRIDE)
 	visible = skalnik.octo != null
 	sync(0.0, Vector3(INF, INF, INF), true)
 
 
-## Длина щупальца a — множитель шага звеньев 1 ± ARM_REACH (основание у мантии на месте).
+## Длина щупальца a — множитель 1 ± ARM_REACH (в геометрии, EcoSkalnikModel).
 static func arm_reach(a: int) -> float:
 	return EcoVary.spread(a, EcoVary.SIZE, ARM_REACH)
 
 
-## Толщина звеньев щупальца a — 1 ± ARM_THICK.
+## Толщина щупальца a — 1 ± ARM_THICK (в геометрии).
 static func arm_thick(a: int) -> float:
 	return EcoVary.spread(a, EcoVary.WIDTH, ARM_THICK)
 
 
-## Ритм колыхания щупальца a — 1 ± ARM_RATE.
+## Ритм колыхания щупальца a — 1 ± ARM_RATE (в COLOR.a, читает шейдер).
 static func arm_rate(a: int) -> float:
 	return EcoVary.spread(a, EcoVary.RATE, ARM_RATE)
 
 
-## Шар звена щупальца радиусом 1 (масштаб — в расстановке); lite — грубее.
-static func arm_mesh(on_lite: bool) -> SphereMesh:
-	var sphere := SphereMesh.new()
-	sphere.radius = 1.0
-	sphere.height = 2.0
-	sphere.radial_segments = ARM_SIDES_LITE if on_lite else ARM_SIDES
-	sphere.rings = ARM_RINGS_LITE if on_lite else ARM_RINGS
-	return sphere
-
-
-## «Экономно» — грубее шары щупалец и ближе предел шевеления.
+## «Экономно» — модель одна на оба уровня; флаг хранится (сброс мира уровень не теряет), меш не пересобирается.
 func set_lite(on: bool) -> void:
-	if lite == on:
-		return
 	lite = on
-	arms.multimesh.mesh = arm_mesh(on)
 
 
 ## Шаг доли к цели через dt: не быстрее 1 / ARM_RISE в секунду (dt больше 0,25 с — как 0,25: после паузы не
@@ -177,8 +212,9 @@ static func arm_step(k: float, goal: float, dt: float, snap := false) -> float:
 	return move_toward(k, goal, minf(dt, 0.25) / ARM_RISE)
 
 
-## Где добыча: над мантией (CARRY_UP); since с мига захвата меньше CARRY_MOVE — ещё плывёт от from (захват лебёдки);
-## stash (не INF) — тайник у дома: ближе LOWER_R добыча опускается к нему и на LOOT_HOME стоит ровно там.
+## Где добыча: над мантией (CARRY_UP); since с мига захвата меньше CARRY_MOVE — ещё плывёт от from (захват
+## лебёдки); stash (не INF) — тайник у дома: ближе LOWER_R добыча опускается к нему и на LOOT_HOME стоит
+## ровно там.
 static func carry_at(pos: Vector3, home: Vector3, stash: Vector3, from: Vector3, since: float) -> Vector3:
 	var at := pos + Vector3(0, CARRY_UP, 0)
 	if stash != Vector3.INF:
@@ -204,20 +240,53 @@ static func breath(camo: float, t: float) -> Vector3:
 	return Vector3(1.0 + BREATH_W * k, 1.0 + BREATH_H * k, 1.0 + BREATH_W * k)
 
 
-## Цвет кожи при маскировке camo (1 — камень).
-static func skin_color(camo: float) -> Color:
-	return ROCK.lerp(SKIN, 1.0 - camo)
+## Общий шейдер вида: у кожи — карты цвета, нормалей и свечения (use_maps = 1), у чашечек — один цвет.
+func _mat(with_maps: bool) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = EcoShaders.shader(SHADER.replace("TRAIL_MAX_VALUE", str(TRAIL_MAX))
+			.replace("WAVE_AMP_VALUE", str(WAVE_AMP)))
+	mat.set_shader_parameter("use_maps", 1.0 if with_maps else 0.0)
+	mat.set_shader_parameter("camo", 1.0)
+	if with_maps:
+		mat.set_shader_parameter("skin_tex", EcoSkalnikModel.skin)
+		mat.set_shader_parameter("normal_map", EcoSkalnikModel.normal_map)
+		mat.set_shader_parameter("glow_map", EcoSkalnikModel.glow_map)
+		mat.set_shader_parameter("use_normal", 1.0)
+	else:
+		mat.set_shader_parameter("flat_color", EcoSkalnikModel.sucker_color)
+	mat.set_shader_parameter("rock_color", ROCK)
+	var roots := PackedVector3Array()
+	var axes := PackedVector2Array()
+	for a in ARMS:
+		roots.append(EcoSkalnikModel.CHAINS[a][0])
+		axes.append(EcoSkalnikModel.arm_axis(a))
+	mat.set_shader_parameter("arm_roots", roots)
+	mat.set_shader_parameter("arm_axes", axes)
+	var floor_h := PackedFloat32Array()
+	floor_h.resize(ARMS)
+	mat.set_shader_parameter("floor_h", floor_h)
+	return mat
 
 
-## Расставить скальника в момент t; ship — центр корабля (вдали камень не шевелится); force — переписать всё;
-## info — корабль целиком (муть светлее в луче прожектора), flow — течение мира (уносит муть).
+## Треугольников в теле (для тестов; модель одна на оба уровня).
+func tris() -> int:
+	var n := 0
+	var m := shell.mesh as ArrayMesh
+	for s in m.get_surface_count():
+		var idx := m.surface_get_array_index_len(s)
+		n += idx / 3 if idx > 0 else m.surface_get_array_len(s) / 3
+	return n
+
+
+## Расставить скальника в момент t; ship — центр корабля (вдали камень не шевелится); force — переписать
+## всё; info — корабль целиком (муть светлее в луче прожектора), flow — течение мира (уносит муть).
 func sync(t: float, ship: Vector3, force := false, info: EcoLink.ShipState = null, flow := Vector3.ZERO) -> void:
 	var sk := skalnik.octo
 	if sk == null:
 		return
 	_sync_dust(t, ship, info, flow)
-	body.transform = Transform3D(Basis(Vector3.UP, atan2(sk.dir.x, sk.dir.z)) * Basis.from_scale(breath(sk.camo, t)),
-		sk.pos)
+	var yaw := Basis(Vector3.UP, atan2(sk.dir.x, sk.dir.z))
+	body.transform = Transform3D(yaw * Basis.from_scale(breath(sk.camo, t)), sk.pos)
 	if sk.loot >= 0 and _loot_was < 0:
 		# схватил — плывёт от захвата; первая расстановка (гость вошёл, сброс) — сразу на месте
 		_grab_t = -INF if force or info == null else t
@@ -234,8 +303,8 @@ func sync(t: float, ship: Vector3, force := false, info: EcoLink.ShipState = nul
 			carry_at(sk.pos, sk.home, stash, _grab_from, t - _grab_t))
 	if absf(sk.camo - _camo) > 0.002:
 		_camo = sk.camo
-		material.albedo_color = skin_color(sk.camo)
-		material.emission = GLOW * (1.0 - sk.camo)
+		mat_skin.set_shader_parameter("camo", _camo)
+		mat_suckers.set_shader_parameter("camo", _camo)
 	var moving := sk.vel.length_squared() > 0.01
 	var dt := t - _arm_t
 	var snap := is_nan(_arm_t) or dt < 0.0
@@ -249,30 +318,20 @@ func sync(t: float, ship: Vector3, force := false, info: EcoLink.ShipState = nul
 	if not force and not moving and settled and sk.state == EcoSkalnik.State.ROCK \
 			and sk.pos.distance_to(ship) > still_far():
 		return
-	var spread := spread_k
-	var back := _back * trail_k
 	_measure_floor(sk)
-	var aabb := AABB(sk.pos, Vector3.ZERO)
+	pose_t = t
+	pose_spread = spread_k
+	var back_local := yaw.inverse() * Vector3(_back.x, 0, _back.y)
+	pose_trail = Vector2(back_local.x, back_local.z) * trail_k
+	var floor_local := PackedFloat32Array()
+	floor_local.resize(ARMS)
 	for a in ARMS:
-		var ang := float(a) / ARMS * TAU + 0.2
-		var ca := cos(ang)
-		var sa := sin(ang)
-		var reach := arm_reach(a)
-		var thick := arm_thick(a)
-		var rate := arm_rate(a)
-		for j in SEG:
-			var r := (0.35 + j * 0.24 * reach) * spread
-			var w := sin(t * 2.5 * rate + a + j * 0.7) * 0.06 * j
-			var p := Vector3(sk.pos.x + ca * r + w, sk.pos.y + 0.25 - j * 0.05, sk.pos.z + sa * r - w)
-			p -= back * (j * TRAIL)
-			var h := _floor[a] + 0.06
-			if p.y < h:
-				p.y = h
-			var sc := 0.2 * (1.0 - float(j) / SEG * 0.65) * thick
-			EcoMM.put_basis(_buf, (a * SEG + j) * STRIDE, Basis.from_scale(Vector3(sc, sc * 0.75, sc)), p)
-			aabb = aabb.expand(p)
-	arms.multimesh.buffer = _buf
-	arms.custom_aabb = aabb.grow(0.3)
+		floor_local[a] = _floor[a] - sk.pos.y
+	for m in [mat_skin, mat_suckers]:
+		m.set_shader_parameter("pose_t", pose_t)
+		m.set_shader_parameter("pose_spread", pose_spread)
+		m.set_shader_parameter("pose_trail", pose_trail)
+		m.set_shader_parameter("floor_h", floor_local)
 	arm_writes += 1
 
 
@@ -283,44 +342,20 @@ func _sync_dust(t: float, ship: Vector3, info: EcoLink.ShipState, flow: Vector3)
 	_dust.upload(dust_view)   # буфер — только когда изменился (#133), пустой слой спрятан (#849)
 
 
-## Дно под щупальцами меряется заново, только когда скальник сдвинулся больше чем на 0,25 м.
+## Дно под кончиками щупалец (в осях мира, по текущему курсу) меряется заново, только когда скальник
+## сдвинулся больше чем на 0,25 м (дорого: Seabed.height — шум).
 func _measure_floor(sk: EcoSkalnik.Octo) -> void:
 	if _floor_at != Vector3.INF and sk.pos.distance_squared_to(_floor_at) < 0.0625:
 		return
 	_floor_at = sk.pos
 	_floor.resize(ARMS)
+	var yaw := Basis(Vector3.UP, atan2(sk.dir.x, sk.dir.z))
 	var g := skalnik.ground
 	for a in ARMS:
-		var ang := float(a) / ARMS * TAU + 0.2
-		var x := sk.pos.x + cos(ang) * 0.9
-		var z := sk.pos.z + sin(ang) * 0.9
-		_floor[a] = float(g.call(x, z)) if g.is_valid() else sk.home.y
+		var tip: Vector3 = EcoSkalnikModel.CHAINS[a][-1]
+		var w := sk.pos + yaw * tip
+		_floor[a] = float(g.call(w.x, w.z)) if g.is_valid() else sk.home.y
 	ground_reads += 1
-
-
-## Мантия (0,6 × 0,5 × 0,75, сдвинута назад), два рога-конуса в стороны и два глаза спереди (+Z).
-static func build_body() -> ArrayMesh:
-	var st := KrabView._begin()
-	EcoMM.ellipsoid(st, Vector3(0, 0.45, -0.15), Vector3(0.6, 0.5, 0.75), 12, 8, Color.WHITE)
-	for sx in [-1.0, 1.0]:
-		_horn(st, Vector3(sx * 0.35, 0.95, 0.15), -sx * 0.5)
-		EcoMM.ellipsoid(st, Vector3(sx * 0.3, 0.55, 0.45), Vector3(0.08, 0.08, 0.08), 6, 4, Color.WHITE)
-	return st.commit()
-
-
-## Рог: пятигранный конус 0,45 м с основанием 0,08, наклонён на tilt рад вокруг оси Z.
-static func _horn(st: SurfaceTool, at: Vector3, tilt: float) -> void:
-	var b := Basis(Vector3.BACK, tilt)
-	var tip := at + b * Vector3(0, 0.225, 0)
-	var base := at + b * Vector3(0, -0.225, 0)
-	var mid := at
-	var ring: Array[Vector3] = []
-	for k in 5:
-		var t := k * TAU / 5.0
-		ring.append(base + b * Vector3(cos(t) * 0.08, 0, sin(t) * 0.08))
-	for k in 5:
-		EcoMM.tri(st, ring[k], ring[(k + 1) % 5], tip, Color.WHITE, mid)
-		EcoMM.tri(st, ring[(k + 1) % 5], ring[k], base, Color.WHITE, mid)
 
 
 ## Октаэдр 0,22 м (OctahedronGeometry(0.22) в браузере) — камешек в щупальцах.

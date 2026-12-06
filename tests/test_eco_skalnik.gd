@@ -489,10 +489,11 @@ func test_view_two_draws_color_follows_camo() -> void:
 	tree.root.add_child(v)
 	await frames(1)
 	ok(v.visible)
-	eq(v.body.layers, OceanView.LAYER_WORLD)
-	eq(v.arms.layers, OceanView.LAYER_WORLD)
-	eq(v.arms.multimesh.instance_count, SkalnikView.ARMS * SkalnikView.SEG)
-	ok(v.material.albedo_color.is_equal_approx(SkalnikView.ROCK), "камень")
+	eq(v.shell.layers, OceanView.LAYER_WORLD)
+	eq(v.shell.mesh.get_surface_count(), 2, "кожа и чашечки — две поверхности модели")
+	eq(v.tris(), 4584, "модель MOD-030 целиком")
+	eq(v.mat_skin.get_shader_parameter("camo"), 1.0, "камень")
+	eq(v.mat_suckers.get_shader_parameter("camo"), 1.0, "и чашечки камнем")
 	ok(v.body.global_position.is_equal_approx(s.octo.pos))
 	var writes := v.arm_writes
 	v.sync(1.0, FAR)
@@ -507,11 +508,19 @@ func test_view_two_draws_color_follows_camo() -> void:
 	s.octo.pos = s.octo.home
 	s.octo.camo = 0.0
 	v.sync(2.0, FAR)
-	ok(v.material.albedo_color.is_equal_approx(SkalnikView.SKIN), "кожа")
-	ok(v.material.emission.r > 0.1, "светится")
-	# щупальца на дне, не ниже
-	for i in v.arms.multimesh.instance_count:
-		ok(v.arms.multimesh.get_instance_transform(i).origin.y >= FLAT + 0.05)
+	eq(v.mat_skin.get_shader_parameter("camo"), 0.0, "кожа")
+	eq(v.mat_suckers.get_shader_parameter("camo"), 0.0, "и чашечки сбросили маскировку")
+	# щупальца на дне, не ниже: поза кончика (вес ≥ 0,9, u > 0,9) — не ниже дна + 0,05
+	var floor_h := PackedFloat32Array()
+	floor_h.resize(SkalnikView.ARMS)
+	var tips := 0
+	for i in EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SKIN].size():
+		var c: Color = EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SKIN][i]
+		if c.g >= 0.9 and c.r > 0.9:
+			tips += 1
+			var p := EcoSkalnikModel.posed(EcoSkalnikModel.SURF_SKIN, i, 2.0, 1.0, Vector2.ZERO, floor_h)
+			ok(p.y >= 0.05, "кончик щупальца — не ниже дна: %.3f" % p.y)
+	ok(tips > 100, "кончики размечены: %d вершин" % tips)
 	ok(not v.carry.visible, "без добычи камешка нет")
 	s.octo.loot = 3
 	v.sync(2.5, FAR)
@@ -525,20 +534,18 @@ func test_view_two_draws_color_follows_camo() -> void:
 	await frames(1)
 
 
-## «Экономно» (Б6): шары щупалец грубее, неподвижный камень замирает уже дальше FAR_LITE; EcoView.set_lite доходит
-## до скальника и переживает сброс мира.
-func test_view_lite_coarse_arms_and_still_closer() -> void:
+## «Экономно» (Б6): модель одна на оба уровня (как у кольчужника MOD-027, #2107), неподвижный камень замирает
+## уже дальше FAR_LITE; EcoView.set_lite доходит до скальника и переживает сброс мира.
+func test_view_lite_same_mesh_still_closer() -> void:
 	var w := _world()
 	var s := _sk(w)
 	var v := SkalnikView.new(s)
 	tree.root.add_child(v)
 	await frames(1)
-	var full := _tris(v.arms.multimesh.mesh)
+	var full := v.tris()
 	v.set_lite(true)
 	ok(v.lite, "скальник — на «Экономно»")
-	var lite := _tris(v.arms.multimesh.mesh)
-	ok(lite * 2 <= full, "треугольников щупалец не больше половины (%d → %d)" % [full, lite])
-	eq(v.arms.multimesh.instance_count, SkalnikView.ARMS * SkalnikView.SEG, "звеньев столько же")
+	eq(v.tris(), full, "треугольников столько же — модель одна на оба уровня")
 	var mid := s.octo.home + Vector3(0, 0, (SkalnikView.FAR_LITE + SkalnikView.FAR) * 0.5)
 	var writes := v.arm_writes
 	v.sync(1.0, mid)
@@ -546,7 +553,6 @@ func test_view_lite_coarse_arms_and_still_closer() -> void:
 	v.sync(1.0, s.octo.home + Vector3(0, 0, 10))
 	eq(v.arm_writes, writes + 1, "рядом — колышется")
 	v.set_lite(false)
-	ok(_tris(v.arms.multimesh.mesh) == full, "назад — прежние шары")
 	v.sync(1.5, mid)
 	eq(v.arm_writes, writes + 2, "на «Обычно» там же — колышется")
 	v.queue_free()
@@ -563,26 +569,71 @@ func test_view_lite_coarse_arms_and_still_closer() -> void:
 	await frames(1)
 
 
-func _tris(m: Mesh) -> int:
-	var arr := m.surface_get_arrays(0)
-	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
-	return idx.size() / 3 if idx.size() > 0 else (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
-
-
+## Грани наружу: (b − a) × (c − a) против нормали первой вершины. Добыча процедурная — строго 0; у модели
+## MOD-030 нормали усреднённые (стыки щупалец с мантией) — порог ловит целиком вывернутый меш (битый импорт),
+## как у кольчужника MOD-027.
 func test_body_faces_outward() -> void:
-	for m in [SkalnikView.build_body(), SkalnikView.build_carry()]:
-		_faces_out(m)
+	var carry := SkalnikView.build_carry()
+	var arr := carry.surface_get_arrays(0)
+	var raw = arr[Mesh.ARRAY_INDEX]
+	eq(_inward(arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_NORMAL], raw if raw != null else PackedInt32Array()), 0,
+			"добыча: все грани наружу")
+	for s in 2:
+		var bad := _inward(EcoSkalnikModel.rest[s], EcoSkalnikModel.norms[s], EcoSkalnikModel.tris[s])
+		var tri_n: int = EcoSkalnikModel.tris[s].size() / 3
+		ok(bad * 2 < tri_n, "граней внутрь меньше половины у поверхности %d: %d из %d" % [s, bad, tri_n])
 
 
-func _faces_out(m: ArrayMesh) -> void:
-	var arr := m.surface_get_arrays(0)
-	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-	var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+## Сколько граней смотрит внутрь: нормаль первой вершины против вектора (b − a) × (c − a); обход — по индексам,
+## если они есть (модель), иначе подряд (добыча из SurfaceTool).
+static func _inward(v: PackedVector3Array, n: PackedVector3Array, idx: PackedInt32Array) -> int:
 	var bad := 0
-	for i in range(0, v.size(), 3):
-		if (v[i + 1] - v[i]).cross(v[i + 2] - v[i]).dot(n[i]) > 0.0:
+	var count := idx.size() if idx.size() > 0 else v.size()
+	for i in range(0, count, 3):
+		var a := idx[i] if idx.size() > 0 else i
+		var b := idx[i + 1] if idx.size() > 0 else i + 1
+		var c := idx[i + 2] if idx.size() > 0 else i + 2
+		if (v[b] - v[a]).cross(v[c] - v[a]).dot(n[a]) > 0.0:
 			bad += 1
-	eq(bad, 0, "все грани наружу")
+	return bad
+
+
+## Модель MOD-030 (встройка #2193): две поверхности с картами (кожа — цвет, нормали, свечение; чашечки —
+## один цвет #A48A7B), разметка всех восьми щупалец (вес и доля вдоль по цепочкам notes, ритм Б4 в COLOR.a),
+## мантия с глазами — без веса, чашечки едут со щупальцами. Без разметки шейдер шевелил бы мантию или не
+## шевелил бы щупальца.
+func test_model_markup_and_maps() -> void:
+	eq(EcoSkalnikModel.tris_n, 4584, "4 584 треугольника по индексам")
+	ok(EcoSkalnikModel.skin != null and EcoSkalnikModel.normal_map != null and EcoSkalnikModel.glow_map != null,
+			"карты цвета, нормалей и свечения на месте")
+	ok(EcoSkalnikModel.sucker_color.is_equal_approx(Color("a48a7b")), "чашечки #A48A7B")
+	for a in SkalnikView.ARMS:
+		ok(EcoSkalnikModel.arm_verts(a) > 100, "щупальце %d размечено: %d вершин" % [a, EcoSkalnikModel.arm_verts(a)])
+		var tip := 0
+		for i in EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SKIN].size():
+			var c: Color = EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SKIN][i]
+			if int(c.b * 8.0 + 0.5) == a and c.g >= 0.5:
+				if c.r > 0.9:
+					tip += 1
+				near(c.a, SkalnikView.arm_rate(a), 1e-6, "ритм щупальца %d в разметке" % a)
+		ok(tip > 20, "у щупальца %d размечен кончик: %d вершин" % [a, tip])
+	# глаз (центр из notes MOD-030) — часть мантии: вес 0, шейдер его не трогает
+	var eyes := Vector3(0.169, 0.473, 0.340)
+	var best := 1.0
+	var nearest := -1
+	for i in EcoSkalnikModel.rest[EcoSkalnikModel.SURF_SKIN].size():
+		var d: float = EcoSkalnikModel.rest[EcoSkalnikModel.SURF_SKIN][i].distance_to(eyes)
+		if d < best:
+			best = d
+			nearest = i
+	ok(best < 0.02, "глаз найден в сетке: %.3f" % best)
+	eq((EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SKIN][nearest] as Color).g, 0.0, "глаз — часть мантии")
+	# чашечки сидят на щупальцах — размечены вместе с ними
+	var suck := 0
+	for i in EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SUCKERS].size():
+		if (EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SUCKERS][i] as Color).g > 0.5:
+			suck += 1
+	ok(suck > 100, "чашечки едут со щупальцами: %d вершин" % suck)
 
 
 func test_eco_view_has_skalnik() -> void:
@@ -602,7 +653,8 @@ func test_eco_view_has_skalnik() -> void:
 
 
 ## Плавность (grafika-plan-eco, Б3): тронулся и встал, раскрылся из камня и сжался — щупальца тянутся за ARM_RISE,
-## а не за кадр. Раньше кончики прыгали на 1,1 м (отставание на ходу) и на 0,7 м (поджаты у камня).
+## а не за кадр. Раньше кончики прыгали на 1,1 м (отставание на ходу) и на 0,7 м (поджаты у камня). Поза — по
+## uniform вида (EcoSkalnikModel.posed, формулы совпадают с шейдером).
 func test_view_arms_ease_between_rock_and_move() -> void:
 	var w := _world()
 	var s := _sk(w)
@@ -614,14 +666,14 @@ func test_view_arms_ease_between_rock_and_move() -> void:
 	var t := 1.0
 	v.sync(t, near_ship)
 	near(v.spread_k, SkalnikView.ROCK_SPREAD, 1e-6, "камень — щупальца поджаты")
-	var prev := _arm_points(v)
+	var prev := _arm_tips(v)
 	s.octo.state = EcoSkalnik.State.STALK
 	s.octo.vel = Vector3(1.0, 0, 0)
 	var worst := 0.0
 	for i in 30:
 		t += dt
 		v.sync(t, near_ship)
-		var now := _arm_points(v)
+		var now := _arm_tips(v)
 		for k in now.size():
 			worst = maxf(worst, now[k].distance_to(prev[k]))
 		prev = now
@@ -634,7 +686,7 @@ func test_view_arms_ease_between_rock_and_move() -> void:
 	for i in 30:
 		t += dt
 		v.sync(t, near_ship)
-		var now := _arm_points(v)
+		var now := _arm_tips(v)
 		for k in now.size():
 			worst = maxf(worst, now[k].distance_to(prev[k]))
 		prev = now
@@ -646,11 +698,24 @@ func test_view_arms_ease_between_rock_and_move() -> void:
 	await frames(1)
 
 
-func _arm_points(v: SkalnikView) -> Array[Vector3]:
+## Кончики восьми щупалец в позе последнего sync (по uniform вида, оси модели, дно ровное).
+func _arm_tips(v: SkalnikView) -> Array[Vector3]:
 	var out: Array[Vector3] = []
-	for i in v.arms.multimesh.instance_count:
-		out.append(v.arms.multimesh.get_instance_transform(i).origin)
+	var floor_h := PackedFloat32Array()
+	floor_h.resize(SkalnikView.ARMS)
+	for a in SkalnikView.ARMS:
+		out.append(EcoSkalnikModel.posed(EcoSkalnikModel.SURF_SKIN, _tip_vert(a), v.pose_t,
+				v.pose_spread, v.pose_trail, floor_h))
 	return out
+
+
+## Первая вершина кончика щупальца a (вес ≥ 0,9, u > 0,95).
+func _tip_vert(a: int) -> int:
+	for i in EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SKIN].size():
+		var c: Color = EcoSkalnikModel.paint[EcoSkalnikModel.SURF_SKIN][i]
+		if int(c.b * 8.0 + 0.5) == a and c.g >= 0.9 and c.r > 0.95:
+			return i
+	return -1
 
 
 ## Б3: добыча не прыгает — схваченный образец плывёт от захвата к мантии за CARRY_MOVE (раньше — с захвата сразу

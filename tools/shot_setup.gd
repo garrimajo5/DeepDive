@@ -258,6 +258,30 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		kc.make_current()
 		print("skreb: скребун %d в (%.1f; %.1f; %.1f), курс %.0f°, корабль в %.1f м, камера в %.1f м" % [
 			n, gp.x, gp.y, gp.z, rad_to_deg(gz.dir), (gp - ship_at).length(), dist])
+	if kv.has("krab"):  # krab=1 — кольчужник крупным планом (встройка MOD-027, #2107): мир идёт krab_t=<с>,
+		# корабль в 12 м носом к нему (в свете прожектора), камера в krab_dist=<м> сбоку-спереди; в лог — место и состояние
+		var kb: EcoKrab = g.eco.krab
+		var kdt := 1.0 / 30.0
+		for i in int(float(kv.get("krab_t", "20")) / kdt):
+			g.step(kdt)
+		var kp: Vector3 = kb.crab.pos
+		var kfw: Vector3 = kb.crab.dir
+		var kside := Vector3(kfw.z, 0, -kfw.x)
+		var kship := kp - kfw * 9.0 - kside * 8.0
+		g.helm.yaw = atan2(kp.x - kship.x, kp.z - kship.z)
+		g.helm.turn = 0.0
+		g.park_at(Vector3(kship.x, kp.y + 2.5, kship.z))
+		var kdist := float(kv.get("krab_dist", "4"))
+		var keye := kp - kfw * kdist * 0.6 - kside * kdist * 0.8 + Vector3(0, 1.2, 0)
+		var kcam := Camera3D.new()
+		kcam.fov = Deck.FOV
+		kcam.far = 400.0
+		g.add_child(kcam)
+		kcam.global_position = cam_above(keye)
+		kcam.look_at(kp + Vector3(0, 0.4, 0))
+		kcam.make_current()
+		print("krab: кольчужник в (%.1f; %.1f; %.1f), состояние %d, курс %.0f°, корабль в %.1f м, камера в %.1f м" % [
+			kp.x, kp.y, kp.z, kb.crab.state, rad_to_deg(atan2(kfw.x, kfw.z)), (kp - kship).length(), kdist])
 	if kv.has("svetlyak"):  # svetlyak=<n> — стая светляков №n крупным планом (встройка MOD-031, #2198): мир идёт
 		# svetlyak_t=<с>, корабль носом в ~10 м от центра стаи (стая в свете прожектора), камера в svetlyak_dist=<м>
 		# сбоку от линии корабль → стая; в лог — место, состав и тревога
@@ -315,6 +339,37 @@ static func apply(g: Main, kv: Dictionary) -> void:
 				ocnt += 1
 		print("ogn: станция %d на вершине (%.1f; %.1f; %.1f), рачков %d, занята %s, корабль в %.1f м, камера в %.1f м" % [
 			on, op.x, op.y, op.z, ocnt, "да" if ost.busy > 0.0 else "нет", (op - g.helm.pos).length(), odist])
+	if kv.has("skalnik"):  # skalnik=1 — скальник крупным планом (встройка MOD-030, #2107): мир идёт skal_t=<с>,
+		# корабль в 10 м носом к нему (в свете прожектора), раскрыт, щупальца раскрыты (snap позы вида),
+		# камера в skal_dist=<м> сбоку-спереди; в лог — место и состояние
+		var sks: EcoSkalnik = g.eco.skalnik
+		var sdt := 1.0 / 30.0
+		for i in int(float(kv.get("skal_t", "20")) / sdt):
+			g.step(sdt)
+		var so: EcoSkalnik.Octo = sks.octo
+		so.camo = 0.0
+		so.state = EcoSkalnik.State.STALK
+		var sv := g.eco.skalnik_view
+		sv.spread_k = 1.0
+		sv.sync(g.eco.world.time, so.pos + Vector3(0, 0, 10), true)
+		var sp: Vector3 = so.pos
+		var sf: Vector3 = so.dir
+		var sside := Vector3(sf.z, 0, -sf.x)
+		var sship := sp - sf * 7.0 - sside * 7.0
+		g.helm.yaw = atan2(sp.x - sship.x, sp.z - sship.z)
+		g.helm.turn = 0.0
+		g.park_at(Vector3(sship.x, sp.y + 2.5, sship.z))
+		var sdist := float(kv.get("skal_dist", "4"))
+		var seye := sp - sf * sdist * 0.6 - sside * sdist * 0.8 + Vector3(0, 1.2, 0)
+		var scam := Camera3D.new()
+		scam.fov = Deck.FOV
+		scam.far = 400.0
+		g.add_child(scam)
+		scam.global_position = cam_above(seye)
+		scam.look_at(sp + Vector3(0, 0.35, 0))
+		scam.make_current()
+		print("skalnik: скальник в (%.1f; %.1f; %.1f), состояние %d, курс %.0f°, корабль в %.1f м, камера в %.1f м" % [
+			sp.x, sp.y, sp.z, so.state, rad_to_deg(atan2(sf.x, sf.z)), (sp - sship).length(), sdist])
 	if kv.has("eel"):  # eel=1 — стеклоуст крупным планом (встройка MOD-025, #2107): корабль носом в 15 м от логова
 		# и держится в точке против течения, мир идёт eel_t=<с> (плывёт к стеклу и присасывается, ~20–25 с),
 		# камера снаружи стекла сбоку; eel=force — бросок из логова форсирован, без вероятности 0,5/с (#2109)
