@@ -377,10 +377,11 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		var e := ee.eels[0]
 		e.cd = 0.0
 		e.lag = 0.0   # LOD-отставание от кадров до постановки не растягивает первый шаг броска (#2217)
-		var ship_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
-		var yaw := atan2(e.lair.x - ship_at.x, e.lair.z - ship_at.z)
+		var nose_at: Vector3 = e.lair + e.out * 15.0 + Vector3(0, 6, 0)
+		var yaw := atan2(-(e.lair.x - nose_at.x), -(e.lair.z - nose_at.z))   # носом к логову (нос — −Z, #2210)
 		g.helm.yaw = yaw
 		g.helm.turn = 0.0
+		var ship_at: Vector3 = nose_at - EcoEel.FRONT.rotated(Vector3.UP, g.helm.yaw)
 		g.park_at(ship_at)
 		g.step(1.0 / 30.0)   # world.ship обновляется на шаге мира: без него первый шаг броска целится в нос
 		g.park_at(ship_at)   # до парковки (разный от дрейфа за реальные кадры — мерцание #2217); шаг сносит — возврат
@@ -394,20 +395,21 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		var dt := 1.0 / 30.0
 		for i in int(float(kv.get("eel_t", "30")) / dt):
 			g.step(dt)
-			g.park_at(ship_at)   # течение за 20+ с уносило корабль из круга броска — держим точку и курс
+			g.park_at(ship_at)   # течение не уносит нос от логова
 			g.helm.yaw = yaw
 			g.helm.turn = 0.0
 			if latched_t < 0.0 and ee.latched != null:
 				latched_t = (i + 1) * dt
 		var head: Vector3 = e.segs[0]
 		var mid := (head + e.segs[EcoEel.SEGS - 1]) / 2.0
-		var kc := Camera3D.new()
-		kc.fov = Deck.FOV
-		kc.far = 400.0
-		g.add_child(kc)
-		kc.global_position = cam_above(mid - e.face * 3.5 + Vector3(0, 1.2, 0))
-		kc.look_at(mid)
-		kc.make_current()
+		if kv.get("eel_cam", "1") != "0":   # eel_cam=0 — камера остаётся у игрока: вид из кресла («у порта» с port=1, #2210)
+			var kc := Camera3D.new()
+			kc.fov = Deck.FOV
+			kc.far = 400.0
+			g.add_child(kc)
+			kc.global_position = cam_above(mid - e.face * 3.5 + Vector3(0, 1.2, 0))
+			kc.look_at(mid)
+			kc.make_current()
 		var latch_line := ", захват на %.1f с" % latched_t if latched_t >= 0.0 else ", захвата нет"
 		print("eel: режим %s, голова (%.1f; %.1f; %.1f), корабль в %.1f м от логова%s" % [
 			EcoEel.Mode.keys()[e.mode], head.x, head.y, head.z,
