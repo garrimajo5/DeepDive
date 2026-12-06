@@ -390,23 +390,23 @@ func test_view_four_draws_spines_follow_meals() -> void:
 	await frames(1)
 	ok(v.visible)
 	eq(v.den.layers, OceanView.LAYER_WORLD)
-	eq(v.body.layers, OceanView.LAYER_WORLD)
-	eq(v.spines.layers, OceanView.LAYER_WORLD)
-	eq(v.spines.multimesh.instance_count, EcoKrab.SPINE_MAX)
+	eq(v.shell.layers, OceanView.LAYER_WORLD)
+	eq(v.spine_nodes.size(), EcoKrab.SPINE_MAX, "десять игл-узлов модели")
+	eq(v.spine_nodes[0].layers, OceanView.LAYER_WORLD)
 	eq(v.shown_spines, EcoKrab.SPINES_START, "три иглы")
-	var hid := KelpView.transform_at(v.spine_buffer, EcoKrab.SPINES_START, KelpView.STRIDE)
-	ok(hid.basis.x.length() < 1e-6, "лишние сжаты: %s" % hid)
+	ok(not v.spine_nodes[EcoKrab.SPINES_START].visible, "лишние скрыты")
 	ok(v.body.global_position.is_equal_approx(kr.crab.pos), "тело на месте краба")
-	var writes := v.spine_writes
+	var sc0 := v.spine_nodes[0].scale
 	v.sync(1.0)
-	eq(v.spine_writes, writes, "без перемен иглы не переписываются")
+	eq(v.spine_nodes[0].scale, sc0, "без перемен иглы не трогаются")
 	kr.crab.spines = 7
 	kr.dirty = true
 	kr.crab.raise = 1.0
 	v.sync(2.0)
 	eq(v.shown_spines, 7)
-	ok(KelpView.transform_at(v.spine_buffer, 6, KelpView.STRIDE).basis.x.length() > 0.5, "новая игла видна")
-	near(v.claws.rotation.x, -0.9, 1e-5, "клешни подняты")
+	ok(v.spine_nodes[6].visible and v.spine_nodes[6].scale.x > 0.5, "новая игла видна")
+	near(v.claws_l.rotation.x, -0.9, 1e-5, "клешня Л поднята")
+	near(v.claws_r.rotation.x, -0.9, 1e-5, "клешня П поднята")
 	v.queue_free()
 	await frames(1)
 
@@ -418,27 +418,26 @@ func test_view_new_spine_grows_smoothly() -> void:
 	var v := KrabView.new(kr)
 	tree.root.add_child(v)
 	await frames(1)
-	var tip := Vector3(0, 0.3, 0)
 	var n := EcoKrab.SPINES_START
+	var tip := Vector3(0, (EcoKrabModel.spine_meshes[n] as ArrayMesh).get_aabb().end.y, 0)
 	kr.crab.spines = n + EcoKrab.SPINES_PER_MEAL
 	kr.dirty = true
 	var dt := 1.0 / 30.0
-	var t := 1.0
-	v.sync(t)
-	var last := KelpView.transform_at(v.spine_buffer, n, KelpView.STRIDE) * tip
+	var t := 0.0
+	var last: Vector3 = v.spine_nodes[n].position + v.spine_nodes[n].scale * tip
 	var worst := 0.0
 	for i in int(KrabView.SPINE_RISE / dt) + 3:
 		t += dt
 		v.sync(t)
-		var p := KelpView.transform_at(v.spine_buffer, n, KelpView.STRIDE) * tip
+		var p: Vector3 = v.spine_nodes[n].position + v.spine_nodes[n].scale * tip
 		worst = maxf(worst, p.distance_to(last))
 		last = p
 	ok(worst < 0.03, "кончик новой иглы за шаг %.3f м < 0,03" % worst)
 	near(v.spine_k[n], 1.0, 1e-6, "выросла во всю длину")
-	ok(last.is_equal_approx(KrabView.spine_transform(n) * tip), "кончик на месте целой иглы")
-	var writes := v.spine_writes
+	ok(last.is_equal_approx(v.spine_nodes[n].position + tip), "кончик на месте целой иглы")
+	var sc := v.spine_nodes[n].scale
 	v.sync(t + 1.0)
-	eq(v.spine_writes, writes, "выросла — буфер больше не переписывается")
+	eq(v.spine_nodes[n].scale, sc, "выросла — больше не меняется")
 	kr.crab.spines = n
 	v.sync(t + 0.5)
 	v.sync(t + 0.1)
@@ -506,17 +505,41 @@ func test_view_without_crab_hidden() -> void:
 
 
 func test_meshes_face_outward() -> void:
-	# обход по часовой снаружи: (b − a) × (c − a) смотрит внутрь, нормаль грани — наружу
-	for m: ArrayMesh in [KrabView.build_body(), KrabView.build_den(), KrabView.build_spine()]:
-		var arr := m.surface_get_arrays(0)
-		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-		var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
-		var bad := 0
-		for i in range(0, v.size(), 3):
-			var c := (v[i + 1] - v[i]).cross(v[i + 2] - v[i])
-			if c.dot(n[i]) > 0.0:
-				bad += 1
-		eq(bad, 0, "все грани наружу")
+	# обход по часовой снаружи: (b − a) × (c − a) смотрит внутрь, нормаль грани — наружу.
+	# Нора процедурная — строго 0. У мешей модели MOD-027 нормали вершин усреднённые (кромки и стыки ног,
+	# ~6,5 % граней тела расходятся с геометрией грани): порог ловит целиком вывернутый меш (битый импорт).
+	var den := KrabView.build_den()
+	var arr := den.surface_get_arrays(0)
+	var raw = arr[Mesh.ARRAY_INDEX]
+	eq(_inward(arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_NORMAL], raw if raw != null else PackedInt32Array()), 0,
+			"нора: все грани наружу")
+	var meshes: Array[ArrayMesh] = [EcoKrabModel.claw_mesh["Claw_L"], EcoKrabModel.claw_mesh["Claw_R"]]
+	for k in EcoKrab.SPINE_MAX:
+		meshes.append(EcoKrabModel.spine_meshes[k])
+	for m in meshes:
+		var arr2 := m.surface_get_arrays(0)
+		var bad := _inward(arr2[Mesh.ARRAY_VERTEX], arr2[Mesh.ARRAY_NORMAL], arr2[Mesh.ARRAY_INDEX])
+		var tris: int = (arr2[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		ok(bad * 2 < tris, "граней внутрь меньше половины: %d из %d" % [bad, tris])
+	# тело модели — по массивам EcoKrabModel (поверхности: хитин, воротник)
+	for s in 2:
+		var bad := _inward(EcoKrabModel.rest[s], EcoKrabModel.norms[s], EcoKrabModel.tris[s])
+		var tris: int = EcoKrabModel.tris[s].size() / 3
+		ok(bad * 2 < tris, "тело: граней внутрь меньше половины у поверхности %d: %d из %d" % [s, bad, tris])
+
+
+## Сколько граней смотрит внутрь: нормаль первой вершины против вектора (b − a) × (c − a); обход — по индексам,
+## если они есть (меши модели), иначе подряд (нора из SurfaceTool).
+static func _inward(v: PackedVector3Array, n: PackedVector3Array, idx: PackedInt32Array) -> int:
+	var bad := 0
+	var count := idx.size() if idx.size() > 0 else v.size()
+	for i in range(0, count, 3):
+		var a := idx[i] if idx.size() > 0 else i
+		var b := idx[i + 1] if idx.size() > 0 else i + 1
+		var c := idx[i + 2] if idx.size() > 0 else i + 2
+		if (v[b] - v[a]).cross(v[c] - v[a]).dot(n[a]) > 0.0:
+			bad += 1
+	return bad
 
 
 func test_eco_view_has_krab() -> void:
@@ -539,48 +562,32 @@ func test_eco_view_has_krab() -> void:
 
 # ---------- «Экономно» (Б6) ----------
 
-func test_view_lite_coarser_same_materials() -> void:
+## «Экономно» (Б6): модель MOD-027 одна на оба уровня — 3 498 треугольников с норой и клешнями в бюджете даже
+## «Экономно» (как гротовик и стеклоуст, #2107); set_lite хранит флаг (сброс мира уровень не теряет), меши,
+## вызовы и материалы не меняются.
+func test_view_lite_same_mesh_same_materials() -> void:
 	var w := _world()
 	var kr := _krab(w)
 	var v := KrabView.new(kr)
 	tree.root.add_child(v)
 	await frames(1)
 	var full := v.tris()
-	eq(full, 424, "полный краб (полюса эллипсоидов без вырожденных граней)")
-	var mats := [v.den.mesh.surface_get_material(0), v.body.mesh.surface_get_material(0),
-		v.claws.mesh.surface_get_material(0)]
-	var box := v.body.mesh.get_aabb()
-	var spines := v.spines.multimesh
-	var dust := v.dust_view
+	eq(full, 3498, "нора + тело + клешни модели MOD-027")
+	var mats := [v.den.mesh.surface_get_material(0), v.shell.mesh.surface_get_material(0),
+		v.claws_l.mesh.surface_get_material(0)]
 	v.set_lite(true)
 	ok(v.lite, "краб — на «Экономно»")
-	eq(v.tris(), 286, "треугольников: %d → %d" % [full, v.tris()])
-	ok(v.tris() * 100 <= full * 70, "не больше 70 %")
+	eq(v.tris(), full, "модель одна на оба уровня — треугольники те же")
 	ok(v.den.mesh.surface_get_material(0) == mats[0], "нора та же")
-	ok(v.body.mesh.surface_get_material(0) == mats[1], "материал панциря тот же (свечение)")
-	ok(v.claws.mesh.surface_get_material(0) == mats[2], "материал клешней тот же")
-	for mi: MeshInstance3D in [v.den, v.body, v.claws]:
-		eq(mi.mesh.get_surface_count(), 1, "%s — один вызов" % mi.name)
-	ok(v.spines.multimesh == spines and v.dust_view == dust, "иглы и муть те же")
-	var lb := v.body.mesh.get_aabb()
-	ok(lb.size.x > box.size.x * 0.9 and lb.size.y > box.size.y * 0.95, "силуэт тот же: %s → %s" % [box.size, lb.size])
-	ok(v.claws.get_parent() == v.body and v.spines.get_parent() == v.body, "клешни и иглы — на теле")
+	ok(v.shell.mesh.surface_get_material(0) == mats[1], "материал панциря тот же (свечение)")
+	ok(v.claws_l.mesh.surface_get_material(0) == mats[2], "материал клешней тот же")
+	eq(v.shell.mesh.get_surface_count(), 2, "тело — два вызова (хитин и воротник)")
+	ok(v.claws_l.get_parent() == v.body and v.claws_r.get_parent() == v.body, "клешни — на теле")
+	ok(v.spine_nodes[0].get_parent().get_parent() == v.body, "иглы — на теле")
 	v.set_lite(false)
-	eq(v.tris(), full, "назад — полный краб")
+	eq(v.tris(), full, "назад — та же модель")
 	v.queue_free()
 	await frames(1)
-
-
-func test_lite_meshes_face_outward() -> void:
-	for m: ArrayMesh in [KrabView.build_body(true), KrabView.build_claws(true)]:
-		var arr := m.surface_get_arrays(0)
-		var vv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-		var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
-		var bad := 0
-		for i in range(0, vv.size(), 3):
-			if (vv[i + 1] - vv[i]).cross(vv[i + 2] - vv[i]).dot(n[i]) > 0.0:
-				bad += 1
-		eq(bad, 0, "все грани наружу")
 
 
 func test_lite_kept_after_world_reset() -> void:
@@ -591,7 +598,7 @@ func test_lite_kept_after_world_reset() -> void:
 	var t := ev.krab_view.tris()
 	ev.ground = Seabed.height
 	ok(ev.krab_view.lite, "после сброса мира — по-прежнему «Экономно»")
-	eq(ev.krab_view.tris(), t, "и панцирь грубый")
+	eq(ev.krab_view.tris(), t, "и модель та же")
 	ev.set_lite(false)
 	ev.free()
 
@@ -613,8 +620,8 @@ func test_legs_step_in_tripods() -> void:
 		ok((Basis(Vector3.UP, KrabView.leg_yaw(i, 1.0)) * foot).z > 0.0, "нога %d вперёд — к носу" % i)
 
 
-## Б3: в меше тела ноги двигаются на ходу без рывков и встают в покой, когда краб остановился; стоящий краб меш
-## не пересобирает. Грани в позе по-прежнему наружу.
+## Б3 (модель MOD-027, #2186): ноги шагает шейдер по разметке EcoKrabModel — меш не пересобирается, движение
+## считает EcoKrabModel.posed (формулы шейдера). На ходу стопа выносится без рывков, встав — нога в покое.
 func test_view_legs_walk_and_settle() -> void:
 	var w := _world()
 	var kr := _krab(w)
@@ -622,44 +629,38 @@ func test_view_legs_walk_and_settle() -> void:
 	var v := KrabView.new(kr)
 	tree.root.add_child(v)
 	await frames(1)
-	var rest: PackedVector3Array = (v.body.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	# стопа ноги 3 (передняя правого борта): самая низкая вершина с полным весом ноги
+	var leg_i := -1
+	for i in EcoKrabModel.rest[EcoKrabModel.SURF_BODY].size():
+		if int(EcoKrabModel.legs[i].z + 0.5) == 3 and EcoKrabModel.legs[i].y > 0.9:
+			if leg_i < 0 or EcoKrabModel.rest[EcoKrabModel.SURF_BODY][i].y < EcoKrabModel.rest[EcoKrabModel.SURF_BODY][leg_i].y:
+				leg_i = i
+	ok(leg_i >= 0, "у ноги 3 есть вершина стопы")
+	var rest_p: Vector3 = EcoKrabModel.rest[EcoKrabModel.SURF_BODY][leg_i]
 	var dt := 1.0 / 30.0
 	var t := 0.0
-	var last := PackedVector3Array()
+	var last := Vector3.ZERO
 	var worst := 0.0
 	var moved := 0.0
 	cr.vel = Vector3(KrabView.HOP_FULL, 0, 0)
 	while t < 2.0:
 		v.sync(t)
-		var now: PackedVector3Array = (v.body.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-		eq(now.size(), rest.size(), "вершин столько же")
-		for j in now.size():
-			moved = maxf(moved, now[j].distance_to(rest[j]))
-			if not last.is_empty():
-				worst = maxf(worst, now[j].distance_to(last[j]))
-		last = now
+		var p := EcoKrabModel.posed(leg_i, v.pose_phase, v.pose_stride, KrabView.LEG_SWING, KrabView.LEG_LIFT)
+		moved = maxf(moved, p.distance_to(rest_p))
+		if t > 0.0:
+			worst = maxf(worst, p.distance_to(last))
+		last = p
 		t += dt
-	ok(moved > 0.1, "на ходу стопы выносятся: %.3f м" % moved)
+	ok(moved > 0.1, "на ходу стопа выносится: %.3f м" % moved)
 	ok(worst < 0.06, "за кадр стопа сдвигается не больше 6 см: %.3f" % worst)
-	var arr := (v.body.mesh as ArrayMesh).surface_get_arrays(0)
-	var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-	var pn: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
-	var bad := 0
-	for i in range(0, pv.size(), 3):
-		if (pv[i + 1] - pv[i]).cross(pv[i + 2] - pv[i]).dot(pn[i]) > 0.0:
-			bad += 1
-	eq(bad, 0, "в позе грани наружу")
-	ok(v.body.mesh.surface_get_material(0) != null, "материал тела на месте")
+	ok(v.shell.mesh.surface_get_material(0) != null, "материал тела на месте")
 	cr.vel = Vector3.ZERO
 	v.sync(t)
-	var still: PackedVector3Array = (v.body.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	var off := 0.0
-	for j in still.size():
-		off = maxf(off, still[j].distance_to(rest[j]))
-	near(off, 0.0, 1e-5, "встал — ноги в покое")
-	var angles := v.leg_angles
+	var still := EcoKrabModel.posed(leg_i, v.pose_phase, v.pose_stride, KrabView.LEG_SWING, KrabView.LEG_LIFT)
+	near(still.distance_to(rest_p), 0.0, 1e-5, "встал — нога в покое")
+	var mesh0 := v.shell.mesh
 	v.sync(t + 0.5)
-	ok(v.leg_angles == angles, "стоит — меш не пересобирается")
+	ok(v.shell.mesh == mesh0, "стоит — меш не пересобирается")
 	v.queue_free()
 	await frames(1)
 
