@@ -388,6 +388,44 @@ func test_glass_crawl_keeps_course() -> void:
 				"курс за шаг доворачивает плавно: %.3f рад (шаг %.3f)" % [worst_turn, dt])
 
 
+## Муть на стекле (#2211): сидящий рой мутнит обзор пилота — плёнка на носовом окне по профилю посадки, гуще у
+## краёв (центр свободен); рой слетел (свет погас) — муть сошла, обзор восстановлен. Кадры «до/при/после» — ключ
+## mol= в tools/shot.gd.
+func test_murk_on_window() -> void:
+	var m := EcoMoth.new()
+	m.reset(null)
+	var v := MothView.new(m)
+	tree.root.add_child(v)
+	ok(v.murk != null and v.murk_mat != null, "плёнка мути в виде моли")
+	eq(String(v.murk.name), "Муть", "дымка без своего света — имя из GLOW test_eco_lit")
+	ok(not v.murk.visible, "без роя на стекле мути нет")
+	var ship := _ship(Vector3(EcoMoth.WELL.x + 30.0, -6.0, EcoMoth.WELL.y), PI / 2.0, true)
+	for i in 400:
+		m.swarm.step(ship, 0.1)
+	v.sync(ship)
+	ok(m.swarm.on_glass > 20, "рой сел на стекло: %d" % m.swarm.on_glass)
+	ok(v.murk.visible, "сидит рой — муть видна")
+	var strength := float(v.murk_mat.get_shader_parameter("strength"))
+	ok(strength > 0.4, "сила по доле сидящих: %.2f" % strength)
+	var cols: PackedFloat32Array = v.murk_mat.get_shader_parameter("cols")
+	eq(cols.size(), MothView.MURK_COLS, "профиль — колонки поперёк окна")
+	var edge := cols[0] + cols[MothView.MURK_COLS - 1]
+	var mid := cols[MothView.MURK_COLS / 2 - 1] + cols[MothView.MURK_COLS / 2]
+	ok(edge > mid * 2.0, "муть гуще у краёв: %.2f против %.2f в середине" % [edge, mid])
+	var local := (v.murk.global_position - ship.pos).rotated(Vector3.UP, -ship.yaw)
+	near(local.z, MothView.MURK_Z, 1e-3, "плёнка у стекла в осях корабля")
+	near(local.x, 0.0, 1e-3, "по оси окна")
+	near(local.y, MothView.MURK_Y, 1e-3, "по высоте окна")
+	ship.light_on = false
+	for i in int((EcoMoth.STAY.y / EcoMoth.DARK_K + 1.0) * 10.0):
+		m.swarm.step(ship, 0.1)
+	v.sync(ship)
+	eq(m.swarm.on_glass, 0, "без света рой слетел")
+	ok(not v.murk.visible, "муть сошла — обзор восстановлен")
+	v.queue_free()
+	await frames(1)
+
+
 ## Кувырок: блик плавно вспыхивает и гаснет до GLINT_LOW, у рачков свой ритм; в буфере фаза — у рачка.
 func test_glint_tumbles() -> void:
 	var top := 0.0

@@ -426,6 +426,19 @@ static func apply(g: Main, kv: Dictionary) -> void:
 		if not g.pilot.seated:
 			g.sit_at_helm()
 		print(grot_line(g.eco.grot.grot, gp["ship"]) + ", спина ниже взгляда на %.0f° (%s)" % [rad_to_deg(gp["down"]), gp["side"]])
+	if kv.has("mol"):  # mol=<с> — ледяная моль у колодца 05 (#2211): корабль в 30 м восточнее облаков, носом к ним,
+		# прожектор горит, мир идёт <с> секунд (стекло полное к ~30–40 с), снимок из штатного кресла; mol_off=<с> —
+		# прожектор гаснет через столько секунд мира (кадр «после ухода роя»: mol=70 mol_off=58)
+		var ship := Vector3(EcoMoth.WELL.x + 30.0, -6.0, EcoMoth.WELL.y)
+		g.helm.yaw = PI / 2.0   # нос (−sin, −cos) — на запад, луч через облака
+		g.helm.turn = 0.0
+		g.park_at(ship)
+		if not g.light_on:
+			g.toggle_light()
+		if not g.pilot.seated:
+			g.sit_at_helm()
+		scena_run(g, ship, float(kv["mol"]), float(kv.get("mol_off", "-1")))
+		print("mol: на стекле %d рачков, свет %s" % [g.eco.moth.swarm.on_glass, "горит" if g.light_on else "погашен"])
 	if kv.has("scena"):  # scena=1|2|3 — контрольный ракурс сцены 00 → 01 (#1400): штатная камера пилота, нос к 01
 		var back := float(kv.get("scena_back", "0"))   # scena_back=<м> — раньше по тому же пути
 		var sp := scena_pose(int(kv["scena"]), back)
